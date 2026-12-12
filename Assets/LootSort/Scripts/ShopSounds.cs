@@ -17,6 +17,9 @@ namespace LootSort
         const string BgmKey = "LootSort.MuteBGM";
         const string SfxKey = "LootSort.MuteSFX";
         static event System.Action MuteChanged;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        internal static void ReloadMuteSettings() => MuteChanged?.Invoke();
+#endif
         public static bool BgmMuted
         {
             get => PlayerPrefs.GetInt(BgmKey) != 0;

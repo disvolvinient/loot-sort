@@ -9,6 +9,9 @@
     { "key": "Retry",    "english": "Retry",      "japanese": "もう一度" },
     { "key": "NewItem",  "english": "New Item!",  "japanese": "新商品発売" },
     { "key": "Stock",    "english": "Stock",      "japanese": "入荷する" },
-    { "key": "Skip",     "english": "Skip",       "japanese": "やめとく" }
+    { "key": "Skip",     "english": "Skip",       "japanese": "やめとく" },
+    { "key": "Rent", "english": "Rent {0}G", "japanese": "家賃 {0}G" },
+    { "key": "RentFailed", "english": "Cannot pay rent of {0}G", "japanese": "家賃 {0}G を払えません" },
+    { "key": "DemandFactor", "english": "x{0}", "japanese": "x{0}" }
   ]
 }

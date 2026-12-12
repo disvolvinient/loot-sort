@@ -4337,6 +4337,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9a905246542a1a4197ede96f7563553, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootSort.Shop
+  demandEnabled: 1
+  demandMultiplier: 2
+  rentEnabled: 1
+  baseRent: 50
+  rentIncrease: 5
+  rentFailure: {fileID: 7976398352659120635}
   table: {fileID: 11400000, guid: 372da0c32d07c064ebee4938cc5b990e, type: 2}
   stageNumber: 1
   shelfArea: {fileID: 3906419198487817845}
@@ -4353,6 +4359,7 @@ MonoBehaviour:
   selectedColor: {r: 1, g: 0.8352941, b: 0.21176471, a: 0.7529412}
   dropColor: {r: 0.6431373, g: 1, b: 0.7411765, a: 0.80784315}
   returnSeconds: 0.15
+  hitPaddingDp: 5
 --- !u!114 &3804227172844118979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4630,8 +4637,6 @@ MonoBehaviour:
   - {fileID: 4518316533386372537}
   - {fileID: 6495384952188795801}
   reference: {x: 900, y: 1600}
-  brickPeriod: 32
-  floorRows: 30
 --- !u!1 &8569429337775689147
 GameObject:
   m_ObjectHideFlags: 0
@@ -5448,6 +5453,17 @@ RectTransform:
 --- !u!114 &7374117064209148840 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2570955880286707450, guid: 02a9340e661abfb46b20c43971b5ef85, type: 3}
+  m_PrefabInstance: {fileID: 5042904197123929426}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &7976398352659120635 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3119343815725937833, guid: 02a9340e661abfb46b20c43971b5ef85, type: 3}
   m_PrefabInstance: {fileID: 5042904197123929426}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}

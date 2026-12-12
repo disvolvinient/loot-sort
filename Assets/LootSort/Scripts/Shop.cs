@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 
 namespace LootSort
 {
-    public sealed class Shop : MonoBehaviour
+    public sealed partial class Shop : MonoBehaviour
     {
         public StageTable table;
         [Min(1)] public int stageNumber = 1;
@@ -67,6 +67,10 @@ namespace LootSort
         void Update()
         {
             if (lastLanguage != language.languageOverride) SaveProgress();
+            if (!titleScreen.activeSelf) RefreshEconomy();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (debugOverlay && debugOverlay.activeSelf) UpdateDebugLabels();
+#endif
         }
 
         void SaveProgress()
@@ -83,7 +87,7 @@ namespace LootSort
             }.Save(inventory, guaranteed);
         }
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         public void ResetSave()
         {
             ShopProgress.Reset();
@@ -104,6 +108,8 @@ namespace LootSort
             gameOverPopup.SetActive(false);
             hud.gameObject.SetActive(false);
             titleScreen.SetActive(true);
+            demandItem = null;
+            rentFailed = false;
         }
 #endif
 
@@ -117,7 +123,11 @@ namespace LootSort
             clearPopup.GetComponentInChildren<Button>(true).onClick.AddListener(Continue);
             gameOverPopup.GetComponentInChildren<Button>(true).onClick.AddListener(Continue);
             startButton.onClick.AddListener(StartGame);
+            hud.InitializeEconomy();
             hud.gameObject.SetActive(false);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (Debug.isDebugBuild) InstallDebugMenu();
+#endif
         }
 
         void StartGame()
@@ -183,6 +193,7 @@ namespace LootSort
             gameOverPopup.SetActive(false);
             var stage = table.Get(stageNumber);
             var board = pendingClear ? null : BoardGenerator.Deal(table, stageNumber, inventory.Owned, guaranteed);
+            BeginEconomy(board);
             for (int i = 0; i < stage.shelves; i++)
             {
                 var shelf = Instantiate(shelfPrefab, shelfArea.transform);
@@ -355,6 +366,20 @@ namespace LootSort
             cleared = slots.TrueForAll(s => !s.content.item);
             if (!cleared && slots.Exists(IsEmptyShelfSlot)) return;
 
+            if (cleared && !pendingClear && rentEnabled)
+            {
+                if (earnings < Rent)
+                {
+                    cleared = false;
+                    rentFailed = true;
+                    RefreshEconomy(true);
+                }
+                else
+                {
+                    earnings -= Rent;
+                    hud.gold.text = earnings.ToString();
+                }
+            }
             finished = true;
             sounds.Play(cleared ? ShopSounds.Cue.Clear : ShopSounds.Cue.GameOver);
             haptics.Play(cleared ? ShopHaptics.Pattern.Medium : ShopHaptics.Pattern.Double);
@@ -384,11 +409,12 @@ namespace LootSort
                 var item = shelf[0].content.item;
                 foreach (var cell in shelf)
                     if (cell.content.item != item) return;
-                feedback.Sale(shelf, item);
+                int payout = SalePrice(item);
+                feedback.Sale(shelf, item, payout);
                 sounds.Play(ShopSounds.Cue.Sale);
                 haptics.Play(ShopHaptics.Pattern.Light);
                 foreach (var cell in shelf) cell.Pop();
-                earnings += item.sellPrice;
+                earnings += payout;
                 hud.gold.text = earnings.ToString();
             }
         }

@@ -102,13 +102,13 @@ namespace LootSort
 
         public void ClearBurst() => particles.Burst(Vector2.zero, true);
 
-        public void Sale(SlotView[] shelf, LootItem item)
+        public void Sale(SlotView[] shelf, LootItem item, int payout)
         {
             // Animate copies so the real slots can be emptied and reused immediately.
-            StartCoroutine(Receipt(shelf, item));
+            StartCoroutine(Receipt(shelf, item, payout));
         }
 
-        System.Collections.IEnumerator Receipt(SlotView[] shelf, LootItem item)
+        System.Collections.IEnumerator Receipt(SlotView[] shelf, LootItem item, int payout)
         {
             var layer = new GameObject("Sale", typeof(RectTransform)).GetComponent<RectTransform>();
             layer.SetParent(transform, false);
@@ -129,7 +129,7 @@ namespace LootSort
             gold.rectTransform.sizeDelta = Vector2.one * 64;
             var text = Child<TMPro.TextMeshProUGUI>("Earnings", layer);
             text.font = GetComponent<Shop>().hud.gold.font;
-            text.text = $"+{item.sellPrice} G";
+            text.text = $"+{payout} G";
             text.fontSize = 60;
             text.color = new Color32(255, 230, 77, 255);
             text.alignment = TMPro.TextAlignmentOptions.Center;

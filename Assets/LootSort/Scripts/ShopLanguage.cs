@@ -5,7 +5,8 @@ using UnityEngine.UI;
 namespace LootSort
 {
     public enum LanguageOverride { Auto, English, Japanese }
-    public enum TextKey { Title, Start, Stage, Clear, Next, GameOver, Retry, NewItem, Stock, Skip }
+    public enum TextKey { Title, Start, Stage, Clear, Next, GameOver, Retry, NewItem, Stock, Skip,
+        Rent, RentFailed, DemandFactor }
 
     [Serializable]
     public class UiText
