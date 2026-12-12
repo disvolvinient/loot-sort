@@ -20,6 +20,7 @@ public static class LootScreens
     static Image Art(RectTransform r,string name)
     {
         var image=r.gameObject.AddComponent<Image>();
+        image.raycastTarget=false;
         image.sprite=AssetDatabase.LoadAssetAtPath<Sprite>(Gui+name+".png");
         return image;
     }
@@ -41,6 +42,7 @@ public static class LootScreens
         var r=Box(p,text,w,h,0,y);
         var wood=Art(r,"TextBTN_Big");
         var b=r.gameObject.AddComponent<Button>();
+        wood.raycastTarget=true;
         b.targetGraphic=wood;
         var t=Label(r,text,42,8,w-24);
         t.color=new Color32(255,232,171,255);
@@ -49,7 +51,9 @@ public static class LootScreens
     static RectTransform Panel(string name,int height)
     {
         var r=Box(null,name,900,1600);
-        r.gameObject.AddComponent<Image>().color=new Color32(26,11,20,165);
+        var shade=r.gameObject.AddComponent<Image>();
+        shade.color=new Color32(26,11,20,165);
+        shade.raycastTarget=false;
         var board=Box(r,"Board",738,height);
         Art(board,"UI board Small Set");
         return board;
@@ -113,6 +117,7 @@ public static class LootScreens
         Label(p,Preview(TextKey.Clear),46,307);
         Label(p,Preview(TextKey.NewItem),72,230);
         offer.icon=Box(p,"Item",190,190,0,77).gameObject.AddComponent<Image>();
+        offer.icon.raycastTarget=false;
         offer.icon.preserveAspect=true;
         offer.itemName=Label(p,"",50,-69);
         offer.stock=Action(p,Preview(TextKey.Stock),-192);
@@ -131,10 +136,11 @@ public static class LootScreens
         for(int i=0;i<3;i++)
         {
             var art=Box(p,icons[i],108,108,(i-1)*140,213).gameObject.AddComponent<Image>();
+            art.raycastTarget=false;
             art.sprite=Load<LootItem>("Data/"+icons[i]+".asset").icon;
             art.preserveAspect=true;
         }
-        Action(p,Preview(TextKey.Start),-138,460,150);
+        p.root.gameObject.AddComponent<TitleRaycastProbe>().startButton=Action(p,Preview(TextKey.Start),-138,460,150);
         var prefab=Save(p);
         Wire(s=>s.startButton=Mount(s,prefab,true).GetComponentInChildren<Button>());
         return prefab.name;
@@ -190,6 +196,31 @@ public static class LootScreens
     }
 
     static string Preview(TextKey key) => UiText.Table.Get(key,true);
+
+    public static string CleanRaycasts()
+    {
+        int changed=0;
+        foreach(var name in new[]{"Title","Clear","GameOver","StockOffer","TopBar","Shop"})
+        using(var scope=new PrefabUtility.EditPrefabContentsScope(Root+"Prefabs/"+name+"Prefab.prefab"))
+        {
+            var root=scope.prefabContentsRoot;
+            foreach(var g in root.GetComponentsInChildren<Graphic>(true))
+            {
+                if(PrefabUtility.IsPartOfPrefabInstance(g)) continue;
+                var button=g.GetComponent<Button>();
+                bool interactive=button && button.targetGraphic==g;
+                if(g.raycastTarget==interactive) continue;
+                g.raycastTarget=interactive;
+                changed++;
+            }
+            if(name=="Title")
+            {
+                var probe=root.GetComponent<TitleRaycastProbe>()??root.AddComponent<TitleRaycastProbe>();
+                probe.startButton=root.GetComponentInChildren<Button>(true);
+            }
+        }
+        return changed+" raycast flags updated";
+    }
 
     public static string Localize()
     {

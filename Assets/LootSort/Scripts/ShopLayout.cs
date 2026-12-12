@@ -17,6 +17,8 @@ namespace LootSort
         public Vector2 wideGoods = new(204, 186);
         public Vector2 compactGoods = new(136, 138);
         public Vector2 shelfGap = new(22, 20);
+        public float wideCenter = 52;
+        public float compactCenter = 114;
         public float counterRowOffset = 80;
         public float counterCenter = -430;
         int rows = -1, goods = -1;
@@ -30,6 +32,8 @@ namespace LootSort
             goods = counter.transform.childCount;
             firstShelf = rows > 0 ? shelves.transform.GetChild(0) : null;
             bool wide = rows <= 4;
+            var shelfRect = (RectTransform)shelves.transform;
+            shelfRect.anchoredPosition = new Vector2(shelfRect.anchoredPosition.x, wide ? wideCenter : compactCenter);
             shelves.constraintCount = wide ? 1 : 2;
             shelves.cellSize = wide ? wideShelf : compactShelf;
             shelves.spacing = shelfGap;

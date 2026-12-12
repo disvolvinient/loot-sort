@@ -150,6 +150,7 @@ public static class BuildLootSort
         events.transform.SetParent(root,false);
         var board = Box("Shop",root,900,1600);
         var floor = Add<RawImage>(board);
+        floor.raycastTarget = false;
         floor.texture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Larchrow/Tiles/floor_darkwood_0.png");
         floor.uvRect = new Rect(0,0,9,16);
         floor.color = Paint("AA9090");
