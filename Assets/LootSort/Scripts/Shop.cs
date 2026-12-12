@@ -39,14 +39,75 @@ namespace LootSort
         ShopFeedback feedback;
         ShopSounds sounds;
         ShopHaptics haptics;
+        ShopLanguage language;
+        LanguageOverride lastLanguage;
+        bool pendingClear;
+
+        void Awake()
+        {
+            language = GetComponent<ShopLanguage>();
+            var saved = ShopProgress.Load(table, out inventory, out guaranteed);
+            if (saved != null)
+            {
+                stageNumber = saved.stage;
+                earnings = saved.money;
+                pendingClear = saved.pendingClear;
+                language.languageOverride = saved.language;
+            }
+            round = saved?.round ?? stageNumber;
+            stageStartGold = earnings;
+            lastLanguage = language.languageOverride;
+            language.SetRound(round);
+        }
+
+        void Update()
+        {
+            if (lastLanguage != language.languageOverride) SaveProgress();
+        }
+
+        void SaveProgress()
+        {
+            lastLanguage = language.languageOverride;
+            // Only bank completed sales at clear. Retry discards partial-round earnings.
+            new ShopProgress
+            {
+                money = pendingClear ? earnings : stageStartGold,
+                stage = stageNumber,
+                round = round,
+                pendingClear = pendingClear,
+                language = lastLanguage
+            }.Save(inventory, guaranteed);
+        }
+
+#if UNITY_EDITOR
+        public void ResetSave()
+        {
+            ShopProgress.Reset();
+            if (!Application.IsPlaying(gameObject)) return;
+            Highlight(null);
+            if (held) Restore();
+            Select(null);
+            ClearBoard();
+            inventory = new Inventory(table);
+            offered = guaranteed = null;
+            finished = cleared = pendingClear = false;
+            stageNumber = round = 1;
+            earnings = stageStartGold = 0;
+            language.languageOverride = lastLanguage = LanguageOverride.Auto;
+            language.SetRound(round);
+            offer.gameObject.SetActive(false);
+            clearPopup.SetActive(false);
+            gameOverPopup.SetActive(false);
+            hud.gameObject.SetActive(false);
+            titleScreen.SetActive(true);
+        }
+#endif
 
         void Start()
         {
             feedback = GetComponent<ShopFeedback>();
             sounds = GetComponent<ShopSounds>();
             haptics = GetComponent<ShopHaptics>();
-            inventory = new Inventory(table);
-            round = stageNumber;
             offer.stock.onClick.AddListener(() => ResolveOffer(true));
             offer.skip.onClick.AddListener(() => ResolveOffer(false));
             clearPopup.GetComponentInChildren<Button>(true).onClick.AddListener(Continue);
@@ -94,10 +155,18 @@ namespace LootSort
                 if (inventory.Complete && !guaranteed) stageNumber++;
             }
             else earnings = stageStartGold;
+            pendingClear = false;
+            stageStartGold = earnings;
+            SaveProgress();
+            ClearBoard();
+            Begin();
+        }
+
+        void ClearBoard()
+        {
             foreach (Transform shelf in shelfArea.transform) Destroy(shelf.gameObject);
             foreach (Transform cell in counter.transform) Destroy(cell.gameObject);
             slots.Clear();
-            Begin();
         }
 
         void Begin()
@@ -108,7 +177,7 @@ namespace LootSort
             clearPopup.SetActive(false);
             gameOverPopup.SetActive(false);
             var stage = table.Get(stageNumber);
-            var board = BoardGenerator.Deal(table, stageNumber, inventory.Owned, guaranteed);
+            var board = pendingClear ? null : BoardGenerator.Deal(table, stageNumber, inventory.Owned, guaranteed);
             for (int i = 0; i < stage.shelves; i++)
             {
                 var shelf = Instantiate(shelfPrefab, shelfArea.transform);
@@ -121,7 +190,7 @@ namespace LootSort
             hud.gold.text = earnings.ToString();
             for (int i = 0; i < slots.Count; i++)
             {
-                slots[i].content.Show(board[i]);
+                slots[i].content.Show(board?[i]);
                 slots[i].shop = this;
             }
             CheckEnd();
@@ -257,6 +326,8 @@ namespace LootSort
             {
                 feedback.ClearBurst();
                 guaranteed = null;
+                pendingClear = true;
+                SaveProgress();
                 offered = inventory.Offer(round, earnings);
                 if (offered)
                 {

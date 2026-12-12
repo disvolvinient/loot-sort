@@ -9,6 +9,7 @@ namespace LootSort
         readonly Dictionary<LootItem, int> eligibleAt = new();
         public readonly HashSet<LootItem> Owned = new();
         public bool Complete => eligibleAt.Count == 0;
+        public IReadOnlyDictionary<LootItem, int> EligibleAt => eligibleAt;
 
         public Inventory(StageTable table)
         {

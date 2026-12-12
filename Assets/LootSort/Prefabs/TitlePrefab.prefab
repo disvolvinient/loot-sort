@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 3467835039834192237}
   - component: {fileID: 963441514980114739}
   - component: {fileID: 4887248762900171523}
+  - component: {fileID: 8199063745771997362}
   m_Layer: 0
   m_Name: TitlePrefab
   m_TagString: Untagged
@@ -212,6 +213,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootSort.TitleRaycastProbe
   startButton: {fileID: 5432768934571359197}
+--- !u!114 &8199063745771997362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2912313809361387127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abdb024382fcfcd448f5d50698fc93a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootSort.TitleShowcase
+  table: {fileID: 11400000, guid: 372da0c32d07c064ebee4938cc5b990e, type: 2}
+  counter:
+  - {fileID: 672680150321686110}
+  - {fileID: 6250874580642586191}
+  - {fileID: 3403774982104730305}
+  besideLogo:
+  - {fileID: 1161445357792056174}
+  - {fileID: 1453432218410525358}
 --- !u!1 &3299020785032183249
 GameObject:
   m_ObjectHideFlags: 0
@@ -222,8 +243,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7674044765130474080}
   - component: {fileID: 8531330160294982460}
-  - component: {fileID: 7414514687670285357}
-  - component: {fileID: 4631268142729094769}
+  - component: {fileID: 672680150321686110}
+  - component: {fileID: 3611178171182216689}
   m_Layer: 0
   m_Name: Apple
   m_TagString: Untagged
@@ -247,7 +268,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -187, y: 0}
+  m_AnchoredPosition: {x: -187, y: 5}
   m_SizeDelta: {x: 128, y: 128}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8531330160294982460
@@ -258,7 +279,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3299020785032183249}
   m_CullTransparentMesh: 1
---- !u!114 &7414514687670285357
+--- !u!114 &672680150321686110
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -288,7 +309,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4631268142729094769
+--- !u!114 &3611178171182216689
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -301,7 +322,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
   m_EffectColor: {r: 0.03137255, g: 0.03137255, b: 0.11372549, a: 0.7019608}
-  m_EffectDistance: {x: 0, y: -6}
+  m_EffectDistance: {x: 0, y: -5}
   m_UseGraphicAlpha: 1
 --- !u!1 &3347800441358298007
 GameObject:
@@ -351,8 +372,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1235571759611421071}
   - component: {fileID: 6765242483700883246}
-  - component: {fileID: 5244734496008761971}
-  - component: {fileID: 3836977584706892142}
+  - component: {fileID: 3403774982104730305}
+  - component: {fileID: 697373833680308486}
   m_Layer: 0
   m_Name: Bread
   m_TagString: Untagged
@@ -376,7 +397,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 187, y: 0}
+  m_AnchoredPosition: {x: 187, y: 5}
   m_SizeDelta: {x: 128, y: 128}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6765242483700883246
@@ -387,7 +408,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3430637531766485131}
   m_CullTransparentMesh: 1
---- !u!114 &5244734496008761971
+--- !u!114 &3403774982104730305
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -417,7 +438,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &3836977584706892142
+--- !u!114 &697373833680308486
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -430,7 +451,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
   m_EffectColor: {r: 0.03137255, g: 0.03137255, b: 0.11372549, a: 0.7019608}
-  m_EffectDistance: {x: 0, y: -6}
+  m_EffectDistance: {x: 0, y: -5}
   m_UseGraphicAlpha: 1
 --- !u!1 &3671329989285491391
 GameObject:
@@ -887,8 +908,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2805416977775979938}
   - component: {fileID: 7642361235142852038}
-  - component: {fileID: 4136053563526520510}
-  - component: {fileID: 8329709857859209411}
+  - component: {fileID: 6250874580642586191}
+  - component: {fileID: 6604435680760403898}
   m_Layer: 0
   m_Name: Bottle
   m_TagString: Untagged
@@ -912,8 +933,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 4}
-  m_SizeDelta: {x: 140, y: 140}
+  m_AnchoredPosition: {x: 0, y: 5}
+  m_SizeDelta: {x: 128, y: 128}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7642361235142852038
 CanvasRenderer:
@@ -923,7 +944,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5869179607739606110}
   m_CullTransparentMesh: 1
---- !u!114 &4136053563526520510
+--- !u!114 &6250874580642586191
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -953,7 +974,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8329709857859209411
+--- !u!114 &6604435680760403898
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -966,7 +987,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
   m_EffectColor: {r: 0.03137255, g: 0.03137255, b: 0.11372549, a: 0.7019608}
-  m_EffectDistance: {x: 0, y: -6}
+  m_EffectDistance: {x: 0, y: -5}
   m_UseGraphicAlpha: 1
 --- !u!1 &5897334037007678900
 GameObject:
@@ -978,8 +999,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5600478014995439943}
   - component: {fileID: 7879703664703443134}
-  - component: {fileID: 568804135686635515}
-  - component: {fileID: 4152235537360037973}
+  - component: {fileID: 1453432218410525358}
+  - component: {fileID: 1310520949743838072}
   m_Layer: 0
   m_Name: Ice
   m_TagString: Untagged
@@ -1014,7 +1035,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5897334037007678900}
   m_CullTransparentMesh: 1
---- !u!114 &568804135686635515
+--- !u!114 &1453432218410525358
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1034,7 +1055,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3c9805506cdde8f44889fc034ab0097e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b7f77607c82ea4142a2070c0e37e1756, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1044,7 +1065,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4152235537360037973
+--- !u!114 &1310520949743838072
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1057,7 +1078,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
   m_EffectColor: {r: 0.03137255, g: 0.03137255, b: 0.11372549, a: 0.7019608}
-  m_EffectDistance: {x: 0, y: -6}
+  m_EffectDistance: {x: 0, y: -5}
   m_UseGraphicAlpha: 1
 --- !u!1 &5920414283075724257
 GameObject:
@@ -1141,8 +1162,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5115627126425448487}
   - component: {fileID: 5496002813581376508}
-  - component: {fileID: 2919726469351165758}
-  - component: {fileID: 5121996476301598957}
+  - component: {fileID: 1161445357792056174}
+  - component: {fileID: 1094042545112259370}
   m_Layer: 0
   m_Name: Ember
   m_TagString: Untagged
@@ -1177,7 +1198,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6084961511660445322}
   m_CullTransparentMesh: 1
---- !u!114 &2919726469351165758
+--- !u!114 &1161445357792056174
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1197,7 +1218,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 70e92df91699f664ab5bad7bf4723022, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3a481bc5b3972b54ab4918d5226622af, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1207,7 +1228,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5121996476301598957
+--- !u!114 &1094042545112259370
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1220,7 +1241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
   m_EffectColor: {r: 0.03137255, g: 0.03137255, b: 0.11372549, a: 0.7019608}
-  m_EffectDistance: {x: 0, y: -6}
+  m_EffectDistance: {x: 0, y: -5}
   m_UseGraphicAlpha: 1
 --- !u!1 &7406605593659417654
 GameObject:

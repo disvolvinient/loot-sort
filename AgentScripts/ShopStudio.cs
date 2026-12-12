@@ -312,14 +312,82 @@ public static class ShopStudio
         t.raycastTarget=false;t.color=C(tint);
         return t;
     }
-    static Image Icon(Transform p,string name,string asset,float x,float y,float size)
+    static void Prop(Transform parent,string name,string tile,float x,float y,int scale)
     {
-        var t=Add<Image>(Box(p,name,x,y,size,size));
-        var path=AssetDatabase.GetAllAssetPaths().First(a=>a.StartsWith("Assets/Cainos/")&&a.EndsWith("/"+asset+".png"));
-        t.sprite=Load<Sprite>(path);t.preserveAspect=true;t.raycastTarget=false;
-        var shadow=Add<Shadow>(t.transform);
-        shadow.effectColor=C("08081DB3");shadow.effectDistance=new Vector2(0,-6);
-        return t;
+        var existing=parent.Find(name);
+        if(existing && existing.TryGetComponent<Image>(out var icon))
+        {
+            if(existing.TryGetComponent<Shadow>(out var shadow)) Object.DestroyImmediate(shadow);
+            Object.DestroyImmediate(icon);
+        }
+        Paper(parent,name,tile+".png",x,y,16*scale,16*scale);
+    }
+    static void RackProps(Transform market)
+    {
+        // Align the opaque bottom pixels with the rack surface.
+        Prop(market,"Ledger","open_book",-56,596,4);
+        Prop(market,"Candle","candle_f1",1,614,6);
+        Prop(market,"Flask","bottles",54,614,6);
+    }
+    static void SignProps(Transform board,Transform stock)
+    {
+        var showcase=Add<TitleShowcase>(board.parent);
+        showcase.table=Load<StageTable>(Root+"Data/Stages.asset");
+        Image Slot(Transform parent,string name,int x,int y,int size,int index)
+        {
+            var box=Box(parent,name,x,y,size,size);
+            if(box.TryGetComponent<RawImage>(out var old)) Object.DestroyImmediate(old);
+            var image=Add<Image>(box);
+            image.sprite=showcase.table.catalog[index].icon;
+            image.raycastTarget=false;
+            image.preserveAspect=true;
+            var shadow=Add<Shadow>(box);
+            shadow.effectColor=C("08081DB3");
+            shadow.effectDistance=new Vector2(0,-5);
+            return image;
+        }
+        showcase.counter=new[]{
+            Slot(stock,"Apple",-187,5,128,1),
+            Slot(stock,"Bottle",0,5,128,3),
+            Slot(stock,"Bread",187,5,128,2)
+        };
+        showcase.besideLogo=new[]{
+            Slot(board,"Ember",-268,165,72,0),
+            Slot(board,"Ice",268,-58,72,4)
+        };
+    }
+    public static string RefreshShowcase()
+    {
+        Edit("Title",r=>SignProps(r.Find("Board"),r.Find("Shop display")));
+        return "Title showcase updated";
+    }
+    public static string RefreshDecorations()
+    {
+        foreach(var tile in new[]{"open_book","candle_f1","bottles","coin_pile"})
+        {
+            var imp=(TextureImporter)AssetImporter.GetAtPath(Tiles+tile+".png");
+            if(imp.filterMode==FilterMode.Point && imp.textureCompression==TextureImporterCompression.Uncompressed && !imp.mipmapEnabled) continue;
+            imp.filterMode=FilterMode.Point;
+            imp.textureCompression=TextureImporterCompression.Uncompressed;
+            imp.mipmapEnabled=false;
+            imp.SaveAndReimport();
+        }
+        var coinPath=Tiles+"coin_pile.png";
+        var coins=(TextureImporter)AssetImporter.GetAtPath(coinPath);
+        if(coins.textureType!=TextureImporterType.Sprite || coins.spriteImportMode!=SpriteImportMode.Single)
+        {
+            coins.textureType=TextureImporterType.Sprite;
+            coins.spriteImportMode=SpriteImportMode.Single;
+            coins.mipmapEnabled=false;
+            coins.SaveAndReimport();
+        }
+        var sprite=Load<Sprite>(coinPath);
+        if(!sprite) throw new System.Exception(coinPath);
+        foreach(var panel in new[]{"TopBar","StockOffer"})
+            Edit(panel,r=>r.GetComponentsInChildren<Image>(true).Single(i=>i.name=="Coin").sprite=sprite);
+        Edit("Shop",r=>RackProps(r.GetComponentInChildren<Shop>().transform.Find("Shop interior/Market")));
+        Edit("Title",r=>SignProps(r.Find("Board"),r.Find("Shop display")));
+        return "Updated shared rack and title decorations";
     }
     static void ShelfArt()
     {
@@ -419,9 +487,7 @@ public static class ShopStudio
             Paper(market,"Chart","wall_map.png",329,592,162,146);
             var rack=Paper(market,"Small rack","wall_shelf.png",0,560,202,32);
             rack.uvRect=new Rect(0,2f/16,1,4f/16);
-            Icon(market,"Ledger","Book",-56,602,70);
-            Icon(market,"Candle","Candle",1,616,94);
-            Icon(market,"Flask","Wine",54,607,83);
+            RackProps(market);
             var layout=s.GetComponent<ShopLayout>();
             ((RectTransform)s.shelfArea.transform).anchoredPosition=new Vector2(0,52);
             layout.wideShelf=new Vector2(808,220);
@@ -451,12 +517,8 @@ public static class ShopStudio
             foreach(string n in new[]{"Apple","Red Potion","Bread"})p.Find(n).gameObject.SetActive(false);
             Paper(p,"Left light","LampGlow",-268,165,164,164);
             Paper(p,"Right light","LampGlow",268,-58,164,164);
-            Icon(p,"Ember","Cut Ruby",-268,165,72);
-            Icon(p,"Ice","Cut Sapphire",268,-58,72);
             var stock=Box(r,"Shop display",0,-474,900,172);
-            Icon(stock,"Apple","Apple",-187,0,128);
-            Icon(stock,"Bottle","Red Potion",0,4,140);
-            Icon(stock,"Bread","Bread",187,0,128);
+            SignProps(p,stock);
         });
     }
     public static string Apply()

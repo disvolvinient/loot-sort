@@ -23,20 +23,26 @@ namespace LootSort
         public float counterCenter = -430;
         int rows = -1, goods = -1;
         Transform firstShelf;
+        ShopBackdrop backdrop;
+
+        void Awake() => backdrop = GetComponent<ShopBackdrop>();
 
         void LateUpdate()
         {
-            if (rows == shelves.transform.childCount && goods == counter.transform.childCount &&
+            float extra = 0, center = 0;
+            bool resized = backdrop && backdrop.Fit(out extra, out center);
+            if (!resized && rows == shelves.transform.childCount && goods == counter.transform.childCount &&
                 firstShelf && firstShelf == shelves.transform.GetChild(0)) return;
             rows = shelves.transform.childCount;
             goods = counter.transform.childCount;
             firstShelf = rows > 0 ? shelves.transform.GetChild(0) : null;
             bool wide = rows <= 4;
             var shelfRect = (RectTransform)shelves.transform;
-            shelfRect.anchoredPosition = new Vector2(shelfRect.anchoredPosition.x, wide ? wideCenter : compactCenter);
+            shelfRect.anchoredPosition = new Vector2(shelfRect.anchoredPosition.x, center + (wide ? wideCenter : compactCenter));
             shelves.constraintCount = wide ? 1 : 2;
             shelves.cellSize = wide ? wideShelf : compactShelf;
-            shelves.spacing = shelfGap;
+            int lines = Mathf.CeilToInt(rows / (float)shelves.constraintCount);
+            shelves.spacing = new Vector2(shelfGap.x, shelfGap.y + extra / Mathf.Max(1, lines - 1));
             sideProps.SetActive(wide);
             foreach (Transform child in shelves.transform)
             {
