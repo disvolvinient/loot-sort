@@ -27,24 +27,9 @@ public static class ShopFeedbackSetup
         return fx.logo.name + " " + fx.offerPanel.name + " " + fx.coin.name;
     }
 
-    static ShopSounds.Sound Clip(string name, float gain)
-    {
-        var path = "Assets/LootSort/Audio/" + name + ".ogg";
-        var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
-        if (!clip) throw new System.IO.FileNotFoundException(path);
-        return new ShopSounds.Sound { clip = clip, gain = gain };
-    }
-
     static void SetSounds(ShopSounds sounds)
     {
-        sounds.pick = Clip("pluck_001", .23f);
-        sounds.drop = Clip("drop_002", .19f);
-        sounds.invalid = Clip("error_001", .29f);
-        sounds.sale = Clip("handleCoins", 1f);
-        sounds.press = Clip("click_001", .28f);
-        sounds.stock = Clip("chips-stack-1", .83f);
-        sounds.offer = Clip("glass_001", .17f);
-        sounds.clear = Clip("jingles_PIZZI01", .33f);
-        sounds.gameOver = Clip("jingles_SAX13", .48f);
+        if (!sounds.bank)
+            sounds.bank = AssetDatabase.LoadAssetAtPath<SoundBank>("Assets/LootSort/Data/SoundBank.asset");
     }
 }

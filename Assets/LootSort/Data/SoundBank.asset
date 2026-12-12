@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99d467a7e7a1cd34aab624c116ccbd79, type: 3}
+  m_Name: SoundBank
+  m_EditorClassIdentifier: Assembly-CSharp::LootSort.SoundBank
+  bgm:
+    clip: {fileID: 0}
+    volume: 0.4
+    loop: 1
+  pickUp:
+    clip: {fileID: 8300000, guid: 4ca29b7f3898e6f45a2d844281525e95, type: 3}
+    volume: 0.23
+    pitch: 1
+  drop:
+    clip: {fileID: 8300000, guid: d7d45145fa5ee7d4096d65a2333ea2c6, type: 3}
+    volume: 0.19
+    pitch: 1
+  invalidReturn:
+    clip: {fileID: 8300000, guid: 7290b581f89236c4b98198f2df4b06e9, type: 3}
+    volume: 0.346
+    pitch: 1
+  sale:
+    clip: {fileID: 8300000, guid: 5347ccc4d34f169488c38a8e3fd841e7, type: 3}
+    volume: 1
+    pitch: 1
+  buttonPress:
+    clip: {fileID: 8300000, guid: 1c11d30eab827ae4796fe19ef6aa021e, type: 3}
+    volume: 0.28
+    pitch: 1
+  stockOfferAppears:
+    clip: {fileID: 8300000, guid: 5e338e8577d145c48a6089895efd187a, type: 3}
+    volume: 0.17
+    pitch: 1
+  stockPurchase:
+    clip: {fileID: 8300000, guid: f0984bf6e5059c5489dce8cdb00c4e59, type: 3}
+    volume: 0.83
+    pitch: 1
+  stageClear:
+    clip: {fileID: 8300000, guid: 86e80596a3d0cf5439317a6ac61a4b58, type: 3}
+    volume: 0.33
+    pitch: 1
+  gameOver:
+    clip: {fileID: 8300000, guid: 8eddbafa630ab834594293fb0d2e85d3, type: 3}
+    volume: 0.48
+    pitch: 1

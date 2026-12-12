@@ -4599,33 +4599,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootSort.ShopSounds
   volume: 0.65
-  pick:
-    clip: {fileID: 8300000, guid: 4ca29b7f3898e6f45a2d844281525e95, type: 3}
-    gain: 0.23
-  drop:
-    clip: {fileID: 8300000, guid: d7d45145fa5ee7d4096d65a2333ea2c6, type: 3}
-    gain: 0.19
-  invalid:
-    clip: {fileID: 8300000, guid: 7290b581f89236c4b98198f2df4b06e9, type: 3}
-    gain: 0.29
-  sale:
-    clip: {fileID: 8300000, guid: 5347ccc4d34f169488c38a8e3fd841e7, type: 3}
-    gain: 1
-  press:
-    clip: {fileID: 8300000, guid: 1c11d30eab827ae4796fe19ef6aa021e, type: 3}
-    gain: 0.28
-  stock:
-    clip: {fileID: 8300000, guid: f0984bf6e5059c5489dce8cdb00c4e59, type: 3}
-    gain: 0.83
-  clear:
-    clip: {fileID: 8300000, guid: 86e80596a3d0cf5439317a6ac61a4b58, type: 3}
-    gain: 0.33
-  gameOver:
-    clip: {fileID: 8300000, guid: 8eddbafa630ab834594293fb0d2e85d3, type: 3}
-    gain: 0.48
-  offer:
-    clip: {fileID: 8300000, guid: 5e338e8577d145c48a6089895efd187a, type: 3}
-    gain: 0.17
+  bank: {fileID: 11400000, guid: 69f78e05fc132d845bf7841b236f11e2, type: 2}
 --- !u!114 &276868568617151451
 MonoBehaviour:
   m_ObjectHideFlags: 0
