@@ -10160,7 +10160,7 @@ MonoBehaviour:
   comboSeconds: 6
   bonusPercent: 10
   maximumBonusPercent: 50
-  demandEnabled: 1
+  demandEnabled: 0
   demandMultiplier: 2
   rentEnabled: 1
   rentInterval: 3

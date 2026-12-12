@@ -6,7 +6,7 @@ namespace LootSort
     public sealed partial class Shop
     {
         [Header("Demand")]
-        public bool demandEnabled = true;
+        public bool demandEnabled = false;
         [Min(1)] public int demandMultiplier = 2;
         [Header("Rent")]
         public bool rentEnabled = true;
