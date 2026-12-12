@@ -1,0 +1,14 @@
+﻿{
+  "entries": [
+    { "key": "Title",    "english": "Loot Sort",  "japanese": "Loot Sort" },
+    { "key": "Start",    "english": "Start",      "japanese": "はじめる" },
+    { "key": "Stage",    "english": "Stage {0}",  "japanese": "ステージ {0}" },
+    { "key": "Clear",    "english": "Stage Clear!", "japanese": "クリア！" },
+    { "key": "Next",     "english": "Next",       "japanese": "つぎへ" },
+    { "key": "GameOver", "english": "Game Over",  "japanese": "ゲームオーバー" },
+    { "key": "Retry",    "english": "Retry",      "japanese": "もう一度" },
+    { "key": "NewItem",  "english": "New Item!",  "japanese": "新商品発売" },
+    { "key": "Stock",    "english": "Stock",      "japanese": "入荷する" },
+    { "key": "Skip",     "english": "Skip",       "japanese": "やめとく" }
+  ]
+}
