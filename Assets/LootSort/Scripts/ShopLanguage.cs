@@ -8,7 +8,13 @@ namespace LootSort
     public enum TextKey { Title, Start, Stage, Clear, Next, GameOver, Retry, NewItem, Stock, Skip,
         Rent, RentIn, RentLast, RentFailed, DemandFactor, CounterMoves, CounterLast, CounterFailed, CounterBonus, Combo,
         Level, NextUnlock, Collection, Complete, TotalSales, StageGain, UnlockTitle, Accept, MaxLevel,
-        Renovated, ShopTier }
+        Renovated, ShopTier,
+        DebugTitle, DebugOn, DebugOff, DebugAuto, DebugEnglish,
+        DebugJapanese, DebugPaid, DebugFree, DebugDemand, DebugRent,
+        DebugPay, DebugDeadline, DebugCombo, DebugEvolution, DebugTier,
+        DebugStock, DebugShake, DebugGold, DebugSales, DebugLevel,
+        DebugSkip, DebugLanguage, DebugSave, DebugPrefs, DebugSaveConfirm,
+        DebugPrefsConfirm, DebugClose }
 
     [Serializable]
     public class UiText

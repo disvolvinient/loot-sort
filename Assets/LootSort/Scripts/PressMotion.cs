@@ -12,6 +12,9 @@ namespace LootSort
         {
             if (e.button != PointerEventData.InputButton.Left) return;
             pressed = true;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            GetComponentInParent<ShopHaptics>()?.PreviewButton();
+#endif
             GetComponentInParent<ShopSounds>().Play(ShopSounds.Cue.Press);
             scale = .94f;
             transform.localScale = Vector3.one * scale;

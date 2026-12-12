@@ -11,9 +11,9 @@ namespace LootSort
     {
         readonly Queue<float> logoTaps = new();
         GameObject debugOverlay;
-        TMP_Text demandState, rentState, languageState, resetSaveLabel, resetPrefsLabel;
-        TMP_Text deadlineState, comboState;
-        TMP_Text evolutionState, previewState, stockingState;
+        readonly List<(TMP_Text label, TextKey key, Func<string> value)> debugLabels = new();
+        TMP_Text resetSaveLabel, resetPrefsLabel;
+        bool? debugJapanese;
         string awaitingReset;
 
         void InstallDebugMenu()
@@ -37,7 +37,7 @@ namespace LootSort
             if (!debugOverlay) BuildDebugMenu();
             debugOverlay.transform.SetAsLastSibling();
             debugOverlay.SetActive(true);
-            UpdateDebugLabels();
+            UpdateDebugLabels(true);
         }
 
         void CloseDebug()
@@ -46,20 +46,19 @@ namespace LootSort
             debugOverlay.SetActive(false);
         }
 
-        void UpdateDebugLabels()
+        string DebugText(TextKey key) => UiText.Table.Get(key, language.Japanese);
+
+        string ToggleText(bool enabled) => DebugText(enabled ? TextKey.DebugOn : TextKey.DebugOff);
+
+        void UpdateDebugLabels(bool force = false)
         {
             if (!debugOverlay || !debugOverlay.activeSelf) return;
-            stockingState.text = paidStockOffers ? "Stocking mode   Paid" : "Stocking mode   Free";
-            demandState.text = demandEnabled ? "Demand   ON" : "Demand   OFF";
-            rentState.text = rentEnabled ? "Rent   ON" : "Rent   OFF";
-            deadlineState.text = deadlineEnabled ? "Counter deadline   ON" : "Counter deadline   OFF";
-            comboState.text = comboEnabled ? "Combo bonus   ON" : "Combo bonus   OFF";
-            evolutionState.text = evolution.evolutionEnabled ? "Shop evolution   ON" : "Shop evolution   OFF";
-            previewState.text = "Cycle shop tier   " + (evolution.PreviewTier > 0 ?
-                evolution.PreviewTier.ToString() : "Auto");
-            languageState.text = "Language   " + language.languageOverride;
-            resetSaveLabel.text = awaitingReset == "save" ? "Confirm Reset Save" : "Reset Save";
-            resetPrefsLabel.text = awaitingReset == "prefs" ? "Confirm Reset ALL PlayerPrefs" : "Reset PlayerPrefs";
+            if (!force && debugJapanese == language.Japanese) return;
+            debugJapanese = language.Japanese;
+            foreach (var (label, key, value) in debugLabels)
+                label.text = value == null ? DebugText(key) : DebugText(key) + "   " + value();
+            if (awaitingReset == "save") resetSaveLabel.text = DebugText(TextKey.DebugSaveConfirm);
+            if (awaitingReset == "prefs") resetPrefsLabel.text = DebugText(TextKey.DebugPrefsConfirm);
         }
 
         void ConfirmReset(string key)
@@ -69,7 +68,6 @@ namespace LootSort
                 awaitingReset = key;
                 return;
             }
-            CloseDebug();
             if (key == "prefs")
             {
                 PlayerPrefs.DeleteAll();
@@ -81,8 +79,7 @@ namespace LootSort
 
         void DebugPayRent()
         {
-            if (!rentEnabled || finished) return;
-            CloseDebug();
+            if (!rentEnabled || finished || titleScreen.activeSelf) return;
             Select(null);
             int amount = nextRent;
             if (PayRent())
@@ -103,7 +100,7 @@ namespace LootSort
 
         void DebugAdvance()
         {
-            CloseDebug();
+            if (finished || titleScreen.activeSelf) return;
             Select(null);
             stageNumber++;
             round++;
@@ -136,7 +133,7 @@ namespace LootSort
                 text.textWrappingMode = TextWrappingModes.NoWrap;
                 text.alignment = TextAlignmentOptions.Center;
                 text.raycastTarget = false;
-                text.text = id;
+                text.text = string.Empty;
                 return text;
             }
 
@@ -146,20 +143,16 @@ namespace LootSort
             overlay.anchorMax = Vector2.one;
             var shade = debugOverlay.AddComponent<Image>();
             shade.color = new Color(0, 0, 0, .6f);
-            var outside = debugOverlay.AddComponent<Button>();
-            outside.targetGraphic = shade;
-            outside.transition = Selectable.Transition.None;
-            outside.onClick.AddListener(CloseDebug);
+            // The full-screen image absorbs outside taps without dismissing the menu.
+            shade.raycastTarget = true;
 
             var panel = Box(overlay, "Panel", 0, 680, 1370);
             panel.gameObject.AddComponent<Image>().color = new Color32(19, 22, 29, 255);
-            // Consume blank panel clicks before they bubble to the outside button.
-            panel.gameObject.AddComponent<UnityEngine.EventSystems.EventTrigger>();
-            Label(panel, "DEBUG", 628);
+            debugLabels.Add((Label(panel, "DEBUG", 628), TextKey.DebugTitle, null));
             int row = 0;
-            TMP_Text ActionButton(string name, Action action, bool reset = false)
+            TMP_Text ActionButton(string name, TextKey key, Func<string> value, Action action, bool reset = false)
             {
-                var button = Box(panel, name, 538 - row++ * 76, 612, 68);
+                var button = Box(panel, name, 548 - row++ * 72, 612, 64);
                 var bg = button.gameObject.AddComponent<Image>();
                 bg.color = reset ? new Color32(92, 46, 49, 255) : new Color32(46, 53, 64, 255);
                 var input = button.gameObject.AddComponent<Button>();
@@ -168,55 +161,64 @@ namespace LootSort
                 {
                     if (!reset) awaitingReset = null;
                     action();
-                    if (debugOverlay.activeSelf) UpdateDebugLabels();
+                    if (debugOverlay.activeSelf) UpdateDebugLabels(true);
                 });
-                return Label(button, name, 0);
+                var label = Label(button, name, 0);
+                debugLabels.Add((label, key, value));
+                return label;
             }
 
-            demandState = ActionButton("Demand", () => { demandEnabled = !demandEnabled; RefreshEconomy(); });
-            rentState = ActionButton("Rent", () =>
+            ActionButton("Demand", TextKey.DebugDemand, () => ToggleText(demandEnabled), () => { demandEnabled = !demandEnabled; RefreshEconomy(); });
+            ActionButton("Rent", TextKey.DebugRent, () => ToggleText(rentEnabled), () =>
             {
                 rentEnabled = !rentEnabled;
                 RefreshEconomy();
             });
-            ActionButton("Pay rent now", DebugPayRent);
-            deadlineState = ActionButton("Counter deadline", () => { deadlineEnabled = !deadlineEnabled; UpdateChallenges(); });
-            comboState = ActionButton("Combo bonus", () => { comboEnabled = !comboEnabled; UpdateChallenges(); });
-            evolutionState = ActionButton("Shop evolution", () =>
+            ActionButton("Pay rent now", TextKey.DebugPay, null, DebugPayRent);
+            ActionButton("Counter deadline", TextKey.DebugDeadline, () => ToggleText(deadlineEnabled), () => { deadlineEnabled = !deadlineEnabled; UpdateChallenges(); });
+            ActionButton("Combo bonus", TextKey.DebugCombo, () => ToggleText(comboEnabled), () => { comboEnabled = !comboEnabled; UpdateChallenges(); });
+            ActionButton("Shop evolution", TextKey.DebugEvolution, () => ToggleText(evolution.evolutionEnabled), () =>
             {
                 evolution.evolutionEnabled = !evolution.evolutionEnabled;
                 evolution.Refresh();
             });
-            previewState = ActionButton("Cycle shop tier", evolution.CyclePreview);
-            stockingState = ActionButton("Stocking mode", () =>
+            ActionButton("Cycle shop tier", TextKey.DebugTier, () => evolution.PreviewTier > 0 ? evolution.PreviewTier.ToString() : DebugText(TextKey.DebugAuto), evolution.CyclePreview);
+            ActionButton("Stocking mode", TextKey.DebugStock, () => DebugText(paidStockOffers ? TextKey.DebugPaid : TextKey.DebugFree), () =>
             {
                 paidStockOffers = !paidStockOffers;
                 ApplyStockMode();
             });
-            ActionButton("Add 500G", () =>
+            ActionButton("Haptics screen shake", TextKey.DebugShake, () => ToggleText(haptics.ScreenShake),
+                () => haptics.ScreenShake = !haptics.ScreenShake);
+            ActionButton("Add 500G", TextKey.DebugGold, null, () =>
             {
                 stageStartGold += 500;
                 earnings += 500;
                 hud.gold.text = earnings.ToString();
                 SaveProgress();
             });
-            ActionButton("+1000 cumulative sales", () => EarnSales(1000));
-            ActionButton("Level up", () =>
+            ActionButton("+1000 cumulative sales", TextKey.DebugSales, null, () => EarnSales(1000));
+            ActionButton("Level up", TextKey.DebugLevel, null, () =>
             {
                 if (shopLevel <= table.levelThresholds.Length)
                     EarnSales(table.levelThresholds[shopLevel - 1] - cumulativeSales);
             });
-            ActionButton("Skip to next stage", DebugAdvance);
-            languageState = ActionButton("Language", () =>
+            ActionButton("Skip to next stage", TextKey.DebugSkip, null, DebugAdvance);
+            ActionButton("Language", TextKey.DebugLanguage, () => DebugText(language.languageOverride switch
+            {
+                LanguageOverride.English => TextKey.DebugEnglish,
+                LanguageOverride.Japanese => TextKey.DebugJapanese,
+                _ => TextKey.DebugAuto
+            }), () =>
             {
                 language.languageOverride = (LanguageOverride)(((int)language.languageOverride + 1) % 3);
                 language.SetRound(round);
                 RefreshEconomy();
                 SaveProgress();
             });
-            resetSaveLabel = ActionButton("Reset Save", () => ConfirmReset("save"), true);
-            resetPrefsLabel = ActionButton("Reset PlayerPrefs", () => ConfirmReset("prefs"), true);
-            ActionButton("Close", CloseDebug);
+            resetSaveLabel = ActionButton("Reset Save", TextKey.DebugSave, null, () => ConfirmReset("save"), true);
+            resetPrefsLabel = ActionButton("Reset PlayerPrefs", TextKey.DebugPrefs, null, () => ConfirmReset("prefs"), true);
+            ActionButton("Close", TextKey.DebugClose, null, CloseDebug);
         }
     }
 }
