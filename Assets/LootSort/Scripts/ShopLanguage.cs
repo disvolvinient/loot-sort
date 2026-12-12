@@ -14,7 +14,8 @@ namespace LootSort
         DebugPay, DebugDeadline, DebugCombo, DebugEvolution, DebugTier,
         DebugStock, DebugShake, DebugGold, DebugSales, DebugLevel,
         DebugSkip, DebugLanguage, DebugSave, DebugPrefs, DebugSaveConfirm,
-        DebugPrefsConfirm, DebugClose }
+        DebugPrefsConfirm, DebugClose,
+        Prices, LevelUp, PriceUp, CounterGauge, CounterImpossible, RetryAsk, RetryKeep, Cancel }
 
     [Serializable]
     public class UiText

@@ -83,7 +83,7 @@ namespace LootSort
         void SaveProgress()
         {
             lastLanguage = language.languageOverride;
-            // Only bank completed sales at clear. Retry discards partial-round earnings.
+            // Keep the latest checkpoint until a clear or a confirmed mid-stage restart.
             new ShopProgress
             {
                 nextRent = nextRent,
@@ -123,6 +123,7 @@ namespace LootSort
             demandItem = null;
             rentFailed = false;
             LoadRent(null);
+            retryPopup.SetActive(false);
             ResetChallenges();
             ResetLevels();
         }
@@ -140,6 +141,7 @@ namespace LootSort
             startButton.onClick.AddListener(StartGame);
             hud.InitializeEconomy();
             unlockAccept.onClick.AddListener(AcceptUnlock);
+            InitializeRetry();
             hud.gameObject.SetActive(false);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (Debug.isDebugBuild) InstallDebugMenu();
@@ -207,6 +209,7 @@ namespace LootSort
         void Begin()
         {
             finished = false;
+            retryButton.gameObject.SetActive(true);
             offer.gameObject.SetActive(false);
             stageStartGold = earnings;
             clearPopup.SetActive(false);
@@ -337,6 +340,7 @@ namespace LootSort
 
         void Highlight(ShelfTarget next)
         {
+            if (!next && dropPreview) dropPreview.enabled = false;
             if (hover == next) return;
             if (hover) hover.Highlight(false);
             hover = next;
@@ -351,6 +355,7 @@ namespace LootSort
             held.content.motion.Lean(e.delta.x / Mathf.Max(.001f, Time.unscaledDeltaTime));
             var target = EmptyUnder(e);
             Highlight(target ? target.transform.parent.GetComponent<ShelfTarget>() : null);
+            if (target) ShowPreview(target);
         }
 
         internal void Release(SlotView source, PointerEventData e)
@@ -410,6 +415,7 @@ namespace LootSort
         void FinishBoard()
         {
             finished = true;
+            retryButton.gameObject.SetActive(false);
             sounds.Play(cleared ? ShopSounds.Cue.Clear : ShopSounds.Cue.GameOver);
             haptics.Play(cleared ? ShopHaptics.Pattern.Medium : ShopHaptics.Pattern.Double);
             if (cleared)

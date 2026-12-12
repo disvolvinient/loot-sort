@@ -84,11 +84,12 @@ namespace LootSort
             if (rentFailed) rentFailure.text = Format(TextKey.RentFailed, nextRent);
         }
 
-        int SalePrice(LootItem item)
+        decimal SalePrice(LootItem item)
         {
-            if (!demandEnabled || item != demandItem) return item.sellPrice;
+            decimal price = item.sellPrice * PriceMultiplier;
+            if (!demandEnabled || item != demandItem) return price;
             hud.PopDemand();
-            return item.sellPrice * demandMultiplier;
+            return price * demandMultiplier;
         }
     }
 }

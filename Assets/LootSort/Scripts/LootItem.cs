@@ -14,7 +14,7 @@ namespace LootSort
         public Sprite icon;
         public Color fallback = Color.green;
         public bool available;
-        [Min(0), Tooltip("Lifetime sales in gold required for free stocking.")]
-        public int unlockSales;
+        [Min(1), Tooltip("Shop level required for free stocking.")]
+        public int unlockLevel = 1;
     }
 }

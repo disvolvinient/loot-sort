@@ -8,8 +8,14 @@ namespace LootSort
     public sealed partial class Shop
     {
         [Header("Shop progression")]
-        [Tooltip("ON = Paid (buy or skip). OFF = Free (automatic at each item's sales threshold).")]
+        [Tooltip("ON = Paid (buy or skip). OFF = Free (automatic at each item's shop level).")]
         public bool paidStockOffers;
+        [Min(0)] public int pricePercentPerLevel = 10;
+        public TMP_Text priceText;
+        decimal PriceMultiplier => 1m + pricePercentPerLevel * (decimal)shopLevel / 100m;
+        string PriceFactor => PriceMultiplier.ToString("0.0#", System.Globalization.CultureInfo.InvariantCulture);
+        int displayedPricePercent;
+        bool levelPending, showingLevel;
         public TMP_Text levelText, salesText, nextText, collectionText;
         public Image levelFill, nextIcon;
         public TMP_Text totalSalesText, stageGainText, clearCollection;
@@ -39,6 +45,7 @@ namespace LootSort
 
         void ResetLevels()
         {
+            levelPending = showingLevel = false;
             renovation = 0;
             showingRenovation = false;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -67,7 +74,7 @@ namespace LootSort
                 if (!item || inventory.Owned.Contains(item)) continue;
                 if (paidStockOffers && inventory.EligibleAt.TryGetValue(item, out int eligible) &&
                     eligible > round) continue;
-                if (!next || (paidStockOffers ? item.stockCost < next.stockCost : item.unlockSales < next.unlockSales))
+                if (!next || (paidStockOffers ? item.stockCost < next.stockCost : item.unlockLevel < next.unlockLevel))
                     next = item;
             }
             return next;
@@ -77,7 +84,7 @@ namespace LootSort
         {
             if (paidStockOffers || RentDue) return false;
             bool changed = false;
-            for (var item = NextItem(); item && item.unlockSales <= cumulativeSales; item = NextItem())
+            for (var item = NextItem(); item && item.unlockLevel <= shopLevel; item = NextItem())
             {
                 inventory.Stock(item);
                 celebrations.Enqueue(item);
@@ -93,8 +100,10 @@ namespace LootSort
             int credited = Mathf.Min(int.MaxValue - cumulativeSales, amount);
             cumulativeSales += credited;
             stageGain += credited;
+            int previousLevel = shopLevel;
             int previousTier = evolution.TierAt(shopLevel);
             shopLevel = Mathf.Max(shopLevel, table.LevelAt(cumulativeSales));
+            if (shopLevel > previousLevel) levelPending = true;
             int newTier = evolution.TierAt(shopLevel);
             if (evolution.evolutionEnabled && newTier > previousTier)
                 renovation = newTier;
@@ -113,21 +122,24 @@ namespace LootSort
         void UpdateLevels()
         {
             if (displayedPaid != paidStockOffers) ApplyStockMode();
-            if (displayedJapanese != language.Japanese || displayedPaid != paidStockOffers) RefreshLevels();
+            if (displayedJapanese != language.Japanese || displayedPaid != paidStockOffers || displayedPricePercent != pricePercentPerLevel) RefreshLevels();
             if (!evolution.evolutionEnabled && renovation != 0)
             {
                 renovation = 0;
                 if (showingRenovation) AcceptUnlock();
             }
-            if (celebrating || showingRenovation || (celebrations.Count == 0 && renovation == 0) || held) return;
+            if (unlockPopup.activeSelf || retryPopup.activeSelf || held || (finished && !cleared)) return;
+            if (!levelPending && renovation == 0 && celebrations.Count == 0) return;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (debugOverlay && debugOverlay.activeSelf) return;
 #endif
-            if (RentDue && renovation == 0) return;
-            showingRenovation = renovation > 0;
-            if (!showingRenovation) celebrating = celebrations.Dequeue();
-            evolution.popupLogo.gameObject.SetActive(showingRenovation);
-            unlockIcon.gameObject.SetActive(!showingRenovation);
+            if (RentDue && renovation == 0 && !levelPending) return;
+            showingLevel = levelPending;
+            levelPending = false;
+            showingRenovation = !showingLevel && renovation > 0;
+            if (!showingLevel && !showingRenovation) celebrating = celebrations.Dequeue();
+            evolution.popupLogo.gameObject.SetActive(showingRenovation || showingLevel);
+            unlockIcon.gameObject.SetActive(celebrating);
             RefreshLevels();
             unlockPopup.transform.SetAsLastSibling();
             unlockPopup.SetActive(true);
@@ -140,6 +152,7 @@ namespace LootSort
         void AcceptUnlock()
         {
             unlockPopup.SetActive(false);
+            showingLevel = false;
             if (showingRenovation) renovation = 0;
             showingRenovation = false;
             celebrating = null;
@@ -152,6 +165,9 @@ namespace LootSort
             string Label(TextKey key) => UiText.Table.Get(key, displayedJapanese);
             string Format(TextKey key, object value) => string.Format(Label(key), value);
             levelText.text = Format(TextKey.Level, shopLevel);
+            displayedPricePercent = pricePercentPerLevel;
+            priceText.text = Format(TextKey.Prices, PriceFactor);
+            RefreshRetryLabels();
             int[] levels = table.levelThresholds;
             bool max = shopLevel > levels.Length;
             int start = max || shopLevel == 1 ? 0 : levels[shopLevel - 2];
@@ -167,7 +183,13 @@ namespace LootSort
                 $"{inventory.Owned.Count}/{table.catalog.Length}");
             totalSalesText.text = Format(TextKey.TotalSales, cumulativeSales);
             stageGainText.text = Format(TextKey.StageGain, stageGain);
-            if (showingRenovation)
+            if (showingLevel)
+            {
+                unlockTitle.text = Format(TextKey.LevelUp, shopLevel);
+                unlockName.text = Format(TextKey.PriceUp, PriceFactor);
+                unlockButtonText.text = Label(TextKey.Accept);
+            }
+            else if (showingRenovation)
             {
                 unlockTitle.text = Label(TextKey.Renovated);
                 unlockName.text = Format(TextKey.ShopTier, renovation);

@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 namespace LootSort
 {
@@ -8,7 +9,9 @@ namespace LootSort
         [Header("Counter deadline")]
         public bool deadlineEnabled = true;
         [Min(0)] public int counterBonus = 20;
-        public TMP_Text deadlineText;
+        public TMP_Text deadlineText, gaugeLabel;
+        public Image gaugeTrack, gaugeFill;
+        int moveBudget, counterRemaining;
         public TMP_Text deadlineFailure;
 
         [Header("Combo bonus")]
@@ -41,7 +44,9 @@ namespace LootSort
         {
             ResetChallenges();
             counterDone = !playing || stage.counter == 0;
-            remainingMoves = Mathf.Max(1, stage.counterMoves);
+            moveBudget = remainingMoves = Mathf.Max(1, stage.counterMoves);
+            counterRemaining = playing ? stage.counter : 0;
+            deadlineFailed = deadlineEnabled && remainingMoves < counterRemaining;
             UpdateChallenges(true);
         }
 
@@ -53,17 +58,14 @@ namespace LootSort
             movesSinceSale++;
             if (counterDone) return;
             if (deadlineEnabled) remainingMoves--;
-            counterDone = true;
-            foreach (Transform cell in counter.transform)
-            {
-                if (!cell.GetComponent<SlotView>().content.item) continue;
-                counterDone = false;
-                break;
-            }
+            counterRemaining = 0;
+            foreach (var cell in slots)
+                if (cell.content.item && cell.transform.parent == counter.transform) counterRemaining++;
+            counterDone = counterRemaining == 0;
             if (deadlineEnabled)
             {
                 // Emptying on the final move is safe, but only an early clear earns gold.
-                deadlineFailed = !counterDone && remainingMoves <= 0;
+                deadlineFailed = remainingMoves < counterRemaining;
                 if (counterDone && remainingMoves > 0 && counterBonus > 0)
                 {
                     earnings += counterBonus;
@@ -75,14 +77,16 @@ namespace LootSort
             UpdateChallenges(true);
         }
 
-        int WithCombo(int price)
+        int WithCombo(decimal price)
         {
-            if (!comboEnabled) return price;
+            // Round only once, after level, demand and combo multipliers.
+            int Gold(decimal value) => (int)System.Math.Round(value, System.MidpointRounding.AwayFromZero);
+            if (!comboEnabled) return Gold(price);
             comboCount = Expired() ? 1 : comboCount + 1;
             lastSale = Time.unscaledTime;
             movesSinceSale = 0;
             int percent = Mathf.Min(maximumBonusPercent, (comboCount - 1) * bonusPercent);
-            return price + (price * percent + 50) / 100;
+            return Gold(price * (100m + percent) / 100m);
         }
 
         void UpdateChallenges(bool force = false)
@@ -97,13 +101,19 @@ namespace LootSort
             {
                 rendered = state;
                 deadlineFailure.gameObject.SetActive(deadlineEnabled && deadlineFailed);
-                deadlineFailure.text = UiText.Table.Get(TextKey.CounterFailed, language.Japanese);
+                deadlineFailure.text = UiText.Table.Get(remainingMoves > 0 ? TextKey.CounterImpossible : TextKey.CounterFailed, language.Japanese);
                 deadlinePanel.gameObject.SetActive(deadlineEnabled && (!counterDone || reward) && !deadlineFailed);
-                var key = reward ? TextKey.CounterBonus : remainingMoves == 1 ? TextKey.CounterLast : TextKey.CounterMoves;
-                deadlineText.text = string.Format(UiText.Table.Get(key, language.Japanese),
-                    reward ? counterBonus : remainingMoves);
-                deadlineText.color = urgent ? new Color32(255, 80, 75, 255) :
-                    reward ? new Color32(255, 223, 65, 255) : new Color32(255, 239, 195, 255);
+                gaugeLabel.gameObject.SetActive(!reward);
+                gaugeTrack.gameObject.SetActive(!reward);
+                gaugeLabel.text = UiText.Table.Get(TextKey.CounterGauge, language.Japanese);
+                float fraction = Mathf.Clamp01((float)remainingMoves / moveBudget);
+                gaugeFill.rectTransform.localScale = new Vector3(fraction, 1, 1);
+                gaugeFill.color = urgent ? new Color32(228, 48, 57, 255) :
+                    fraction <= .5f ? new Color32(236, 173, 37, 255) : new Color32(32, 176, 94, 255);
+                deadlineText.rectTransform.anchoredPosition = reward ? Vector2.zero : gaugeTrack.rectTransform.anchoredPosition;
+                deadlineText.text = reward ? string.Format(UiText.Table.Get(TextKey.CounterBonus, language.Japanese),
+                    counterBonus) : remainingMoves.ToString();
+                deadlineText.color = reward ? new Color32(255, 223, 65, 255) : Color.white;
             }
             if (!deadlinePanel.gameObject.activeSelf) return;
             float scale = urgent ? 1 + .045f * Mathf.Sin(Time.unscaledTime * 9) :
