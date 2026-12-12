@@ -28,23 +28,35 @@ MonoBehaviour:
     shelves: 4
     counter: 3
     empty: 3
+    layers: 1
+    layeredSlots: 0
   - types: 4
     shelves: 5
     counter: 6
     empty: 3
+    layers: 1
+    layeredSlots: 0
   - types: 5
     shelves: 6
     counter: 6
     empty: 3
+    layers: 1
+    layeredSlots: 0
   - types: 5
     shelves: 6
     counter: 9
     empty: 3
+    layers: 2
+    layeredSlots: 6
   - types: 6
     shelves: 7
     counter: 9
     empty: 3
+    layers: 2
+    layeredSlots: 12
   - types: 6
     shelves: 7
     counter: 12
     empty: 3
+    layers: 2
+    layeredSlots: 0

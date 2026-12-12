@@ -42,9 +42,13 @@ namespace LootSort
         ShopLanguage language;
         LanguageOverride lastLanguage;
         bool pendingClear;
+        [Min(0)] public float hitPaddingDp = 5f;
+        Canvas rootCanvas;
+        float appliedPadding = -1;
 
         void Awake()
         {
+            rootCanvas = GetComponentInParent<Canvas>().rootCanvas;
             language = GetComponent<ShopLanguage>();
             var saved = ShopProgress.Load(table, out inventory, out guaranteed);
             if (saved != null)
@@ -167,6 +171,7 @@ namespace LootSort
             foreach (Transform shelf in shelfArea.transform) Destroy(shelf.gameObject);
             foreach (Transform cell in counter.transform) Destroy(cell.gameObject);
             slots.Clear();
+            appliedPadding = -1;
         }
 
         void Begin()
@@ -190,10 +195,39 @@ namespace LootSort
             hud.gold.text = earnings.ToString();
             for (int i = 0; i < slots.Count; i++)
             {
-                slots[i].content.Show(board?[i]);
+                slots[i].Deal(board?.front[i], board != null && i < board.back.Length ? board.back[i] : null);
                 slots[i].shop = this;
             }
             CheckEnd();
+        }
+
+        void LateUpdate()
+        {
+            if (slots.Count == 0) return;
+            float dpi = UnityEngine.Device.Screen.dpi;
+            float padding = hitPaddingDp * (dpi > 0 ? dpi / 160f : 1f) / rootCanvas.scaleFactor;
+            if (Mathf.Approximately(appliedPadding, padding)) return;
+            appliedPadding = padding;
+            foreach (var cell in slots)
+                cell.background.raycastPadding = Vector4.one * -padding;
+        }
+
+        internal SlotView NearestSlot(Vector2 point, Camera camera)
+        {
+            SlotView nearest = null;
+            float best = float.PositiveInfinity;
+            foreach (var cell in slots)
+            {
+                var rect = cell.background.rectTransform;
+                if (!RectTransformUtility.RectangleContainsScreenPoint(rect, point, camera,
+                    cell.background.raycastPadding)) continue;
+                var center = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(rect.rect.center));
+                float distance = (point - center).sqrMagnitude;
+                if (distance >= best) continue;
+                best = distance;
+                nearest = cell;
+            }
+            return nearest;
         }
 
         internal void Tap(SlotView target)
@@ -216,9 +250,11 @@ namespace LootSort
             if (!IsEmptyShelfSlot(target)) return;
             Select(null);
             target.content.Show(source.content.item);
-            source.content.Show(null);
+            source.Pop();
             target.content.motion.Land();
             sounds.Play(ShopSounds.Cue.Drop);
+            if (source.transform.IsChildOf(shelfArea.transform) && source.transform.parent != target.transform.parent)
+                SellIfMatched(source.transform);
             SellIfMatched(target.transform);
             CheckEnd();
         }
@@ -343,18 +379,18 @@ namespace LootSort
         void SellIfMatched(Transform destination)
         {
             var shelf = destination.parent.GetComponentsInChildren<SlotView>();
-            var item = shelf[0].content.item;
-            if (!item) return;
-            foreach (var cell in shelf)
-                if (cell.content.item != item) return;
-
-            feedback.Sale(shelf, item);
-            sounds.Play(ShopSounds.Cue.Sale);
-            haptics.Play(ShopHaptics.Pattern.Light);
-            foreach (var cell in shelf)
-                cell.content.Show(null);
-            earnings += item.sellPrice;
-            hud.gold.text = earnings.ToString();
+            while (shelf[0].content.item)
+            {
+                var item = shelf[0].content.item;
+                foreach (var cell in shelf)
+                    if (cell.content.item != item) return;
+                feedback.Sale(shelf, item);
+                sounds.Play(ShopSounds.Cue.Sale);
+                haptics.Play(ShopHaptics.Pattern.Light);
+                foreach (var cell in shelf) cell.Pop();
+                earnings += item.sellPrice;
+                hud.gold.text = earnings.ToString();
+            }
         }
 
         void Select(SlotView next)
