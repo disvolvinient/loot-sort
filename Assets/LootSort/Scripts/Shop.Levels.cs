@@ -32,7 +32,8 @@ namespace LootSort
             evolution = GetComponent<ShopEvolution>();
             cumulativeSales = saved?.cumulativeSales ?? 0;
             stageGain = saved?.stageGain ?? 0;
-            shopLevel = table.LevelAt(cumulativeSales);
+            // Preserve earned levels and their shop visuals across threshold changes.
+            shopLevel = Mathf.Max(saved?.shopLevel ?? 1, table.LevelAt(cumulativeSales));
             if (saved != null && (saved.IsLegacy || saved.shopLevel != shopLevel)) SaveProgress();
         }
 
@@ -93,7 +94,7 @@ namespace LootSort
             cumulativeSales += credited;
             stageGain += credited;
             int previousTier = evolution.TierAt(shopLevel);
-            shopLevel = table.LevelAt(cumulativeSales);
+            shopLevel = Mathf.Max(shopLevel, table.LevelAt(cumulativeSales));
             int newTier = evolution.TierAt(shopLevel);
             if (evolution.evolutionEnabled && newTier > previousTier)
                 renovation = newTier;
@@ -152,8 +153,8 @@ namespace LootSort
             string Format(TextKey key, object value) => string.Format(Label(key), value);
             levelText.text = Format(TextKey.Level, shopLevel);
             int[] levels = table.levelThresholds;
-            int start = shopLevel == 1 ? 0 : levels[shopLevel - 2];
             bool max = shopLevel > levels.Length;
+            int start = max || shopLevel == 1 ? 0 : levels[shopLevel - 2];
             float progress = max ? 1 : Mathf.InverseLerp(start, levels[shopLevel - 1], cumulativeSales);
             levelFill.rectTransform.localScale = new Vector3(progress, 1, 1);
             salesText.text = max ? Label(TextKey.MaxLevel) : $"{cumulativeSales}/{levels[shopLevel - 1]}G";

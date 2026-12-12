@@ -31,7 +31,7 @@ namespace LootSort
         public LootItem[] catalog;
         public Stage[] stages;
         [Tooltip("Cumulative gold required for levels 2, 3, and higher, in ascending order.")]
-        public int[] levelThresholds = { 150, 400, 850, 1500, 2500, 4000, 6000, 8500, 12000 };
+        public int[] levelThresholds = { 300, 800, 1700, 3000, 5000, 8000, 12000, 17000, 24000 };
 
         public int LevelAt(int sales)
         {
