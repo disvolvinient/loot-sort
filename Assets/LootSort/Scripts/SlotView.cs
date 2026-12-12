@@ -72,7 +72,7 @@ namespace LootSort
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData.button == PointerEventData.InputButton.Left)
-                shop.Tap(this);
+                shop.Tap(this, eventData);
         }
     }
 }

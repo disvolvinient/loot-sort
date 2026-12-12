@@ -33,9 +33,9 @@ namespace LootSort
         bool cleared;
         public Color dropColor = new Color32(118, 164, 85, 255);
         [Min(0)] public float returnSeconds = 0.15f;
-        SlotView held, hover;
+        SlotView held;
+        ShelfTarget hover;
         int pointer;
-        Color hoverColor;
         ShopFeedback feedback;
         ShopSounds sounds;
         ShopHaptics haptics;
@@ -220,7 +220,9 @@ namespace LootSort
             for (int i = 0; i < stage.shelves; i++)
             {
                 var shelf = Instantiate(shelfPrefab, shelfArea.transform);
-                slots.AddRange(shelf.GetComponentsInChildren<SlotView>());
+                var cells = shelf.GetComponentsInChildren<SlotView>();
+                shelf.AddComponent<ShelfTarget>().Initialize(this, cells);
+                slots.AddRange(cells);
             }
             for (int i = 0; i < stage.counter; i++)
                 slots.Add(Instantiate(slotPrefab, counter.transform));
@@ -264,15 +266,20 @@ namespace LootSort
             return nearest;
         }
 
-        internal void Tap(SlotView target)
+        internal void Tap(SlotView target, PointerEventData pointer)
         {
             if (held || finished) return;
-            if (target.content.item)
+            if (selected && selected != target && target.transform.parent.TryGetComponent<ShelfTarget>(out var shelf))
             {
-                Select(target == selected ? null : target);
+                TapShelf(shelf, pointer);
                 return;
             }
-            if (selected) Move(selected, target);
+            if (target.content.item) Select(target == selected ? null : target);
+        }
+
+        internal void TapShelf(ShelfTarget shelf, PointerEventData pointer)
+        {
+            if (!held && !finished && selected) Move(selected, shelf.NearestEmpty(pointer));
         }
 
         bool IsEmptyShelfSlot(SlotView slot) =>
@@ -288,9 +295,11 @@ namespace LootSort
             target.content.motion.Land();
             sounds.Play(ShopSounds.Cue.Drop);
             CountMove();
-            ResolveShelf(target.transform.parent);
+            bool sold = ResolveShelf(target.transform.parent);
             if (source.transform.parent != target.transform.parent && source.transform.IsChildOf(shelfArea.transform))
-                ResolveShelf(source.transform.parent);
+                sold |= ResolveShelf(source.transform.parent);
+            // A matching placement gets one distinct sale pattern, including simultaneous chains.
+            haptics.Play(sold ? ShopHaptics.Pattern.Sale : ShopHaptics.Pattern.Placement);
             CheckEnd();
         }
 
@@ -322,18 +331,16 @@ namespace LootSort
         SlotView EmptyUnder(PointerEventData e)
         {
             var hit = e.pointerCurrentRaycast.gameObject;
-            var slot = hit ? hit.GetComponentInParent<SlotView>() : null;
-            return IsEmptyShelfSlot(slot) ? slot : null;
+            var shelf = hit ? hit.GetComponentInParent<ShelfTarget>() : null;
+            return shelf ? shelf.NearestEmpty(e) : null;
         }
 
-        void Highlight(SlotView next)
+        void Highlight(ShelfTarget next)
         {
             if (hover == next) return;
-            if (hover) hover.background.color = hoverColor;
+            if (hover) hover.Highlight(false);
             hover = next;
-            if (!hover) return;
-            hoverColor = hover.background.color;
-            hover.background.color = dropColor;
+            if (hover) hover.Highlight(true);
         }
 
         internal void Drag(SlotView source, PointerEventData e)
@@ -342,7 +349,8 @@ namespace LootSort
             Select(null);
             Follow(e);
             held.content.motion.Lean(e.delta.x / Mathf.Max(.001f, Time.unscaledDeltaTime));
-            Highlight(EmptyUnder(e));
+            var target = EmptyUnder(e);
+            Highlight(target ? target.transform.parent.GetComponent<ShelfTarget>() : null);
         }
 
         internal void Release(SlotView source, PointerEventData e)
@@ -431,8 +439,9 @@ namespace LootSort
             feedback.RevealOffer();
         }
 
-        void ResolveShelf(Transform row)
+        bool ResolveShelf(Transform row)
         {
+            bool sold = false;
             var shelf = row.GetComponentsInChildren<SlotView>();
             bool chained = false;
             if (System.Array.TrueForAll(shelf, cell => !cell.content.item) &&
@@ -445,17 +454,18 @@ namespace LootSort
             {
                 var item = shelf[0].content.item;
                 foreach (var cell in shelf)
-                    if (cell.content.item != item) return;
+                    if (cell.content.item != item) return sold;
                 int payout = WithCombo(SalePrice(item));
                 feedback.Sale(shelf, item, payout, comboCount, language.Japanese, chained);
                 sounds.Play(ShopSounds.Cue.Sale);
-                haptics.Play(ShopHaptics.Pattern.Light);
+                sold = true;
                 foreach (var cell in shelf) cell.AdvanceLayer();
                 chained = true;
                 earnings += payout;
                 EarnSales(payout);
                 hud.gold.text = earnings.ToString();
             }
+            return sold;
         }
 
         void Select(SlotView next)
