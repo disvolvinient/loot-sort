@@ -10,15 +10,43 @@ namespace LootSort
         [Min(1)] public int demandMultiplier = 2;
         [Header("Rent")]
         public bool rentEnabled = true;
-        [Min(0)] public int baseRent = 50;
-        [Min(0)] public int rentIncrease = 5;
+        [Min(1)] public int rentInterval = 3;
+        [Min(0)] public int baseRent = 300;
+        [Min(0)] public int rentIncrease = 200;
         public TMPro.TMP_Text rentFailure;
 
         readonly System.Random demandRandom = new();
         LootItem demandItem;
         bool rentFailed;
-        (bool demand, int multiplier, bool rent, int cost, bool japanese) displayed;
-        int Rent => baseRent + (round - 1) * rentIncrease;
+        int nextRent, stagesUntilRent;
+        bool RentDue => rentEnabled && !pendingClear && stagesUntilRent == 1;
+        (bool demand, int multiplier, bool rent, int cost, int remaining, bool covered, bool japanese) displayed;
+
+        void LoadRent(ShopProgress saved)
+        {
+            if (saved != null && !saved.IsLegacy)
+            {
+                nextRent = saved.nextRent;
+                stagesUntilRent = saved.stagesUntilRent;
+                return;
+            }
+            // A pending clear has already settled the displayed round.
+            int completed = saved == null ? 0 : saved.round - (saved.pendingClear ? 0 : 1);
+            int interval = Mathf.Max(1, rentInterval);
+            stagesUntilRent = interval - completed % interval;
+            nextRent = (int)System.Math.Min(int.MaxValue, baseRent + (long)(completed / interval) * rentIncrease);
+        }
+
+        bool PayRent()
+        {
+            rentFailed = earnings < nextRent;
+            if (rentFailed) return false;
+            earnings -= nextRent;
+            hud.gold.text = earnings.ToString();
+            nextRent = (int)System.Math.Min(int.MaxValue, (long)nextRent + rentIncrease);
+            stagesUntilRent = Mathf.Max(1, rentInterval);
+            return true;
+        }
 
         void BeginEconomy(BoardGenerator.Board board)
         {
@@ -37,15 +65,23 @@ namespace LootSort
 
         void RefreshEconomy(bool force = false)
         {
-            var state = (demandEnabled, demandMultiplier, rentEnabled, Rent, language.Japanese);
+            var state = (demandEnabled, demandMultiplier, rentEnabled, nextRent, stagesUntilRent, earnings >= nextRent, language.Japanese);
             if (!force && displayed == state) return;
+            if (displayed.rent && !rentEnabled && !finished && GrantMilestones())
+            {
+                RefreshLevels();
+                SaveProgress();
+            }
             displayed = state;
             string Format(TextKey key, int amount) =>
                 string.Format(UiText.Table.Get(key, language.Japanese), amount);
             hud.Display(demandEnabled ? demandItem : null, Format(TextKey.DemandFactor, demandMultiplier),
-                rentEnabled ? Format(TextKey.Rent, Rent) : null);
+                rentEnabled ? Format(TextKey.Rent, nextRent) + "\n" +
+                    Format(stagesUntilRent == 1 ? TextKey.RentLast : TextKey.RentIn, stagesUntilRent) : null);
+            hud.rent.color = earnings >= nextRent ? new Color32(118, 255, 142, 255) : new Color32(255, 112, 105, 255);
+            hud.rent.rectTransform.localScale = Vector3.one * (stagesUntilRent == 1 ? 1.1f : 1);
             rentFailure.gameObject.SetActive(rentFailed && rentEnabled);
-            if (rentFailed) rentFailure.text = Format(TextKey.RentFailed, Rent);
+            if (rentFailed) rentFailure.text = Format(TextKey.RentFailed, nextRent);
         }
 
         int SalePrice(LootItem item)

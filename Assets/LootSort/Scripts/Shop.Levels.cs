@@ -8,6 +8,7 @@ namespace LootSort
     public sealed partial class Shop
     {
         [Header("Shop progression")]
+        [Tooltip("ON = Paid (buy or skip). OFF = Free (automatic at each item's sales threshold).")]
         public bool paidStockOffers;
         public TMP_Text levelText, salesText, nextText, collectionText;
         public Image levelFill, nextIcon;
@@ -65,7 +66,7 @@ namespace LootSort
                 if (!item || inventory.Owned.Contains(item)) continue;
                 if (paidStockOffers && inventory.EligibleAt.TryGetValue(item, out int eligible) &&
                     eligible > round) continue;
-                if (!next || (paidStockOffers ? item.stockCost < next.stockCost : item.unlockLevel < next.unlockLevel))
+                if (!next || (paidStockOffers ? item.stockCost < next.stockCost : item.unlockSales < next.unlockSales))
                     next = item;
             }
             return next;
@@ -73,9 +74,9 @@ namespace LootSort
 
         bool GrantMilestones()
         {
-            if (paidStockOffers) return false;
+            if (paidStockOffers || RentDue) return false;
             bool changed = false;
-            for (var item = NextItem(); item && item.unlockLevel <= shopLevel; item = NextItem())
+            for (var item = NextItem(); item && item.unlockSales <= cumulativeSales; item = NextItem())
             {
                 inventory.Stock(item);
                 celebrations.Enqueue(item);
@@ -101,9 +102,16 @@ namespace LootSort
             SaveProgress();
         }
 
+        void ApplyStockMode()
+        {
+            if (GrantMilestones()) SaveProgress();
+            RefreshLevels();
+            if (finished && pendingClear) ShowClearChoice();
+        }
+
         void UpdateLevels()
         {
-            if (displayedPaid != paidStockOffers && !finished && GrantMilestones()) SaveProgress();
+            if (displayedPaid != paidStockOffers) ApplyStockMode();
             if (displayedJapanese != language.Japanese || displayedPaid != paidStockOffers) RefreshLevels();
             if (!evolution.evolutionEnabled && renovation != 0)
             {
@@ -114,6 +122,7 @@ namespace LootSort
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (debugOverlay && debugOverlay.activeSelf) return;
 #endif
+            if (RentDue && renovation == 0) return;
             showingRenovation = renovation > 0;
             if (!showingRenovation) celebrating = celebrations.Dequeue();
             evolution.popupLogo.gameObject.SetActive(showingRenovation);

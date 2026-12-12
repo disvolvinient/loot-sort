@@ -29,42 +29,65 @@ namespace LootSort
             {
                 int empty = 0;
                 for (int i = 0; i < Capacity; i++) if (!front[i]) empty++;
-                if (empty == Capacity && System.Array.TrueForAll(front, item => !item)) return true;
+                if (empty == Capacity && System.Array.TrueForAll(front, item => !item))
+                    return System.Array.TrueForAll(back, item => !item);
                 if (empty == 0) return false;
 
-                // A shallow row can always be evacuated when there are three vacancies.
-                int row = -1;
-                if (empty >= 3)
+                if (empty < 3)
                 {
-                    for (int i = 0; i < Capacity; i += 3)
+                    if (!CompletePartial()) return false;
+                    continue;
+                }
+
+                // Prioritize covered shelves, then counter throughput and short moves.
+                int row = -1, best = -1, counterTake = 0;
+                LootItem triple = null;
+                for (int i = 0; i < front.Length; i++)
+                {
+                    var item = front[i];
+                    if (!item || System.Array.IndexOf(front, item) != i || !Available(item)) continue;
+                    int counter = 0;
+                    for (int j = Capacity; j < front.Length; j++)
+                        if (front[j] == item) counter++;
+                    for (int r = 0; r < Capacity; r += 3)
                     {
-                        if (back[i] || back[i + 1] || back[i + 2]) continue;
-                        row = i;
-                        if (!front[i] && !front[i + 1] && !front[i + 2]) break;
+                        int coverage = 0, keep = 0, remove = 0;
+                        for (int j = r; j < r + 3; j++)
+                        {
+                            if (back[j]) coverage++;
+                            if (front[j] == item) keep++;
+                            else if (front[j]) remove++;
+                        }
+                        // A sale frees only the cells that have no rear item.
+                        int take = System.Math.Min(System.Math.Min(3 - keep, counter), empty - coverage);
+                        if (take < 3 - keep && take < counter)
+                        {
+                            int visible = 0;
+                            for (int j = 0; j < Capacity; j++) if (front[j] == item) visible++;
+                            if (visible + take < 3) continue;
+                        }
+                        int score = (coverage > 0 ? 100 : 0) + coverage + 6 - remove + keep;
+                        if (budget > 0) score += take * 8;
+                        if (score <= best) continue;
+                        best = score;
+                        counterTake = take;
+                        row = r;
+                        triple = item;
                     }
                 }
-                if (row >= 0)
-                {
-                    for (int i = row; i < row + 3; i++)
-                        if (front[i])
-                            for (int j = 0; j < Capacity; j++)
-                                if (j / 3 != row / 3 && !front[j]) { Move(i, j); break; }
-                    // Prefer exposing buried stock before consuming the counter.
-                    LootItem triple = null;
-                    for (int i = 0; i < front.Length; i++)
+                if (!triple) return false;
+                for (int i = row; i < row + 3; i++)
+                    if (front[i] && front[i] != triple)
+                        for (int j = 0; j < Capacity; j++)
+                            if (j / 3 != row / 3 && !front[j]) { Move(i, j); break; }
+                int needed = 0;
+                for (int i = row; i < row + 3; i++) if (!front[i]) needed++;
+                for (int i = row; i < row + 3 && needed > 0; i++)
+                    if (!front[i])
                     {
-                        if (!front[i] || !Available(front[i])) continue;
-                        triple = front[i];
-                        if (i < Capacity && back[i]) break;
+                        if (!Fill(i, triple, counterTake-- > 0)) return false;
+                        needed--;
                     }
-                    if (budget > 0)
-                        for (int i = Capacity; i < front.Length; i++)
-                            if (front[i] && Available(front[i])) { triple = front[i]; break; }
-                    if (!triple) return false;
-                    for (int j = row; j < row + 3; j++)
-                        if (!Fill(j, triple)) return false;
-                }
-                else if (!CompletePartial()) return false;
             }
             return false;
         }
@@ -104,13 +127,13 @@ namespace LootSort
             return false;
         }
 
-        bool Fill(int target, LootItem item)
+        bool Fill(int target, LootItem item, bool useCounter = true)
         {
-            if (budget > 0)
+            if (useCounter)
                 for (int i = Capacity; i < front.Length; i++)
                     if (front[i] == item)
                     {
-                        if (steps >= budget) return false;
+                        if (budget > 0 && steps >= budget) return false;
                         Move(i, target);
                         return true;
                     }
@@ -128,8 +151,7 @@ namespace LootSort
             moves?.Add((source, target));
             steps++;
             front[target] = front[source];
-            Pop(source);
-            if (source < Capacity) Sell(source / 3 * 3);
+            front[source] = null;
             Sell(target / 3 * 3);
         }
 

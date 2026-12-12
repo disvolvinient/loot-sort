@@ -13,7 +13,7 @@ namespace LootSort
         GameObject debugOverlay;
         TMP_Text demandState, rentState, languageState, resetSaveLabel, resetPrefsLabel;
         TMP_Text deadlineState, comboState;
-        TMP_Text evolutionState, previewState;
+        TMP_Text evolutionState, previewState, stockingState;
         string awaitingReset;
 
         void InstallDebugMenu()
@@ -49,6 +49,7 @@ namespace LootSort
         void UpdateDebugLabels()
         {
             if (!debugOverlay || !debugOverlay.activeSelf) return;
+            stockingState.text = paidStockOffers ? "Stocking mode   Paid" : "Stocking mode   Free";
             demandState.text = demandEnabled ? "Demand   ON" : "Demand   OFF";
             rentState.text = rentEnabled ? "Rent   ON" : "Rent   OFF";
             deadlineState.text = deadlineEnabled ? "Counter deadline   ON" : "Counter deadline   OFF";
@@ -76,6 +77,28 @@ namespace LootSort
                 ShopSounds.ReloadMuteSettings();
             }
             ResetSave();
+        }
+
+        void DebugPayRent()
+        {
+            if (!rentEnabled || finished) return;
+            CloseDebug();
+            Select(null);
+            int amount = nextRent;
+            if (PayRent())
+            {
+                // Keep the manual payment on retry without banking unsaved stage income.
+                stageStartGold = Mathf.Max(0, stageStartGold - amount);
+                GrantMilestones();
+                RefreshLevels();
+                SaveProgress();
+            }
+            else
+            {
+                cleared = false;
+                FinishBoard();
+            }
+            RefreshEconomy(true);
         }
 
         void DebugAdvance()
@@ -136,7 +159,7 @@ namespace LootSort
             int row = 0;
             TMP_Text ActionButton(string name, Action action, bool reset = false)
             {
-                var button = Box(panel, name, 538 - row++ * 88, 612, 76);
+                var button = Box(panel, name, 538 - row++ * 76, 612, 68);
                 var bg = button.gameObject.AddComponent<Image>();
                 bg.color = reset ? new Color32(92, 46, 49, 255) : new Color32(46, 53, 64, 255);
                 var input = button.gameObject.AddComponent<Button>();
@@ -151,7 +174,12 @@ namespace LootSort
             }
 
             demandState = ActionButton("Demand", () => { demandEnabled = !demandEnabled; RefreshEconomy(); });
-            rentState = ActionButton("Rent", () => { rentEnabled = !rentEnabled; RefreshEconomy(); });
+            rentState = ActionButton("Rent", () =>
+            {
+                rentEnabled = !rentEnabled;
+                RefreshEconomy();
+            });
+            ActionButton("Pay rent now", DebugPayRent);
             deadlineState = ActionButton("Counter deadline", () => { deadlineEnabled = !deadlineEnabled; UpdateChallenges(); });
             comboState = ActionButton("Combo bonus", () => { comboEnabled = !comboEnabled; UpdateChallenges(); });
             evolutionState = ActionButton("Shop evolution", () =>
@@ -160,6 +188,11 @@ namespace LootSort
                 evolution.Refresh();
             });
             previewState = ActionButton("Cycle shop tier", evolution.CyclePreview);
+            stockingState = ActionButton("Stocking mode", () =>
+            {
+                paidStockOffers = !paidStockOffers;
+                ApplyStockMode();
+            });
             ActionButton("Add 500G", () =>
             {
                 stageStartGold += 500;

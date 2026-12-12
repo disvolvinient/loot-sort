@@ -39,31 +39,27 @@ public static class LayerBoardTests
                     Check(!required || board.front.Contains(required), "new stock");
 
                     // Replay the witness with independent FIFO slots and a global sale scan.
-                    var cells = board.front.Select(i => new Queue<LootItem>()).ToArray();
-                    for (int i = 0; i < cells.Length; i++)
-                    {
-                        if (board.front[i]) cells[i].Enqueue(board.front[i]);
-                        if (i < capacity && board.back[i])
-                        {
-                            Check(cells[i].Count == 1, "hidden under empty");
-                            cells[i].Enqueue(board.back[i]);
-                        }
-                    }
-                    bool Match(int i) => cells[i].Count > 0 && cells[i+1].Count > 0 && cells[i+2].Count > 0 &&
-                        cells[i].Peek() == cells[i+1].Peek() && cells[i].Peek() == cells[i+2].Peek();
+                    var cells = board.front.ToArray();
+                    var rear = board.back.ToArray();
+                    for (int i = 0; i < capacity; i++) Check(!rear[i] || cells[i], "hidden under empty");
+                    bool Match(int i) => cells[i] && cells[i] == cells[i+1] && cells[i] == cells[i+2];
                     for (int i = 0; i < capacity; i += 3) Check(!Match(i), "initial match");
                     var moves = new List<(int from, int to)>();
                     Check(BoardSolution.TrySolve(board, moves, row.counterMoves), "no solution");
                     Check(moves.FindLastIndex(m => m.from >= capacity) < row.counterMoves, "counter deadline");
                     foreach (var move in moves)
                     {
-                        Check(move.to < capacity && cells[move.to].Count == 0 && cells[move.from].Count > 0, "illegal move");
-                        cells[move.to].Enqueue(cells[move.from].Dequeue());
+                        Check(move.to < capacity && !cells[move.to] && cells[move.from], "illegal move");
+                        cells[move.to] = cells[move.from];
+                        cells[move.from] = null;
                         for (int i = 0; i < capacity; i += 3)
                             while (Match(i))
-                                for (int k = 0; k < 3; k++) cells[i+k].Dequeue();
+                                {
+                                    Array.Copy(rear, i, cells, i, 3);
+                                    Array.Clear(rear, i, 3);
+                                }
                     }
-                    Check(cells.All(c => c.Count == 0), "unsold");
+                    Check(cells.All(c => !c) && rear.All(c => !c), "unsold");
                     steps += moves.Count;
                 }
                 report.Add($"S{stage}: 500 solved, {steps} moves");

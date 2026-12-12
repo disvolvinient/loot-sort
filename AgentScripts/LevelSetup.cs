@@ -110,7 +110,7 @@ public static class LevelSetup
         int number=2;
         foreach(var item in table.catalog.Where(i=>!i.available).OrderBy(i=>i.stockCost))
         {
-            if(item.unlockLevel<=1)item.unlockLevel=number;
+            if(item.unlockSales<=0)item.unlockSales=table.levelThresholds[number-2];
             number++;
             EditorUtility.SetDirty(item);
         }
@@ -146,6 +146,6 @@ public static class LevelSetup
         s.unlockPopup.SetActive(false);
         var bg=s.GetComponent<ShopBackdrop>();
         bg.overlays=bg.overlays.Append((RectTransform)s.unlockPopup.transform).Distinct().ToArray();
-        return $"Thresholds {table.levelThresholds.Length} levels {string.Join(",",table.catalog.Select(i=>i.unlockLevel))} paid {s.paidStockOffers} fill {s.levelFill.sprite}";
+        return $"Thresholds {table.levelThresholds.Length} sales {string.Join(",",table.catalog.Select(i=>i.unlockSales))} paid {s.paidStockOffers} fill {s.levelFill.sprite}";
     }
 }

@@ -102,13 +102,13 @@ namespace LootSort
 
         public void ClearBurst() => particles.Burst(Vector2.zero, true);
 
-        public void Sale(SlotView[] shelf, LootItem item, int payout, int combo, bool japanese)
+        public void Sale(SlotView[] shelf, LootItem item, int payout, int combo, bool japanese, bool chained)
         {
             // Animate copies so the real slots can be emptied and reused immediately.
-            StartCoroutine(Receipt(shelf, item, payout, combo, japanese));
+            StartCoroutine(Receipt(shelf, item, payout, combo, japanese, chained));
         }
 
-        System.Collections.IEnumerator Receipt(SlotView[] shelf, LootItem item, int payout, int combo, bool japanese)
+        System.Collections.IEnumerator Receipt(SlotView[] shelf, LootItem item, int payout, int combo, bool japanese, bool chained)
         {
             var layer = new GameObject("Sale", typeof(RectTransform)).GetComponent<RectTransform>();
             layer.SetParent(transform, false);
@@ -121,6 +121,37 @@ namespace LootSort
                 copy.preserveAspect = true;
                 copy.rectTransform.sizeDelta = icon.rect.size;
                 copy.transform.position = icon.position;
+            }
+            // A chained sale clears the live fronts immediately. Finish their advance on the copies.
+            if (chained)
+            {
+                var starts = new Vector3[copies.Length];
+                var ends = new Vector3[copies.Length];
+                for (int i = 0; i < copies.Length; i++)
+                {
+                    var cell = shelf[i];
+                    starts[i] = copies[i].transform.position;
+                    ends[i] = starts[i] - cell.transform.TransformVector(Vector3.up *
+                        (((RectTransform)cell.transform).rect.height * cell.rearOffset));
+                }
+                for (float age = 0; age < SlotView.AdvanceTime; age += Time.unscaledDeltaTime)
+                {
+                    float progress = Mathf.SmoothStep(0, 1, age / SlotView.AdvanceTime);
+                    for (int i = 0; i < copies.Length; i++)
+                    {
+                        var copy = copies[i];
+                        copy.transform.position = Vector3.Lerp(starts[i], ends[i], progress);
+                        copy.transform.localScale = Vector3.one * Mathf.Lerp(shelf[i].rearScale, 1, progress);
+                        float light = Mathf.Lerp(shelf[i].rearBrightness, 1, progress);
+                        copy.color = new Color(light, light, light, 1);
+                    }
+                    yield return null;
+                }
+                for (int i = 0; i < copies.Length; i++)
+                {
+                    copies[i].transform.position = ends[i];
+                    copies[i].color = Color.white;
+                }
             }
             Vector3 origin = copies[1].transform.localPosition;
             particles.Burst(origin, false);

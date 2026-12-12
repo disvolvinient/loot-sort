@@ -62,6 +62,7 @@ namespace LootSort
             stageStartGold = earnings;
             lastLanguage = language.languageOverride;
             language.SetRound(round);
+            LoadRent(saved);
             LoadLevels(saved);
         }
 
@@ -85,6 +86,8 @@ namespace LootSort
             // Only bank completed sales at clear. Retry discards partial-round earnings.
             new ShopProgress
             {
+                nextRent = nextRent,
+                stagesUntilRent = stagesUntilRent,
                 money = pendingClear ? earnings : stageStartGold,
                 cumulativeSales = cumulativeSales,
                 shopLevel = shopLevel,
@@ -119,6 +122,7 @@ namespace LootSort
             titleScreen.SetActive(true);
             demandItem = null;
             rentFailed = false;
+            LoadRent(null);
             ResetChallenges();
             ResetLevels();
         }
@@ -152,7 +156,7 @@ namespace LootSort
 
         void ResolveOffer(bool buy)
         {
-            if (!finished || !offered) return;
+            if (!finished || !offered || !paidStockOffers) return;
             if (buy)
             {
                 earnings -= offered.stockCost;
@@ -280,12 +284,10 @@ namespace LootSort
             if (!IsEmptyShelfSlot(target)) return;
             Select(null);
             target.content.Show(source.content.item);
-            source.Pop();
+            source.content.Show(null);
             target.content.motion.Land();
             sounds.Play(ShopSounds.Cue.Drop);
             CountMove();
-            if (source.transform.IsChildOf(shelfArea.transform) && source.transform.parent != target.transform.parent)
-                SellIfMatched(source.transform);
             SellIfMatched(target.transform);
             CheckEnd();
         }
@@ -383,58 +385,65 @@ namespace LootSort
         void CheckEnd()
         {
             // Completed triples have already been sold before checking capacity.
-            cleared = slots.TrueForAll(s => !s.content.item);
+            cleared = slots.TrueForAll(s => !s.content.item && !s.Behind);
             if (!cleared && !deadlineFailed && slots.Exists(IsEmptyShelfSlot)) return;
 
             if (cleared && !pendingClear && rentEnabled)
             {
-                if (earnings < Rent)
-                {
-                    cleared = false;
-                    rentFailed = true;
-                    RefreshEconomy(true);
-                }
-                else
-                {
-                    earnings -= Rent;
-                    hud.gold.text = earnings.ToString();
-                }
+                if (stagesUntilRent > 1) stagesUntilRent--;
+                else cleared = PayRent();
+                RefreshEconomy(true);
             }
+            FinishBoard();
+        }
+
+        void FinishBoard()
+        {
             finished = true;
             sounds.Play(cleared ? ShopSounds.Cue.Clear : ShopSounds.Cue.GameOver);
             haptics.Play(cleared ? ShopHaptics.Pattern.Medium : ShopHaptics.Pattern.Double);
             if (cleared)
             {
                 feedback.ClearBurst();
-                guaranteed = paidStockOffers ? null : unlockedThisStage;
                 pendingClear = true;
+                GrantMilestones();
+                guaranteed = paidStockOffers ? null : unlockedThisStage;
                 SaveProgress();
                 RefreshLevels();
-                offered = paidStockOffers ? inventory.Offer(round, earnings) : null;
-                if (offered)
-                {
-                    offer.Show(offered);
-                    sounds.Play(ShopSounds.Cue.Offer);
-                    feedback.RevealOffer();
-                    return;
-                }
+                ShowClearChoice();
             }
-            (cleared ? clearPopup : gameOverPopup).SetActive(true);
+            else gameOverPopup.SetActive(true);
+        }
+
+        void ShowClearChoice()
+        {
+            offered = paidStockOffers ? inventory.Offer(round, earnings) : null;
+            clearPopup.SetActive(!offered);
+            if (!offered)
+            {
+                offer.gameObject.SetActive(false);
+                return;
+            }
+            offer.Show(offered);
+            sounds.Play(ShopSounds.Cue.Offer);
+            feedback.RevealOffer();
         }
 
         void SellIfMatched(Transform destination)
         {
             var shelf = destination.parent.GetComponentsInChildren<SlotView>();
+            bool chained = false;
             while (shelf[0].content.item)
             {
                 var item = shelf[0].content.item;
                 foreach (var cell in shelf)
                     if (cell.content.item != item) return;
                 int payout = WithCombo(SalePrice(item));
-                feedback.Sale(shelf, item, payout, comboCount, language.Japanese);
+                feedback.Sale(shelf, item, payout, comboCount, language.Japanese, chained);
                 sounds.Play(ShopSounds.Cue.Sale);
                 haptics.Play(ShopHaptics.Pattern.Light);
-                foreach (var cell in shelf) cell.Pop();
+                foreach (var cell in shelf) cell.AdvanceAfterSale();
+                chained = true;
                 earnings += payout;
                 EarnSales(payout);
                 hud.gold.text = earnings.ToString();

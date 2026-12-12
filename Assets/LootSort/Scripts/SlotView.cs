@@ -40,7 +40,14 @@ namespace LootSort
             rect.anchoredPosition = Vector2.zero;
         }
 
-        internal void Pop() => Deal(Behind, null);
+        internal const float AdvanceTime = .22f;
+
+        internal void AdvanceAfterSale()
+        {
+            Deal(Behind, null);
+            if (content.item)
+                content.motion.Advance(((RectTransform)transform).rect.height * rearOffset, rearScale, rearBrightness);
+        }
 
         // Both clicks and drag hover pass through the same GraphicRaycaster.
         public bool IsRaycastLocationValid(Vector2 position, Camera eventCamera) =>

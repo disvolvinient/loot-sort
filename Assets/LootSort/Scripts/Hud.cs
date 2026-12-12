@@ -14,14 +14,20 @@ namespace LootSort
         public RectTransform purse;
         public RectTransform coin;
 
-        Vector2 purseSize, coinHome, goldHome;
+        Vector2 purseSize, coinHome, coinSize, goldHome;
         Vector2 stageHome, stageSize;
         float stageMin;
         float popTime;
 
         public void InitializeEconomy()
         {
+            rent.rectTransform.sizeDelta = new Vector2(218, 62);
+            rent.rectTransform.anchoredPosition = new Vector2(rent.rectTransform.anchoredPosition.x, -23);
+            rent.lineSpacing = -13;
+            rent.fontSizeMin = 16;
+            rent.fontSizeMax = 24;
             purseSize = purse.sizeDelta;
+            coinSize = coin.sizeDelta;
             coinHome = coin.anchoredPosition;
             goldHome = gold.rectTransform.anchoredPosition;
             stageHome = stage.rectTransform.anchoredPosition;
@@ -45,8 +51,9 @@ namespace LootSort
             bool renting = cost != null;
             rent.gameObject.SetActive(renting);
             rent.text = cost ?? "";
-            purse.sizeDelta = purseSize + (renting ? Vector2.up * 24 : Vector2.zero);
-            var lift = renting ? Vector2.up * 18 : Vector2.zero;
+            purse.sizeDelta = purseSize + (renting ? Vector2.up * 36 : Vector2.zero);
+            var lift = renting ? Vector2.up * 33 : Vector2.zero;
+            coin.sizeDelta = coinSize * (renting ? .84f : 1);
             coin.anchoredPosition = coinHome + lift;
             gold.rectTransform.anchoredPosition = goldHome + lift;
         }

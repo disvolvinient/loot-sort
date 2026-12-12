@@ -5,7 +5,7 @@ namespace LootSort
 {
     public sealed class ItemMotion : MonoBehaviour
     {
-        enum Pose { Rest, Held, Landing, Returning }
+        enum Pose { Rest, Held, Landing, Returning, Advancing }
         Pose pose;
         Vector3 rest, offset;
         float age, duration, tilt;
@@ -23,6 +23,7 @@ namespace LootSort
         public void ResetPose()
         {
             if (pose == Pose.Rest) return;
+            if (pose == Pose.Advancing) AdvanceFrame(1);
             pose = Pose.Rest;
             transform.localRotation = Quaternion.identity;
             transform.localScale = Vector3.one;
@@ -64,6 +65,27 @@ namespace LootSort
             pose = Pose.Returning;
         }
 
+        float rearLight;
+        public void Advance(float height, float scale, float brightness)
+        {
+            ResetPose();
+            rest = transform.localPosition;
+            baseScale = scale;
+            rearLight = brightness;
+            offset = Vector3.up * height;
+            age = 0;
+            pose = Pose.Advancing;
+            AdvanceFrame(0);
+        }
+
+        void AdvanceFrame(float progress)
+        {
+            transform.localPosition = rest + offset * (1 - progress);
+            transform.localScale = Vector3.one * Mathf.Lerp(baseScale, 1, progress);
+            float light = Mathf.Lerp(rearLight, 1, progress);
+            GetComponent<ItemView>().icon.color = new Color(light, light, light, 1);
+        }
+
         void LateUpdate()
         {
             if (pose == Pose.Rest) return;
@@ -75,6 +97,11 @@ namespace LootSort
                 transform.localRotation = Quaternion.Slerp(transform.localRotation,
                     Quaternion.Euler(0, 0, tilt), 1 - Mathf.Exp(-22 * dt));
                 tilt *= Mathf.Exp(-9 * dt);
+            }
+            else if (pose == Pose.Advancing)
+            {
+                AdvanceFrame(Mathf.SmoothStep(0, 1, age / SlotView.AdvanceTime));
+                if (age >= SlotView.AdvanceTime) ResetPose();
             }
             else if (pose == Pose.Returning)
             {

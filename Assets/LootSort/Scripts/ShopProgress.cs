@@ -33,12 +33,18 @@ namespace LootSort
     }
 
     [Serializable]
-    internal sealed class ShopProgress : LegacyShopProgress
+    internal class SalesShopProgress : LegacyShopProgress
+    {
+        public int cumulativeSales, shopLevel, stageGain;
+    }
+
+    [Serializable]
+    internal sealed class ShopProgress : SalesShopProgress
     {
         const string Key = "LootSort.Progress";
-        const int CurrentVersion = 2;
-        public int cumulativeSales, shopLevel, stageGain;
-        public bool IsLegacy => version == 1;
+        const int CurrentVersion = 3;
+        public int nextRent, stagesUntilRent;
+        public bool IsLegacy => version < CurrentVersion;
 
         public void Save(Inventory inventory, LootItem guaranteed)
         {
@@ -66,13 +72,20 @@ namespace LootSort
                 data = JsonUtility.FromJson<ShopProgress>(json);
             }
             catch (ArgumentException) { return null; }
-            if (data == null || (!data.IsLegacy && data.version != CurrentVersion) || data.owned == null ||
+            if (data == null || data.version < 1 || data.version > CurrentVersion || data.owned == null ||
                 data.cooldowns == null || data.stage < 1 || data.round < data.stage ||
                 data.money < 0 || !Enum.IsDefined(typeof(LanguageOverride), data.language)) return null;
 
-            LegacyShopProgress signed = data.IsLegacy ? JsonUtility.FromJson<LegacyShopProgress>(json) : data;
+            // Verify the exact historical field set before migrating any values.
+            LegacyShopProgress signed = data.version switch
+            {
+                1 => JsonUtility.FromJson<LegacyShopProgress>(json),
+                2 => JsonUtility.FromJson<SalesShopProgress>(json),
+                _ => data
+            };
             if (!signed.ValidChecksum()) return null;
-            if (!data.IsLegacy && (data.cumulativeSales < 0 || data.shopLevel < 1 ||
+            if (!data.IsLegacy && (data.nextRent < 0 || data.stagesUntilRent < 1)) return null;
+            if (data.version >= 2 && (data.cumulativeSales < 0 || data.shopLevel < 1 ||
                 data.stageGain < 0 || data.stageGain > data.cumulativeSales)) return null;
 
             var restored = new Inventory(table);
@@ -95,7 +108,7 @@ namespace LootSort
 
             inventory = restored;
             guaranteed = required;
-            if (data.IsLegacy)
+            if (data.version == 1)
             {
                 // Version one tracked net funds and purchases, but not historical rent.
                 long estimate = data.money;
