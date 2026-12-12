@@ -5,26 +5,40 @@ using UnityEngine;
 namespace LootSort
 {
     [Serializable]
-    internal sealed class ShopProgress
+    // This field order is also the canonical JSON used by the version-one checksum.
+    internal class LegacyShopProgress
     {
-        const string Key = "LootSort.Progress";
-        const int CurrentVersion = 1;
-
         [Serializable]
-        struct Cooldown
+        protected struct Cooldown
         {
             public string item;
             public int eligibleRound;
         }
 
-        [SerializeField] int version;
-        [SerializeField] string[] owned;
-        [SerializeField] Cooldown[] cooldowns;
-        [SerializeField] string requiredItem;
-        [SerializeField] string checksum;
+        [SerializeField] protected int version;
+        [SerializeField] protected string[] owned;
+        [SerializeField] protected Cooldown[] cooldowns;
+        [SerializeField] protected string requiredItem;
+        [SerializeField] protected string checksum;
         public int money, stage, round;
         public bool pendingClear;
         public LanguageOverride language;
+
+        public bool ValidChecksum()
+        {
+            var expected = checksum;
+            checksum = "";
+            return Hash128.Compute(JsonUtility.ToJson(this)).ToString() == expected;
+        }
+    }
+
+    [Serializable]
+    internal sealed class ShopProgress : LegacyShopProgress
+    {
+        const string Key = "LootSort.Progress";
+        const int CurrentVersion = 2;
+        public int cumulativeSales, shopLevel, stageGain;
+        public bool IsLegacy => version == 1;
 
         public void Save(Inventory inventory, LootItem guaranteed)
         {
@@ -52,13 +66,14 @@ namespace LootSort
                 data = JsonUtility.FromJson<ShopProgress>(json);
             }
             catch (ArgumentException) { return null; }
-            if (data == null || data.version != CurrentVersion || data.owned == null ||
+            if (data == null || (!data.IsLegacy && data.version != CurrentVersion) || data.owned == null ||
                 data.cooldowns == null || data.stage < 1 || data.round < data.stage ||
                 data.money < 0 || !Enum.IsDefined(typeof(LanguageOverride), data.language)) return null;
 
-            var expected = data.checksum;
-            data.checksum = "";
-            if (Hash128.Compute(JsonUtility.ToJson(data)).ToString() != expected) return null;
+            LegacyShopProgress signed = data.IsLegacy ? JsonUtility.FromJson<LegacyShopProgress>(json) : data;
+            if (!signed.ValidChecksum()) return null;
+            if (!data.IsLegacy && (data.cumulativeSales < 0 || data.shopLevel < 1 ||
+                data.stageGain < 0 || data.stageGain > data.cumulativeSales)) return null;
 
             var restored = new Inventory(table);
             LootItem Find(string name) => Array.Find(table.catalog, item => item && item.name == name);
@@ -80,6 +95,15 @@ namespace LootSort
 
             inventory = restored;
             guaranteed = required;
+            if (data.IsLegacy)
+            {
+                // Version one tracked net funds and purchases, but not historical rent.
+                long estimate = data.money;
+                foreach (var item in restored.Owned)
+                    if (!item.available) estimate += item.stockCost;
+                data.cumulativeSales = (int)Math.Min(int.MaxValue, estimate);
+                data.shopLevel = table.LevelAt(data.cumulativeSales);
+            }
             return data;
         }
 

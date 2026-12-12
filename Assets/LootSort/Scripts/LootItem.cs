@@ -14,5 +14,6 @@ namespace LootSort
         public Sprite icon;
         public Color fallback = Color.green;
         public bool available;
+        [Min(1)] public int unlockLevel = 1;
     }
 }

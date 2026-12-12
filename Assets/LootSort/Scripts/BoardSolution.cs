@@ -16,10 +16,11 @@ namespace LootSort
             moves = trace;
         }
 
-        public static bool TrySolve(BoardGenerator.Board board, List<(int from, int to)> trace = null)
+        int steps, budget;
+        public static bool TrySolve(BoardGenerator.Board board, List<(int from, int to)> trace = null, int counterMoves = 0)
         {
             trace?.Clear();
-            return new BoardSolution(board, trace).Solve();
+            return new BoardSolution(board, trace) { budget = counterMoves }.Solve();
         }
 
         bool Solve()
@@ -56,6 +57,9 @@ namespace LootSort
                         triple = front[i];
                         if (i < Capacity && back[i]) break;
                     }
+                    if (budget > 0)
+                        for (int i = Capacity; i < front.Length; i++)
+                            if (front[i] && Available(front[i])) { triple = front[i]; break; }
                     if (!triple) return false;
                     for (int j = row; j < row + 3; j++)
                         if (!Fill(j, triple)) return false;
@@ -102,6 +106,14 @@ namespace LootSort
 
         bool Fill(int target, LootItem item)
         {
+            if (budget > 0)
+                for (int i = Capacity; i < front.Length; i++)
+                    if (front[i] == item)
+                    {
+                        if (steps >= budget) return false;
+                        Move(i, target);
+                        return true;
+                    }
             for (int i = 0; i < front.Length; i++)
                 if (i / 3 != target / 3 && front[i] == item)
                 {
@@ -114,6 +126,7 @@ namespace LootSort
         void Move(int source, int target)
         {
             moves?.Add((source, target));
+            steps++;
             front[target] = front[source];
             Pop(source);
             if (source < Capacity) Sell(source / 3 * 3);

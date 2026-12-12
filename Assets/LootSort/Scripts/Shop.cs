@@ -62,12 +62,18 @@ namespace LootSort
             stageStartGold = earnings;
             lastLanguage = language.languageOverride;
             language.SetRound(round);
+            LoadLevels(saved);
         }
 
         void Update()
         {
             if (lastLanguage != language.languageOverride) SaveProgress();
-            if (!titleScreen.activeSelf) RefreshEconomy();
+            if (!titleScreen.activeSelf)
+            {
+                RefreshEconomy();
+                UpdateChallenges();
+                UpdateLevels();
+            }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (debugOverlay && debugOverlay.activeSelf) UpdateDebugLabels();
 #endif
@@ -80,6 +86,9 @@ namespace LootSort
             new ShopProgress
             {
                 money = pendingClear ? earnings : stageStartGold,
+                cumulativeSales = cumulativeSales,
+                shopLevel = shopLevel,
+                stageGain = pendingClear ? stageGain : 0,
                 stage = stageNumber,
                 round = round,
                 pendingClear = pendingClear,
@@ -110,6 +119,8 @@ namespace LootSort
             titleScreen.SetActive(true);
             demandItem = null;
             rentFailed = false;
+            ResetChallenges();
+            ResetLevels();
         }
 #endif
 
@@ -124,6 +135,7 @@ namespace LootSort
             gameOverPopup.GetComponentInChildren<Button>(true).onClick.AddListener(Continue);
             startButton.onClick.AddListener(StartGame);
             hud.InitializeEconomy();
+            unlockAccept.onClick.AddListener(AcceptUnlock);
             hud.gameObject.SetActive(false);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (Debug.isDebugBuild) InstallDebugMenu();
@@ -166,7 +178,11 @@ namespace LootSort
             if (cleared)
             {
                 round++;
-                if (inventory.Complete && !guaranteed) stageNumber++;
+                if (paidStockOffers)
+                {
+                    if (inventory.Complete && !guaranteed) stageNumber++;
+                }
+                else stageNumber++;
             }
             else earnings = stageStartGold;
             pendingClear = false;
@@ -192,8 +208,11 @@ namespace LootSort
             clearPopup.SetActive(false);
             gameOverPopup.SetActive(false);
             var stage = table.Get(stageNumber);
-            var board = pendingClear ? null : BoardGenerator.Deal(table, stageNumber, inventory.Owned, guaranteed);
+            var board = pendingClear ? null : BoardGenerator.Deal(table, stageNumber, inventory.Owned, guaranteed,
+                deadlineEnabled ? stage.counterMoves : 0);
             BeginEconomy(board);
+            BeginChallenges(stage, board != null);
+            BeginLevels();
             for (int i = 0; i < stage.shelves; i++)
             {
                 var shelf = Instantiate(shelfPrefab, shelfArea.transform);
@@ -264,6 +283,7 @@ namespace LootSort
             source.Pop();
             target.content.motion.Land();
             sounds.Play(ShopSounds.Cue.Drop);
+            CountMove();
             if (source.transform.IsChildOf(shelfArea.transform) && source.transform.parent != target.transform.parent)
                 SellIfMatched(source.transform);
             SellIfMatched(target.transform);
@@ -364,7 +384,7 @@ namespace LootSort
         {
             // Completed triples have already been sold before checking capacity.
             cleared = slots.TrueForAll(s => !s.content.item);
-            if (!cleared && slots.Exists(IsEmptyShelfSlot)) return;
+            if (!cleared && !deadlineFailed && slots.Exists(IsEmptyShelfSlot)) return;
 
             if (cleared && !pendingClear && rentEnabled)
             {
@@ -386,10 +406,11 @@ namespace LootSort
             if (cleared)
             {
                 feedback.ClearBurst();
-                guaranteed = null;
+                guaranteed = paidStockOffers ? null : unlockedThisStage;
                 pendingClear = true;
                 SaveProgress();
-                offered = inventory.Offer(round, earnings);
+                RefreshLevels();
+                offered = paidStockOffers ? inventory.Offer(round, earnings) : null;
                 if (offered)
                 {
                     offer.Show(offered);
@@ -409,12 +430,13 @@ namespace LootSort
                 var item = shelf[0].content.item;
                 foreach (var cell in shelf)
                     if (cell.content.item != item) return;
-                int payout = SalePrice(item);
-                feedback.Sale(shelf, item, payout);
+                int payout = WithCombo(SalePrice(item));
+                feedback.Sale(shelf, item, payout, comboCount, language.Japanese);
                 sounds.Play(ShopSounds.Cue.Sale);
                 haptics.Play(ShopHaptics.Pattern.Light);
                 foreach (var cell in shelf) cell.Pop();
                 earnings += payout;
+                EarnSales(payout);
                 hud.gold.text = earnings.ToString();
             }
         }

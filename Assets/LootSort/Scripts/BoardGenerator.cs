@@ -20,7 +20,8 @@ namespace LootSort
         }
 
         public static Board Deal(StageTable table, int number,
-            System.Collections.Generic.IEnumerable<LootItem> inventory = null, LootItem required = null)
+            System.Collections.Generic.IEnumerable<LootItem> inventory = null, LootItem required = null,
+            int counterMoves = 0)
         {
             var row = table.Get(number);
             var owned = (inventory ?? table.catalog.Where(i => i && i.available)).Where(i => i).Distinct().ToArray();
@@ -56,7 +57,14 @@ namespace LootSort
 
             for (int attempt = 0; attempt < 128; attempt++)
             {
-                Shuffle(pool, visible);
+                if (attempt >= 64 && counterMoves > 0 && row.counter % ShelfSize == 0)
+                {
+                    // Tight custom budgets can require selling directly from the counter.
+                    for (int i = 0; i < visible; i++)
+                        pool[i] = owned[(i / ShelfSize) % kinds];
+                    Shuffle(pool, row.counter);
+                }
+                else Shuffle(pool, visible);
                 Array.Clear(board.front, 0, capacity);
                 Array.Copy(pool, row.counter, board.front, 0, capacity - row.empty);
                 Array.Copy(pool, 0, board.front, capacity, row.counter);
@@ -71,7 +79,9 @@ namespace LootSort
                 foreach (int slot in positions)
                     if (n < hidden.Length && board.front[slot]) board.back[slot] = hidden[n++];
 
-                if (BoardSolution.TrySolve(board)) return board;
+                // Even a deliberately impossible test budget must allow the board to open.
+                int limit = counterMoves > 0 ? Math.Max(row.counter, counterMoves) : 0;
+                if (BoardSolution.TrySolve(board, counterMoves: limit)) return board;
             }
             throw new InvalidOperationException("No solvable deal for this stage configuration.");
         }

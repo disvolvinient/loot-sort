@@ -6,7 +6,9 @@ namespace LootSort
 {
     public enum LanguageOverride { Auto, English, Japanese }
     public enum TextKey { Title, Start, Stage, Clear, Next, GameOver, Retry, NewItem, Stock, Skip,
-        Rent, RentFailed, DemandFactor }
+        Rent, RentFailed, DemandFactor, CounterMoves, CounterLast, CounterFailed, CounterBonus, Combo,
+        Level, NextUnlock, Collection, Complete, TotalSales, StageGain, UnlockTitle, Accept, MaxLevel,
+        Renovated, ShopTier }
 
     [Serializable]
     public class UiText

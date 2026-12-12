@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Stages
   m_EditorClassIdentifier: Assembly-CSharp::LootSort.StageTable
   catalog:
-  - {fileID: 11400000, guid: 3304afbbbb3a576498ff2fa57bfa54fc, type: 2}
   - {fileID: 11400000, guid: 7ca2b15976d73714f854eb28cdb17097, type: 2}
   - {fileID: 11400000, guid: 87d4423ac2d572241b2815d6060b6479, type: 2}
   - {fileID: 11400000, guid: 61762caa03d91ee4cba4b3c0aa9a19a9, type: 2}
   - {fileID: 11400000, guid: 454414adf44771a45963d9fcc7fbc111, type: 2}
+  - {fileID: 11400000, guid: 3304afbbbb3a576498ff2fa57bfa54fc, type: 2}
   - {fileID: 11400000, guid: 988f2c86a4c4818418ff21f2e5455448, type: 2}
   - {fileID: 11400000, guid: 314f1ad30b11b3a4185588cd898c1dc3, type: 2}
   - {fileID: 11400000, guid: 94fc3e9791cd8104ca5156d8aadd2dbd, type: 2}
@@ -27,36 +27,43 @@ MonoBehaviour:
   - types: 3
     shelves: 4
     counter: 3
+    counterMoves: 9
     empty: 3
     layers: 1
     layeredSlots: 0
   - types: 4
     shelves: 5
     counter: 6
+    counterMoves: 18
     empty: 3
     layers: 1
     layeredSlots: 0
   - types: 5
     shelves: 6
     counter: 6
+    counterMoves: 18
     empty: 3
     layers: 1
     layeredSlots: 0
   - types: 5
     shelves: 6
     counter: 9
+    counterMoves: 27
     empty: 3
     layers: 2
     layeredSlots: 6
   - types: 6
     shelves: 7
     counter: 9
+    counterMoves: 27
     empty: 3
     layers: 2
     layeredSlots: 12
   - types: 6
     shelves: 7
     counter: 12
+    counterMoves: 36
     empty: 3
     layers: 2
     layeredSlots: 0
+  levelThresholds: 960000009001000052030000dc050000c4090000a00f00007017000034210000e02e0000

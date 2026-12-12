@@ -12,6 +12,8 @@ namespace LootSort
         readonly Queue<float> logoTaps = new();
         GameObject debugOverlay;
         TMP_Text demandState, rentState, languageState, resetSaveLabel, resetPrefsLabel;
+        TMP_Text deadlineState, comboState;
+        TMP_Text evolutionState, previewState;
         string awaitingReset;
 
         void InstallDebugMenu()
@@ -49,6 +51,11 @@ namespace LootSort
             if (!debugOverlay || !debugOverlay.activeSelf) return;
             demandState.text = demandEnabled ? "Demand   ON" : "Demand   OFF";
             rentState.text = rentEnabled ? "Rent   ON" : "Rent   OFF";
+            deadlineState.text = deadlineEnabled ? "Counter deadline   ON" : "Counter deadline   OFF";
+            comboState.text = comboEnabled ? "Combo bonus   ON" : "Combo bonus   OFF";
+            evolutionState.text = evolution.evolutionEnabled ? "Shop evolution   ON" : "Shop evolution   OFF";
+            previewState.text = "Cycle shop tier   " + (evolution.PreviewTier > 0 ?
+                evolution.PreviewTier.ToString() : "Auto");
             languageState.text = "Language   " + language.languageOverride;
             resetSaveLabel.text = awaitingReset == "save" ? "Confirm Reset Save" : "Reset Save";
             resetPrefsLabel.text = awaitingReset == "prefs" ? "Confirm Reset ALL PlayerPrefs" : "Reset PlayerPrefs";
@@ -121,15 +128,15 @@ namespace LootSort
             outside.transition = Selectable.Transition.None;
             outside.onClick.AddListener(CloseDebug);
 
-            var panel = Box(overlay, "Panel", 0, 680, 1010);
+            var panel = Box(overlay, "Panel", 0, 680, 1370);
             panel.gameObject.AddComponent<Image>().color = new Color32(19, 22, 29, 255);
             // Consume blank panel clicks before they bubble to the outside button.
             panel.gameObject.AddComponent<UnityEngine.EventSystems.EventTrigger>();
-            Label(panel, "DEBUG", 440);
+            Label(panel, "DEBUG", 628);
             int row = 0;
             TMP_Text ActionButton(string name, Action action, bool reset = false)
             {
-                var button = Box(panel, name, 328 - row++ * 108, 612, 90);
+                var button = Box(panel, name, 538 - row++ * 88, 612, 76);
                 var bg = button.gameObject.AddComponent<Image>();
                 bg.color = reset ? new Color32(92, 46, 49, 255) : new Color32(46, 53, 64, 255);
                 var input = button.gameObject.AddComponent<Button>();
@@ -145,12 +152,26 @@ namespace LootSort
 
             demandState = ActionButton("Demand", () => { demandEnabled = !demandEnabled; RefreshEconomy(); });
             rentState = ActionButton("Rent", () => { rentEnabled = !rentEnabled; RefreshEconomy(); });
+            deadlineState = ActionButton("Counter deadline", () => { deadlineEnabled = !deadlineEnabled; UpdateChallenges(); });
+            comboState = ActionButton("Combo bonus", () => { comboEnabled = !comboEnabled; UpdateChallenges(); });
+            evolutionState = ActionButton("Shop evolution", () =>
+            {
+                evolution.evolutionEnabled = !evolution.evolutionEnabled;
+                evolution.Refresh();
+            });
+            previewState = ActionButton("Cycle shop tier", evolution.CyclePreview);
             ActionButton("Add 500G", () =>
             {
                 stageStartGold += 500;
                 earnings += 500;
                 hud.gold.text = earnings.ToString();
                 SaveProgress();
+            });
+            ActionButton("+1000 cumulative sales", () => EarnSales(1000));
+            ActionButton("Level up", () =>
+            {
+                if (shopLevel <= table.levelThresholds.Length)
+                    EarnSales(table.levelThresholds[shopLevel - 1] - cumulativeSales);
             });
             ActionButton("Skip to next stage", DebugAdvance);
             languageState = ActionButton("Language", () =>

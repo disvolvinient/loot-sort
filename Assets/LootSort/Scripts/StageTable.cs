@@ -8,6 +8,7 @@ namespace LootSort
         [Min(1)] public int types;
         [Min(1)] public int shelves;
         [Min(0)] public int counter;
+        [Min(1)] public int counterMoves;
         [Min(0)] public int empty;
         [Range(1, 2)] public int layers;
         [Tooltip("Slots with a second layer, in groups of three. Zero fills every occupied shelf slot.")]
@@ -29,6 +30,15 @@ namespace LootSort
     {
         public LootItem[] catalog;
         public Stage[] stages;
+        [Tooltip("Cumulative gold required for levels 2, 3, and higher, in ascending order.")]
+        public int[] levelThresholds = { 150, 400, 850, 1500, 2500, 4000, 6000, 8500, 12000 };
+
+        public int LevelAt(int sales)
+        {
+            int level = 1;
+            while (level <= levelThresholds.Length && sales >= levelThresholds[level - 1]) level++;
+            return level;
+        }
         public Stage Get(int number) => stages[Mathf.Clamp(number - 1, 0, stages.Length - 1)];
     }
 }

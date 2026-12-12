@@ -25,6 +25,13 @@ namespace LootSort
             original = (Texture2D)wall.texture;
         }
 
+        public void SetWall(Texture2D texture)
+        {
+            if (original == texture) return;
+            original = texture;
+            previousSize = Vector2.zero;
+        }
+
         public bool Fit(out float extra, out float center)
         {
             var size = canvas.rect.size;

@@ -19,3 +19,4 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 70e92df91699f664ab5bad7bf4723022, type: 3}
   fallback: {r: 0, g: 1, b: 0, a: 1}
   available: 0
+  unlockLevel: 6

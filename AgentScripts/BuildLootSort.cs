@@ -77,7 +77,7 @@ public static class BuildLootSort
             AssetDatabase.CreateAsset(item,Root + "Data/" + names[i] + ".asset");
         }
         Stage Row(int types,int shelves,int counter,int layers=1,int layeredSlots=0) =>
-            new Stage{types=types,shelves=shelves,counter=counter,empty=3,layers=layers,layeredSlots=layeredSlots};
+            new Stage{types=types,shelves=shelves,counter=counter,counterMoves=counter*3,empty=3,layers=layers,layeredSlots=layeredSlots};
         table.stages = new[]{Row(3,4,3),Row(4,5,6),Row(5,6,6),Row(5,6,9,2,6),Row(6,7,9,2,12),Row(6,7,12,2)};
         AssetDatabase.CreateAsset(table,Root+"Data/Stages.asset");
         return table;

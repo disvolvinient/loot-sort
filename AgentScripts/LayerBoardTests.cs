@@ -24,7 +24,7 @@ public static class LayerBoardTests
                     var row = table.Get(stage);
                     var owned = table.catalog.Take(Math.Min(4 + stage, table.catalog.Length)).ToArray();
                     var required = n % 2 == 0 ? owned.Last() : null;
-                    var board = BoardGenerator.Deal(table, stage, owned, required);
+                    var board = BoardGenerator.Deal(table, stage, owned, required, row.counterMoves);
                     int capacity = row.shelves * 3;
                     void Check(bool valid, string message)
                     {
@@ -53,7 +53,8 @@ public static class LayerBoardTests
                         cells[i].Peek() == cells[i+1].Peek() && cells[i].Peek() == cells[i+2].Peek();
                     for (int i = 0; i < capacity; i += 3) Check(!Match(i), "initial match");
                     var moves = new List<(int from, int to)>();
-                    Check(BoardSolution.TrySolve(board, moves), "no solution");
+                    Check(BoardSolution.TrySolve(board, moves, row.counterMoves), "no solution");
+                    Check(moves.FindLastIndex(m => m.from >= capacity) < row.counterMoves, "counter deadline");
                     foreach (var move in moves)
                     {
                         Check(move.to < capacity && cells[move.to].Count == 0 && cells[move.from].Count > 0, "illegal move");

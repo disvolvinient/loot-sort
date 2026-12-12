@@ -12,6 +12,22 @@
     { "key": "Skip",     "english": "Skip",       "japanese": "やめとく" },
     { "key": "Rent", "english": "Rent {0}G", "japanese": "家賃 {0}G" },
     { "key": "RentFailed", "english": "Cannot pay rent of {0}G", "japanese": "家賃 {0}G を払えません" },
-    { "key": "DemandFactor", "english": "x{0}", "japanese": "x{0}" }
+    { "key": "DemandFactor", "english": "x{0}", "japanese": "x{0}" },
+    { "key": "CounterMoves", "english": "Clear the counter in {0} moves", "japanese": "あと{0}手でカウンターを空にしよう" },
+    { "key": "CounterLast", "english": "Clear the counter in 1 move", "japanese": "あと1手でカウンターを空にしよう" },
+    { "key": "CounterFailed", "english": "Out of moves! Items left on counter", "japanese": "手数切れ！カウンターに商品が残っています" },
+    { "key": "CounterBonus", "english": "Counter clear! +{0}G", "japanese": "カウンター達成！ +{0}G" },
+    { "key": "Combo", "english": "Combo x{0}!", "japanese": "{0}コンボ！" },
+    { "key": "Level", "english": "Shop Lv.{0}", "japanese": "お店 Lv.{0}" },
+    { "key": "NextUnlock", "english": "Next: {0}", "japanese": "次は {0}" },
+    { "key": "Collection", "english": "Items {0}", "japanese": "商品 {0}" },
+    { "key": "Complete", "english": "All items!", "japanese": "全商品入荷！" },
+    { "key": "TotalSales", "english": "Total sales  {0}G", "japanese": "累計売上  {0}G" },
+    { "key": "StageGain", "english": "This stage  +{0}G", "japanese": "このステージ  +{0}G" },
+    { "key": "UnlockTitle", "english": "New item!", "japanese": "新商品解放！" },
+    { "key": "Accept", "english": "OK", "japanese": "確認" },
+    { "key": "MaxLevel", "english": "MAX", "japanese": "MAX" },
+    { "key": "Renovated", "english": "Shop renovated!", "japanese": "お店を改装！" },
+    { "key": "ShopTier", "english": "Shop tier {0}", "japanese": "お店ランク {0}" }
   ]
 }

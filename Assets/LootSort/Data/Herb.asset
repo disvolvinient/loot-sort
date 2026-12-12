@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e645a0575154e644a8ee32b110259573, type: 3}
   m_Name: Herb
   m_EditorClassIdentifier: Assembly-CSharp::LootSort.LootItem
-  englishName: Delicious Water
-  japaneseName: "\u304A\u3044\u3057\u3044\u6C34"
-  sellPrice: 10
-  stockCost: 0
-  icon: {fileID: 21300000, guid: 3a481bc5b3972b54ab4918d5226622af, type: 3}
+  englishName: Leather Helmet
+  japaneseName: "\u9769\u306E\u30D8\u30EB\u30E1\u30C3\u30C8"
+  sellPrice: 50
+  stockCost: 150
+  icon: {fileID: 21300000, guid: 5ff9b869a12e70b4db7a137f84ed920b, type: 3}
   fallback: {r: 0, g: 1, b: 0, a: 1}
   available: 1
+  unlockLevel: 1

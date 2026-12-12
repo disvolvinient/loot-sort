@@ -102,13 +102,13 @@ namespace LootSort
 
         public void ClearBurst() => particles.Burst(Vector2.zero, true);
 
-        public void Sale(SlotView[] shelf, LootItem item, int payout)
+        public void Sale(SlotView[] shelf, LootItem item, int payout, int combo, bool japanese)
         {
             // Animate copies so the real slots can be emptied and reused immediately.
-            StartCoroutine(Receipt(shelf, item, payout));
+            StartCoroutine(Receipt(shelf, item, payout, combo, japanese));
         }
 
-        System.Collections.IEnumerator Receipt(SlotView[] shelf, LootItem item, int payout)
+        System.Collections.IEnumerator Receipt(SlotView[] shelf, LootItem item, int payout, int combo, bool japanese)
         {
             var layer = new GameObject("Sale", typeof(RectTransform)).GetComponent<RectTransform>();
             layer.SetParent(transform, false);
@@ -134,6 +134,19 @@ namespace LootSort
             text.color = new Color32(255, 230, 77, 255);
             text.alignment = TMPro.TextAlignmentOptions.Center;
             text.rectTransform.sizeDelta = new Vector2(360, 92);
+            TMPro.TMP_Text chain = null;
+            var shop = GetComponent<Shop>();
+            if (combo > 1)
+            {
+                chain = Child<TMPro.TextMeshProUGUI>("Combo", layer);
+                chain.font = text.font;
+                chain.fontSize = 36;
+                chain.alignment = TMPro.TextAlignmentOptions.Center;
+                chain.color = new Color32(119, 255, 235, 255);
+                chain.text = string.Format(UiText.Table.Get(TextKey.Combo, japanese), combo);
+                chain.rectTransform.sizeDelta = new Vector2(300, 64);
+                chain.transform.localScale = Vector3.one * (1 + .05f * Mathf.Min(6, combo - 1));
+            }
             bool arrived = false;
             for (float t = 0; t < .57f; t += Time.unscaledDeltaTime)
             {
@@ -142,6 +155,12 @@ namespace LootSort
                 foreach (var copy in copies) copy.transform.localScale = Vector3.one * size;
                 text.transform.localPosition = origin + Vector3.up * (48 + t * 180);
                 text.alpha = Mathf.Clamp01((.57f - t) * 8);
+                if (chain)
+                {
+                    chain.enabled = shop.comboEnabled;
+                    chain.transform.localPosition = text.transform.localPosition + Vector3.up * 58;
+                    chain.alpha = text.alpha;
+                }
                 float fly = Mathf.SmoothStep(0, 1, (t - .07f) / .37f);
                 gold.transform.localPosition = Vector3.Lerp(origin, transform.InverseTransformPoint(coin.transform.position), fly)
                     + Vector3.right * (95 * Mathf.Sin(fly * Mathf.PI));
