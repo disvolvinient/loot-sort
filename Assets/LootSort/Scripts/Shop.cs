@@ -25,7 +25,6 @@ namespace LootSort
         int round;
         bool finished;
         readonly List<SlotView> slots = new();
-        int capacity;
         int earnings;
         public Color selectedColor = new Color32(192, 121, 41, 255);
         SlotView selected;
@@ -37,11 +36,15 @@ namespace LootSort
         SlotView held, hover;
         int pointer;
         Color hoverColor;
-        Vector3 restPosition;
-        bool returning;
+        ShopFeedback feedback;
+        ShopSounds sounds;
+        ShopHaptics haptics;
 
         void Start()
         {
+            feedback = GetComponent<ShopFeedback>();
+            sounds = GetComponent<ShopSounds>();
+            haptics = GetComponent<ShopHaptics>();
             inventory = new Inventory(table);
             round = stageNumber;
             offer.stock.onClick.AddListener(() => ResolveOffer(true));
@@ -67,6 +70,8 @@ namespace LootSort
             {
                 earnings -= offered.stockCost;
                 inventory.Stock(offered);
+                sounds.Play(ShopSounds.Cue.Stock);
+                haptics.Play(ShopHaptics.Pattern.Medium);
                 guaranteed = offered;
                 stageNumber++;
             }
@@ -109,7 +114,6 @@ namespace LootSort
                 var shelf = Instantiate(shelfPrefab, shelfArea.transform);
                 slots.AddRange(shelf.GetComponentsInChildren<SlotView>());
             }
-            capacity = slots.Count;
             for (int i = 0; i < stage.counter; i++)
                 slots.Add(Instantiate(slotPrefab, counter.transform));
 
@@ -134,13 +138,19 @@ namespace LootSort
             if (selected) Move(selected, target);
         }
 
+        bool IsEmptyShelfSlot(SlotView slot) =>
+            slot && slot.shop == this && !slot.content.item &&
+            slot.transform.IsChildOf(shelfArea.transform);
+
         void Move(SlotView source, SlotView target)
         {
+            if (!IsEmptyShelfSlot(target)) return;
             Select(null);
             target.content.Show(source.content.item);
             source.content.Show(null);
-            if (target.transform.parent != counter.transform)
-                SellIfMatched(target.transform);
+            target.content.motion.Land();
+            sounds.Play(ShopSounds.Cue.Drop);
+            SellIfMatched(target.transform);
             CheckEnd();
         }
 
@@ -148,9 +158,10 @@ namespace LootSort
         {
             if (held || finished) return;
             held = source;
+            sounds.Play(ShopSounds.Cue.Pick);
             pointer = e.pointerId;
             var visual = held.content.transform;
-            restPosition = visual.localPosition;
+            held.content.motion.Lift(feedback.liftScale, feedback.dragAngle);
             // The item graphics ignore raycasts, so the slot below remains hittable.
             visual.SetParent(transform, true);
             visual.SetAsLastSibling();
@@ -165,14 +176,14 @@ namespace LootSort
         }
 
         bool Owns(SlotView source, PointerEventData e) =>
-            !returning && held == source && pointer == e.pointerId &&
+            held == source && pointer == e.pointerId &&
             e.button == PointerEventData.InputButton.Left;
 
         SlotView EmptyUnder(PointerEventData e)
         {
             var hit = e.pointerCurrentRaycast.gameObject;
             var slot = hit ? hit.GetComponentInParent<SlotView>() : null;
-            return slot && slot.shop == this && !slot.content.item ? slot : null;
+            return IsEmptyShelfSlot(slot) ? slot : null;
         }
 
         void Highlight(SlotView next)
@@ -190,6 +201,7 @@ namespace LootSort
             if (!Owns(source, e)) return;
             Select(null);
             Follow(e);
+            held.content.motion.Lean(e.delta.x / Mathf.Max(.001f, Time.unscaledDeltaTime));
             Highlight(EmptyUnder(e));
         }
 
@@ -208,30 +220,21 @@ namespace LootSort
                 Restore();
                 Move(source, target);
             }
-            else StartCoroutine(ReturnHome());
-        }
-
-        System.Collections.IEnumerator ReturnHome()
-        {
-            returning = true;
-            var visual = held.content.transform;
-            var start = visual.position;
-            for (float t = 0; t < returnSeconds; t += Time.unscaledDeltaTime)
+            else
             {
-                visual.position = Vector3.Lerp(start, held.transform.TransformPoint(restPosition),
-                    Mathf.SmoothStep(0, 1, t / returnSeconds));
-                yield return null;
+                var from = source.content.transform.position;
+                sounds.Play(ShopSounds.Cue.Invalid);
+                Restore();
+                source.content.motion.Return(from, returnSeconds);
             }
-            Restore();
         }
 
         void Restore()
         {
             var visual = held.content.transform;
             visual.SetParent(held.transform, true);
-            visual.localPosition = restPosition;
+            held.content.motion.ResetPose();
             held = null;
-            returning = false;
         }
 
         void OnDisable()
@@ -245,18 +248,21 @@ namespace LootSort
         {
             // Completed triples have already been sold before checking capacity.
             cleared = slots.TrueForAll(s => !s.content.item);
-            if (!cleared)
-                for (int i = 0; i < capacity; i++)
-                    if (!slots[i].content.item) return;
+            if (!cleared && slots.Exists(IsEmptyShelfSlot)) return;
 
             finished = true;
+            sounds.Play(cleared ? ShopSounds.Cue.Clear : ShopSounds.Cue.GameOver);
+            haptics.Play(cleared ? ShopHaptics.Pattern.Medium : ShopHaptics.Pattern.Double);
             if (cleared)
             {
+                feedback.ClearBurst();
                 guaranteed = null;
                 offered = inventory.Offer(round, earnings);
                 if (offered)
                 {
                     offer.Show(offered);
+                    sounds.Play(ShopSounds.Cue.Offer);
+                    feedback.RevealOffer();
                     return;
                 }
             }
@@ -271,6 +277,9 @@ namespace LootSort
             foreach (var cell in shelf)
                 if (cell.content.item != item) return;
 
+            feedback.Sale(shelf, item);
+            sounds.Play(ShopSounds.Cue.Sale);
+            haptics.Play(ShopHaptics.Pattern.Light);
             foreach (var cell in shelf)
                 cell.content.Show(null);
             earnings += item.sellPrice;

@@ -18,7 +18,7 @@ public static class DotFont
         var items=Load<StageTable>(Root+"Data/Stages.asset").catalog;
         var names=string.Concat(items.Select(i=>i.englishName+i.japaneseName));
         var labels=string.Concat(UiText.Table.entries.Select(i=>string.Format(i.english,0)+string.Format(i.japanese,0)));
-        return new string((names+labels+"0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz").Distinct().OrderBy(c=>c).ToArray());
+        return new string((names+labels+"+0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz").Distinct().OrderBy(c=>c).ToArray());
     }
     public static string Atlas()
     {

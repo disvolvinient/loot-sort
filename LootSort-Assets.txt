@@ -407,3 +407,13 @@ URL: https://logotype.jp/nosutaru-dot.html
 License: M+ Font License (commercial use allowed)
 TTF: Assets/LootSort/Fonts/Nosutaru-dotMPlusH-10-Regular.ttf
 TextMesh Pro: Assets/LootSort/Fonts/Nostaldot.asset
+
+[Audio: Assets/LootSort/Audio]
+Kenney Interface Sounds | https://kenney.nl/assets/interface-sounds | CC0
+  pluck_001.ogg, drop_002.ogg, error_001.ogg, click_001.ogg, glass_001.ogg
+Kenney RPG Audio | https://kenney.nl/assets/rpg-audio | CC0
+  handleCoins.ogg
+Kenney Casino Audio | https://kenney.nl/assets/casino-audio | CC0
+  chips-stack-1.ogg
+Kenney Music Jingles | https://kenney.nl/assets/music-jingles | CC0
+  jingles_PIZZI01.ogg, jingles_SAX13.ogg

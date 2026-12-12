@@ -9,9 +9,16 @@ namespace LootSort
         public LootItem item;
         public Image icon;
         public TMPro.TMP_Text label;
+        public ItemMotion motion { get; private set; }
+
+        void Awake()
+        {
+            if (Application.IsPlaying(gameObject)) motion = gameObject.AddComponent<ItemMotion>();
+        }
 
         public void Show(LootItem value)
         {
+            if (motion) motion.ResetPose();
             item = value;
             icon.enabled = value;
             icon.sprite = value ? value.icon : null;
