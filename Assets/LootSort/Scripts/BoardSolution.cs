@@ -59,6 +59,8 @@ namespace LootSort
                             else if (front[j]) remove++;
                         }
                         // A sale frees only the cells that have no rear item.
+                        // Keep an anchor item to avoid revealing a new row while preparing a sale.
+                        if (coverage > 0 && keep == 0) continue;
                         int take = System.Math.Min(System.Math.Min(3 - keep, counter), empty - coverage);
                         if (take < 3 - keep && take < counter)
                         {
@@ -137,13 +139,24 @@ namespace LootSort
                         Move(i, target);
                         return true;
                     }
-            for (int i = 0; i < front.Length; i++)
+            // Prefer a source whose last front item is not covering another layer.
+            int fallback = -1;
+            for (int i = 0; i < Capacity; i++)
                 if (i / 3 != target / 3 && front[i] == item)
                 {
+                    int row = i / 3 * 3;
+                    if ((back[row] || back[row+1] || back[row+2]) &&
+                        !front[row+(i+1)%3] && !front[row+(i+2)%3])
+                    {
+                        fallback = i;
+                        continue;
+                    }
                     Move(i, target);
                     return true;
                 }
-            return false;
+            if (fallback < 0) return false;
+            Move(fallback, target);
+            return true;
         }
 
         void Move(int source, int target)
@@ -153,6 +166,11 @@ namespace LootSort
             front[target] = front[source];
             front[source] = null;
             Sell(target / 3 * 3);
+            if (source >= Capacity) return;
+            int row = source / 3 * 3;
+            if (front[row] || front[row + 1] || front[row + 2]) return;
+            for (int i = row; i < row + 3; i++) Pop(i);
+            Sell(row);
         }
 
         void Pop(int i)

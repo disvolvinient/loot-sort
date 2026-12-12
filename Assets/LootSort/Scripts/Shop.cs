@@ -288,7 +288,9 @@ namespace LootSort
             target.content.motion.Land();
             sounds.Play(ShopSounds.Cue.Drop);
             CountMove();
-            SellIfMatched(target.transform);
+            ResolveShelf(target.transform.parent);
+            if (source.transform.parent != target.transform.parent && source.transform.IsChildOf(shelfArea.transform))
+                ResolveShelf(source.transform.parent);
             CheckEnd();
         }
 
@@ -429,10 +431,16 @@ namespace LootSort
             feedback.RevealOffer();
         }
 
-        void SellIfMatched(Transform destination)
+        void ResolveShelf(Transform row)
         {
-            var shelf = destination.parent.GetComponentsInChildren<SlotView>();
+            var shelf = row.GetComponentsInChildren<SlotView>();
             bool chained = false;
+            if (System.Array.TrueForAll(shelf, cell => !cell.content.item) &&
+                System.Array.Exists(shelf, cell => cell.Behind))
+            {
+                foreach (var cell in shelf) cell.AdvanceLayer();
+                chained = true;
+            }
             while (shelf[0].content.item)
             {
                 var item = shelf[0].content.item;
@@ -442,7 +450,7 @@ namespace LootSort
                 feedback.Sale(shelf, item, payout, comboCount, language.Japanese, chained);
                 sounds.Play(ShopSounds.Cue.Sale);
                 haptics.Play(ShopHaptics.Pattern.Light);
-                foreach (var cell in shelf) cell.AdvanceAfterSale();
+                foreach (var cell in shelf) cell.AdvanceLayer();
                 chained = true;
                 earnings += payout;
                 EarnSales(payout);

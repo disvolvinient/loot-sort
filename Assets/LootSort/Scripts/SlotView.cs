@@ -42,7 +42,7 @@ namespace LootSort
 
         internal const float AdvanceTime = .22f;
 
-        internal void AdvanceAfterSale()
+        internal void AdvanceLayer()
         {
             Deal(Behind, null);
             if (content.item)

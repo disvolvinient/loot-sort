@@ -53,11 +53,12 @@ public static class LayerBoardTests
                         cells[move.to] = cells[move.from];
                         cells[move.from] = null;
                         for (int i = 0; i < capacity; i += 3)
-                            while (Match(i))
-                                {
-                                    Array.Copy(rear, i, cells, i, 3);
-                                    Array.Clear(rear, i, 3);
-                                }
+                            while (Match(i) || (!cells[i] && !cells[i+1] && !cells[i+2] &&
+                                (rear[i] || rear[i+1] || rear[i+2])))
+                            {
+                                Array.Copy(rear, i, cells, i, 3);
+                                Array.Clear(rear, i, 3);
+                            }
                     }
                     Check(cells.All(c => !c) && rear.All(c => !c), "unsold");
                     steps += moves.Count;
