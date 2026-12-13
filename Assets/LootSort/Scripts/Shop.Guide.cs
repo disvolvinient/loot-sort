@@ -70,16 +70,16 @@ namespace LootSort
                 label.raycastTarget = false;
                 return label;
             }
-            guideLabel = Label(guide, -75, 613);
+            guideLabel = Label(guide, -108, 548);
             var bg = Instantiate(hud.purse.GetComponent<RawImage>(), guide);
             bg.name = "Skip tutorial";
-            bg.rectTransform.anchoredPosition = Vector2.right * 321;
-            bg.rectTransform.sizeDelta = new Vector2(160, 90);
+            bg.rectTransform.anchoredPosition = Vector2.right * 290;
+            bg.rectTransform.sizeDelta = new Vector2(222, 90);
             bg.raycastTarget = true;
             var skip = bg.gameObject.AddComponent<Button>();
             skip.targetGraphic = bg;
             skip.onClick.AddListener(CompleteGuide);
-            guideAction = Label(bg.rectTransform, 0, 129);
+            guideAction = Label(bg.rectTransform, 0, 190);
             guideAction.textWrappingMode = TextWrappingModes.NoWrap;
             guideAction.fontSizeMax = 30;
             guideAction.color = new Color32(255, 218, 65, 255);
@@ -153,7 +153,7 @@ namespace LootSort
                 guideStep == 2 ? TextKey.TutorialDeadline :
                 guideStep == 3 ? TextKey.TutorialMatch : TextKey.TutorialGoal;
             guideLabel.text = UiText.Table.Get(key, guideJapanese);
-            guideAction.text = UiText.Table.Get(guideStep == 4 ? TextKey.Accept : TextKey.Skip, guideJapanese);
+            guideAction.text = UiText.Table.Get(guideStep == 4 ? TextKey.Accept : TextKey.TutorialSkip, guideJapanese);
             bool highlight = guideStep <= 2;
             foreach (var dim in guideDims) dim.gameObject.SetActive(highlight);
             guideFrame.gameObject.SetActive(highlight);
