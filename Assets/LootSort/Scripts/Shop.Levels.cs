@@ -30,6 +30,8 @@ namespace LootSort
         LootItem unlockedThisStage, celebrating;
         ShopEvolution evolution;
         public int ShopLevel => shopLevel;
+        int highestTier = 1;
+        public int EarnedTier => Mathf.Max(highestTier, evolution.TierAt(shopLevel));
         int renovation;
         bool showingRenovation;
 
@@ -40,7 +42,9 @@ namespace LootSort
             stageGain = saved?.stageGain ?? 0;
             // Preserve earned levels and their shop visuals across threshold changes.
             shopLevel = Mathf.Max(saved?.shopLevel ?? 1, table.LevelAt(cumulativeSales));
-            if (saved != null && (saved.IsLegacy || saved.shopLevel != shopLevel)) SaveProgress();
+            highestTier = Mathf.Max(saved?.highestTier ?? 1, evolution.TierAt(shopLevel));
+            if (saved != null && (saved.IsLegacy || saved.shopLevel != shopLevel || saved.highestTier != highestTier))
+                SaveProgress();
         }
 
         void ResetLevels()
@@ -55,7 +59,7 @@ namespace LootSort
             celebrating = unlockedThisStage = null;
             unlockPopup.SetActive(false);
             stageGain = cumulativeSales = 0;
-            shopLevel = 1;
+            shopLevel = highestTier = 1;
         }
 
         void BeginLevels()
@@ -101,12 +105,12 @@ namespace LootSort
             cumulativeSales += credited;
             stageGain += credited;
             int previousLevel = shopLevel;
-            int previousTier = evolution.TierAt(shopLevel);
+            int previousTier = EarnedTier;
             shopLevel = Mathf.Max(shopLevel, table.LevelAt(cumulativeSales));
             if (shopLevel > previousLevel) levelPending = true;
-            int newTier = evolution.TierAt(shopLevel);
-            if (evolution.evolutionEnabled && newTier > previousTier)
-                renovation = newTier;
+            highestTier = EarnedTier;
+            if (evolution.evolutionEnabled && highestTier > previousTier)
+                renovation = highestTier;
             GrantMilestones();
             RefreshLevels();
             SaveProgress();
@@ -144,6 +148,10 @@ namespace LootSort
             unlockPopup.transform.SetAsLastSibling();
             unlockPopup.SetActive(true);
             if (showingRenovation) evolution.Celebrate();
+            else haptics.PopupShake(showingLevel);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            feedback.FlashPopup(this, showingLevel, showingRenovation);
+#endif
             sounds.Play(ShopSounds.Cue.Stock);
             haptics.Play(ShopHaptics.Pattern.Medium);
             feedback.ClearBurst();
@@ -151,6 +159,9 @@ namespace LootSort
 
         void AcceptUnlock()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            feedback.EndPopup();
+#endif
             unlockPopup.SetActive(false);
             showingLevel = false;
             if (showingRenovation) renovation = 0;

@@ -65,6 +65,15 @@
     { "key": "CounterImpossible", "english": "Too few moves to clear the counter!", "japanese": "カウンターを空にする手数が不足！" },
     { "key": "RetryAsk", "english": "Restart this stage?", "japanese": "このステージをやり直す？" },
     { "key": "RetryKeep", "english": "Keep your gold and progress.", "japanese": "所持金と進行状況はそのままです" },
-    { "key": "Cancel", "english": "Cancel", "japanese": "キャンセル" }
+    { "key": "Cancel", "english": "Cancel", "japanese": "キャンセル" },
+    { "key": "Tuning", "english": "Tuning", "japanese": "バランス調整" },
+    { "key": "BudgetStart", "english": "Starting multiplier", "japanese": "初期手数倍率" },
+    { "key": "BudgetStep", "english": "Decrease per level", "japanese": "レベルごとの減少幅" },
+    { "key": "BudgetMin", "english": "Minimum multiplier", "japanese": "最低手数倍率" },
+    { "key": "BaseRent", "english": "Base rent", "japanese": "初回家賃" },
+    { "key": "Growth", "english": "Rent increase", "japanese": "家賃の増加額" },
+    { "key": "Interval", "english": "Rent interval", "japanese": "家賃の支払い間隔" },
+    { "key": "TuneReset", "english": "Reset tuning to defaults", "japanese": "調整値を初期化" },
+    { "key": "Flashy", "english": "Flashy effects", "japanese": "派手な演出" }
   ]
 }

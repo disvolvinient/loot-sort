@@ -69,7 +69,12 @@ namespace LootSort
                             if (visible + take < 3) continue;
                         }
                         int score = (coverage > 0 ? 100 : 0) + coverage + 6 - remove + keep;
-                        if (budget > 0) score += take * 8;
+                        if (budget > 0)
+                        {
+                            score += take * 8;
+                            // A ready counter triple costs exactly three moves and leaves this row reusable.
+                            if (take == 3 && coverage == 0 && remove == 0) score += 200;
+                        }
                         if (score <= best) continue;
                         best = score;
                         counterTake = take;

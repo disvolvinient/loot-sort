@@ -10149,6 +10149,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootSort.Shop
   deadlineEnabled: 1
+  budgetStart: 3
+  budgetDecrease: 0.15
+  budgetMinimum: 1.8
   counterBonus: 20
   deadlineText: {fileID: 8605621981089307207}
   gaugeLabel: {fileID: 8832042783099246410}
@@ -10165,7 +10168,7 @@ MonoBehaviour:
   rentEnabled: 1
   rentInterval: 3
   baseRent: 300
-  rentIncrease: 200
+  rentIncrease: 350
   rentFailure: {fileID: 7976398352659120635}
   paidStockOffers: 0
   pricePercentPerLevel: 10
@@ -10445,6 +10448,10 @@ MonoBehaviour:
   placementMs: 20
   salePulseMs: 30
   saleGapMs: 60
+  gameplayShake: 1
+  saleStrength: 3
+  levelStrength: 7
+  unlockStrength: 7
 --- !u!114 &3806088934216605221
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10516,9 +10523,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootSort.ShopEvolution
   evolutionEnabled: 1
-  polishedLevel: 3
-  enchantedLevel: 5
-  royalLevel: 7
+  polishedLevel: 5
+  enchantedLevel: 10
+  royalLevel: 15
   styles:
   - decorations:
     - {fileID: 8764587901734083732}

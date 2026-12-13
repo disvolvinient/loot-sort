@@ -91,6 +91,7 @@ namespace LootSort
                 money = pendingClear ? earnings : stageStartGold,
                 cumulativeSales = cumulativeSales,
                 shopLevel = shopLevel,
+                highestTier = EarnedTier,
                 stageGain = pendingClear ? stageGain : 0,
                 stage = stageNumber,
                 round = round,
@@ -215,10 +216,11 @@ namespace LootSort
             clearPopup.SetActive(false);
             gameOverPopup.SetActive(false);
             var stage = table.Get(stageNumber);
+            int budget = CounterBudget(stage.counter, shopLevel);
             var board = pendingClear ? null : BoardGenerator.Deal(table, stageNumber, inventory.Owned, guaranteed,
-                deadlineEnabled ? stage.counterMoves : 0);
+                deadlineEnabled ? budget : 0);
             BeginEconomy(board);
-            BeginChallenges(stage, board != null);
+            BeginChallenges(stage, board != null, budget);
             BeginLevels();
             for (int i = 0; i < stage.shelves; i++)
             {
@@ -302,6 +304,7 @@ namespace LootSort
             if (source.transform.parent != target.transform.parent && source.transform.IsChildOf(shelfArea.transform))
                 sold |= ResolveShelf(source.transform.parent);
             // A matching placement gets one distinct sale pattern, including simultaneous chains.
+            if (sold) haptics.SaleShake();
             haptics.Play(sold ? ShopHaptics.Pattern.Sale : ShopHaptics.Pattern.Placement);
             CheckEnd();
         }

@@ -12,7 +12,7 @@ namespace LootSort
         public bool rentEnabled = true;
         [Min(1)] public int rentInterval = 3;
         [Min(0)] public int baseRent = 300;
-        [Min(0)] public int rentIncrease = 200;
+        [Min(0)] public int rentIncrease = 350;
         public TMPro.TMP_Text rentFailure;
 
         readonly System.Random demandRandom = new();
@@ -24,7 +24,7 @@ namespace LootSort
 
         void LoadRent(ShopProgress saved)
         {
-            if (saved != null && !saved.IsLegacy)
+            if (saved != null && saved.HasRent)
             {
                 nextRent = saved.nextRent;
                 stagesUntilRent = saved.stagesUntilRent;
@@ -34,7 +34,9 @@ namespace LootSort
             int completed = saved == null ? 0 : saved.round - (saved.pendingClear ? 0 : 1);
             int interval = Mathf.Max(1, rentInterval);
             stagesUntilRent = interval - completed % interval;
-            nextRent = (int)System.Math.Min(int.MaxValue, baseRent + (long)(completed / interval) * rentIncrease);
+            // Saves predating the bill fields accrued rent under the original 200G schedule.
+            const int legacyGrowth = 200;
+            nextRent = (int)System.Math.Min(int.MaxValue, baseRent + (long)(completed / interval) * legacyGrowth);
         }
 
         bool PayRent()

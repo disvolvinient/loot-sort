@@ -2,9 +2,7 @@
 
 namespace LootSort
 {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
     [DefaultExecutionOrder(-10000)]
-#endif
     public sealed class ShopHaptics : MonoBehaviour
     {
         public bool vibrationEnabled = true;
@@ -16,19 +14,44 @@ namespace LootSort
 
         float saleEnds;
 
+        [Header("Gameplay screen shake")]
+        public bool gameplayShake = true;
+        [Range(0, 20)] public float saleStrength = 3, levelStrength = 7, unlockStrength = 7;
+        float gameStart, gameAmplitude, gameDuration;
+        bool shifted;
+        Vector3 home, homeScale;
+        Coroutine animationLoop;
+        public void SaleShake() => GameplayPulse(saleStrength, .14f);
+        public void PopupShake(bool level) => GameplayPulse(level ? levelStrength : unlockStrength, .23f);
+
+        void GameplayPulse(float amplitude, float seconds)
+        {
+            if (!gameplayShake || amplitude <= 0 || !isActiveAndEnabled) return;
+            gameStart = Time.unscaledTime;
+            gameAmplitude = amplitude;
+            gameDuration = seconds;
+            Animate();
+        }
+
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        bool screenShake, shifted;
-        Vector3 home;
+        float zoomUntil;
+        Vector3 focus;
+        public void Zoom(Vector3 point)
+        {
+            focus = point;
+            zoomUntil = Time.unscaledTime + .52f;
+            Animate();
+        }
+        bool screenShake;
         float started, duration, strength, repeatGap;
         bool repeatPending, gapRendered, movementPulse;
-        Coroutine animationLoop;
         public bool ScreenShake
         {
             get => screenShake;
             set
             {
                 screenShake = value;
-                if (!value) StopShake();
+                if (!value) { duration = 0; repeatPending = false; }
             }
         }
 
@@ -45,6 +68,12 @@ namespace LootSort
             started = Time.unscaledTime;
             strength = amplitude;
             duration = seconds;
+            Animate();
+        }
+#endif
+
+        void Animate()
+        {
             if (animationLoop != null) return;
             Canvas.preWillRenderCanvases += OffsetForRendering;
             animationLoop = StartCoroutine(RestoreAfterRendering());
@@ -53,30 +82,56 @@ namespace LootSort
         // Keep the shop in its original coordinate space during input and layout updates.
         void OffsetForRendering()
         {
-            float t = (Time.unscaledTime - started) / duration;
             if (shifted) return;
+            home = transform.localPosition;
+            homeScale = transform.localScale;
+            float now = Time.unscaledTime;
+            Vector3 delta = Vector3.zero;
+            if (gameplayShake && now - gameStart < gameDuration)
+            {
+                float progress = (now - gameStart) / gameDuration;
+                float phase = progress * Mathf.PI * 6;
+                float amplitude = gameAmplitude * (1 - progress);
+                delta = new Vector3(Mathf.Round(amplitude * Mathf.Cos(phase)),
+                    Mathf.Round(amplitude * .65f * Mathf.Sin(phase * 1.5f)), 0);
+            }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (zoomUntil > now)
+            {
+                float wave = Mathf.Sin(Mathf.PI * (zoomUntil - now) / .52f);
+                float amount = .065f * wave * wave;
+                transform.localScale = homeScale * (1 + amount);
+                delta -= Vector3.Scale(focus, homeScale) * amount;
+            }
+            if (screenShake && duration > 0) delta += PreviewOffset();
+#endif
+            transform.localPosition = home + delta;
+            shifted = true;
+        }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        Vector3 PreviewOffset()
+        {
+            float t = (Time.unscaledTime - started) / duration;
             if (t >= 1)
             {
                 gapRendered = true;
-                return;
+                return Vector3.zero;
             }
             float envelope = strength * (1 - t);
             float phase = t * Mathf.PI * 6;
-            home = transform.localPosition;
             if (movementPulse)
             {
                 // A continuous orbit avoids a false gap from rounding both axes to zero.
                 float radius = Mathf.Max(1, envelope);
                 float angle = t * 2 * Mathf.PI;
-                transform.localPosition = home + new Vector3(Mathf.Round(radius * Mathf.Cos(angle)),
+                return new Vector3(Mathf.Round(radius * Mathf.Cos(angle)),
                     Mathf.Round(radius * Mathf.Sin(angle)), 0);
-                shifted = true;
-                return;
             }
-            transform.localPosition = home + new Vector3(Mathf.Round(envelope * Mathf.Cos(phase)),
+            return new Vector3(Mathf.Round(envelope * Mathf.Cos(phase)),
                 Mathf.Round(envelope * .65f * Mathf.Sin(phase * 1.5f)), 0);
-            shifted = true;
         }
+#endif
 
         System.Collections.IEnumerator RestoreAfterRendering()
         {
@@ -92,6 +147,7 @@ namespace LootSort
         {
             if (!shifted) return;
             transform.localPosition = home;
+            transform.localScale = homeScale;
             shifted = false;
         }
 
@@ -100,15 +156,19 @@ namespace LootSort
             // End-of-frame can be skipped when the Editor switches views.
             if (animationLoop == null) return;
             RestorePosition();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             float elapsed = Time.unscaledTime - started;
             if (elapsed < duration) return;
-            if (!repeatPending) StopShake();
-            else if (gapRendered && elapsed >= duration + repeatGap)
+            if (repeatPending && gapRendered && elapsed >= duration + repeatGap)
             {
                 // Give the second pulse its own rendered frame even at low frame rates.
                 repeatPending = false;
                 started = Time.unscaledTime;
+                return;
             }
+            if (repeatPending || zoomUntil > Time.unscaledTime) return;
+#endif
+            if (!gameplayShake || Time.unscaledTime - gameStart >= gameDuration) StopShake();
         }
 
         void OnDisable() => StopShake();
@@ -120,7 +180,6 @@ namespace LootSort
             animationLoop = null;
             RestorePosition();
         }
-#endif
 
         public void Play(Pattern pattern)
         {

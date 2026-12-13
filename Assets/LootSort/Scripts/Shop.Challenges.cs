@@ -8,6 +8,19 @@ namespace LootSort
     {
         [Header("Counter deadline")]
         public bool deadlineEnabled = true;
+        [Min(0)] public float budgetStart = 3f;
+        [Min(0)] public float budgetDecrease = .15f;
+        [Min(0)] public float budgetMinimum = 1.8f;
+
+        public int CounterBudget(int count, int level)
+        {
+            // Decimal arithmetic keeps half-move thresholds stable for values like 0.15.
+            decimal scale = System.Math.Max((decimal)budgetMinimum,
+                (decimal)budgetStart - (decimal)budgetDecrease * Mathf.Max(0, level - 1));
+            return Mathf.Max(count + 2, (int)System.Math.Round(count * scale,
+                System.MidpointRounding.AwayFromZero));
+        }
+
         [Min(0)] public int counterBonus = 20;
         public TMP_Text deadlineText, gaugeLabel;
         public Image gaugeTrack, gaugeFill;
@@ -27,7 +40,7 @@ namespace LootSort
         float lastSale, rewardTime;
         bool counterDone, deadlineFailed;
         RectTransform deadlinePanel;
-        (bool enabled, bool done, bool failed, bool japanese, int moves, bool reward) rendered;
+        (bool enabled, bool done, bool failed, bool japanese, int moves, int items, bool reward) rendered;
 
         void ResetChallenges()
         {
@@ -40,11 +53,11 @@ namespace LootSort
             deadlineFailure.gameObject.SetActive(false);
         }
 
-        void BeginChallenges(Stage stage, bool playing)
+        void BeginChallenges(Stage stage, bool playing, int budget)
         {
             ResetChallenges();
             counterDone = !playing || stage.counter == 0;
-            moveBudget = remainingMoves = Mathf.Max(1, stage.counterMoves);
+            moveBudget = remainingMoves = budget;
             counterRemaining = playing ? stage.counter : 0;
             deadlineFailed = deadlineEnabled && remainingMoves < counterRemaining;
             UpdateChallenges(true);
@@ -95,8 +108,10 @@ namespace LootSort
             if (!deadlineEnabled) rewardTime = 0;
             else if (!force) rewardTime = Mathf.Max(0, rewardTime - Time.unscaledDeltaTime);
             bool reward = rewardTime > 0;
-            var state = (deadlineEnabled, counterDone, deadlineFailed, language.Japanese, remainingMoves, reward);
-            bool urgent = !counterDone && remainingMoves <= 3;
+            var state = (deadlineEnabled, counterDone, deadlineFailed, language.Japanese, remainingMoves, counterRemaining, reward);
+            // Every remaining counter item consumes at least one move.
+            int slack = remainingMoves - counterRemaining;
+            bool urgent = !counterDone && slack <= 3;
             if (force || state != rendered)
             {
                 rendered = state;
@@ -109,7 +124,7 @@ namespace LootSort
                 float fraction = Mathf.Clamp01((float)remainingMoves / moveBudget);
                 gaugeFill.rectTransform.localScale = new Vector3(fraction, 1, 1);
                 gaugeFill.color = urgent ? new Color32(228, 48, 57, 255) :
-                    fraction <= .5f ? new Color32(236, 173, 37, 255) : new Color32(32, 176, 94, 255);
+                    slack <= 5 ? new Color32(236, 173, 37, 255) : new Color32(32, 176, 94, 255);
                 deadlineText.rectTransform.anchoredPosition = reward ? Vector2.zero : gaugeTrack.rectTransform.anchoredPosition;
                 deadlineText.text = reward ? string.Format(UiText.Table.Get(TextKey.CounterBonus, language.Japanese),
                     counterBonus) : remainingMoves.ToString();

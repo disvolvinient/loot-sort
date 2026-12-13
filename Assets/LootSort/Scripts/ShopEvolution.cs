@@ -7,7 +7,7 @@ namespace LootSort
     {
         public bool evolutionEnabled = true;
         [Tooltip("Shop levels for the three renovations after the starting shop.")]
-        [Min(2)] public int polishedLevel = 3, enchantedLevel = 5, royalLevel = 7;
+        [Min(2)] public int polishedLevel = 5, enchantedLevel = 10, royalLevel = 15;
 
         [System.Serializable]
         public class Style
@@ -42,7 +42,7 @@ namespace LootSort
         {
             if (!evolutionEnabled) return;
             int next = CurrentTier % 4 + 1;
-            PreviewTier = next == TierAt(shop.ShopLevel) ? 0 : next;
+            PreviewTier = next == shop.EarnedTier ? 0 : next;
             Refresh();
         }
 
@@ -79,7 +79,7 @@ namespace LootSort
         public void Refresh()
         {
             if (!shop) return;
-            int tier = TierAt(shop.ShopLevel);
+            int tier = shop.EarnedTier;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (!evolutionEnabled) PreviewTier = 0;
             if (PreviewTier > 0) tier = PreviewTier;

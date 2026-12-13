@@ -3,10 +3,13 @@ using UnityEngine.UI;
 
 namespace LootSort
 {
-    public sealed class ShopFeedback : MonoBehaviour
+    public sealed partial class ShopFeedback : MonoBehaviour
     {
         [Range(1, 1.3f)] public float liftScale = 1.13f;
         [Range(0, 15)] public float dragAngle = 8;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        public bool flashy { get; set; }
+#endif
         public RectTransform logo, offerPanel;
         public RawImage[] flames;
         public Image coin;
@@ -155,6 +158,10 @@ namespace LootSort
             }
             Vector3 origin = copies[1].transform.localPosition;
             particles.Burst(origin, false);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            bool enhanced = flashy;
+            if (enhanced) FlashSale(layer, origin, combo);
+#endif
             var gold = Child<Image>("Payout", layer);
             gold.sprite = coin.sprite;
             gold.rectTransform.sizeDelta = Vector2.one * 64;
@@ -185,6 +192,14 @@ namespace LootSort
                 float size = (1 + .26f * Mathf.Sin(pop * Mathf.PI)) * (1 - Mathf.SmoothStep(0, 1, (pop - .45f) / .55f));
                 foreach (var copy in copies) copy.transform.localScale = Vector3.one * size;
                 text.transform.localPosition = origin + Vector3.up * (48 + t * 180);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                if (enhanced && flashy)
+                {
+                    float bounce = Mathf.Sin(pop * Mathf.PI * 2) * (1 - pop);
+                    text.transform.localScale = Vector3.one * (1.22f + .55f * bounce);
+                    text.transform.localPosition += Vector3.up * 20;
+                }
+#endif
                 text.alpha = Mathf.Clamp01((.57f - t) * 8);
                 if (chain)
                 {

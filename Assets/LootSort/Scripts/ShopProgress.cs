@@ -39,11 +39,18 @@ namespace LootSort
     }
 
     [Serializable]
-    internal sealed class ShopProgress : SalesShopProgress
+    internal class RentShopProgress : SalesShopProgress
+    {
+        public int nextRent, stagesUntilRent;
+    }
+
+    [Serializable]
+    internal sealed class ShopProgress : RentShopProgress
     {
         const string Key = "LootSort.Progress";
-        const int CurrentVersion = 3;
-        public int nextRent, stagesUntilRent;
+        const int CurrentVersion = 4;
+        public int highestTier;
+        public bool HasRent => version >= 3;
         public bool IsLegacy => version < CurrentVersion;
 
         public void Save(Inventory inventory, LootItem guaranteed)
@@ -81,10 +88,12 @@ namespace LootSort
             {
                 1 => JsonUtility.FromJson<LegacyShopProgress>(json),
                 2 => JsonUtility.FromJson<SalesShopProgress>(json),
+                3 => JsonUtility.FromJson<RentShopProgress>(json),
                 _ => data
             };
             if (!signed.ValidChecksum()) return null;
-            if (!data.IsLegacy && (data.nextRent < 0 || data.stagesUntilRent < 1)) return null;
+            if (!data.IsLegacy && (data.highestTier < 1 || data.highestTier > 4)) return null;
+            if (data.HasRent && (data.nextRent < 0 || data.stagesUntilRent < 1)) return null;
             if (data.version >= 2 && (data.cumulativeSales < 0 || data.shopLevel < 1 ||
                 data.stageGain < 0 || data.stageGain > data.cumulativeSales)) return null;
 
@@ -117,6 +126,9 @@ namespace LootSort
                 data.cumulativeSales = (int)Math.Min(int.MaxValue, estimate);
                 data.shopLevel = table.LevelAt(data.cumulativeSales);
             }
+            // Older saves only recorded the level. Infer the best visual from the old schedule.
+            if (data.IsLegacy)
+                data.highestTier = data.shopLevel >= 7 ? 4 : data.shopLevel >= 5 ? 3 : data.shopLevel >= 3 ? 2 : 1;
             return data;
         }
 
