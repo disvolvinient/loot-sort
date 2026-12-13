@@ -75,7 +75,6 @@ namespace LootSort
             glow.rectTransform.sizeDelta = new Vector2(540, 255) * (1 + .055f * power);
             glow.color = new Color(1, .75f, .19f, .5f + .08f * power);
             StartCoroutine(FadeGlow(glow));
-            if (coin.isActiveAndEnabled) Emit(Kind.Coin, transform, point, 4 + 2 * power, 135);
             Emit(Kind.Sparkle, transform, point, 4 + power, 195);
             if (combo >= 3) GetComponent<ShopHaptics>().Zoom(point);
         }

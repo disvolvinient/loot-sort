@@ -162,9 +162,7 @@ namespace LootSort
             bool enhanced = flashy;
             if (enhanced) FlashSale(layer, origin, combo);
 #endif
-            var gold = Child<Image>("Payout", layer);
-            gold.sprite = coin.sprite;
-            gold.rectTransform.sizeDelta = Vector2.one * 64;
+            SaleCoins(origin, payout);
             var text = Child<TMPro.TextMeshProUGUI>("Earnings", layer);
             text.font = GetComponent<Shop>().hud.gold.font;
             text.text = $"+{payout} G";
@@ -185,7 +183,6 @@ namespace LootSort
                 chain.rectTransform.sizeDelta = new Vector2(300, 64);
                 chain.transform.localScale = Vector3.one * (1 + .05f * Mathf.Min(6, combo - 1));
             }
-            bool arrived = false;
             for (float t = 0; t < .57f; t += Time.unscaledDeltaTime)
             {
                 float pop = Mathf.Min(1, t / .25f);
@@ -206,15 +203,6 @@ namespace LootSort
                     chain.enabled = shop.comboEnabled;
                     chain.transform.localPosition = text.transform.localPosition + Vector3.up * 58;
                     chain.alpha = text.alpha;
-                }
-                float fly = Mathf.SmoothStep(0, 1, (t - .07f) / .37f);
-                gold.transform.localPosition = Vector3.Lerp(origin, transform.InverseTransformPoint(coin.transform.position), fly)
-                    + Vector3.right * (95 * Mathf.Sin(fly * Mathf.PI));
-                gold.enabled = coin.isActiveAndEnabled && fly < 1;
-                if (!arrived && fly >= 1)
-                {
-                    arrived = true;
-                    pulse = .18f;
                 }
                 yield return null;
             }

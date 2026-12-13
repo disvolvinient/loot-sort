@@ -100,7 +100,6 @@ namespace LootSort
                 grid.spacing = new Vector2(6, 0);
             }
             bool twoRows = goods > 3;
-            deadline.anchoredPosition = new Vector2(0, counterCenter + (twoRows ? 231 : 135));
             extraCounter.SetActive(twoRows);
             counter.constraintCount = twoRows ? Mathf.CeilToInt(goods / 2f) : 3;
             counter.cellSize = twoRows ? compactGoods : wideGoods;

@@ -19,7 +19,8 @@ namespace LootSort
         LootItem demandItem;
         bool rentFailed;
         int stagesUntilRent, clearedStages, clearedSales;
-        int nextRent
+        bool firstRentPaid;
+        int StandardRent
         {
             get
             {
@@ -29,9 +30,33 @@ namespace LootSort
                 decimal count = Mathf.Max(1, clearedStages + (project ? 1 : 0));
                 decimal rounded = 10m * System.Math.Round(total * (decimal)rentMultiplier / count / 10m,
                     System.MidpointRounding.AwayFromZero);
-                return Mathf.Max(minimumRent, (int)System.Math.Min(int.MaxValue, rounded));
+                int normal = Mathf.Max(minimumRent, (int)System.Math.Min(int.MaxValue, rounded));
+                return normal;
             }
         }
+        int AffordableRent(int standard, decimal projectedIncome)
+        {
+            if (firstRentPaid) return standard;
+            // Include only realized sales and cash on hand when actually charging.
+            decimal earned = (decimal)clearedSales + (settled ? 0 : stageGain);
+            decimal available = System.Math.Min(earned, earnings) + projectedIncome;
+            return (int)System.Math.Min(standard, System.Math.Max(0m, decimal.Floor(available * .8m)));
+        }
+
+        int nextRent
+        {
+            get
+            {
+                int standard = StandardRent;
+                if (firstRentPaid) return standard;
+                decimal sales = (decimal)clearedSales + (settled ? 0 : stageGain);
+                if (sales == 0 && !pendingClear) return standard;
+                int observed = clearedStages + (!settled && stageGain > 0 ? 1 : 0);
+                int future = Mathf.Max(0, stagesUntilRent - (!settled && stageGain > 0 ? 1 : 0));
+                return AffordableRent(standard, sales * future / Mathf.Max(1, observed));
+            }
+        }
+
         (bool demand, int multiplier, bool rent, int cost, int remaining, bool covered, bool japanese) displayed;
 
         void LoadRent(ShopProgress saved)
@@ -39,6 +64,8 @@ namespace LootSort
             clearedStages = saved?.clearedStages ?? 0;
             clearedSales = saved?.clearedSales ?? 0;
             settled = saved?.settled ?? false;
+            firstRentPaid = saved != null && (saved.firstRentPaid || (saved.IsLegacy &&
+                (saved.paidRent > 0 || clearedStages >= Mathf.Max(1, rentInterval))));
             paidRent = saved?.paidRent ?? 0;
             if (saved != null && saved.HasRent)
             {
@@ -51,14 +78,15 @@ namespace LootSort
             stagesUntilRent = interval - completed % interval;
         }
 
-        bool PayRent()
+        bool PayRent(int amount)
         {
-            int amount = nextRent;
             rentFailed = earnings < amount;
             if (rentFailed) failedBill = amount;
             if (rentFailed) return false;
+            firstRentPaid = true;
             earnings -= amount;
-            hud.gold.text = earnings.ToString();
+            hud.SetMoney(earnings);
+            feedback.RentPayment(amount, unlockIcon);
             stagesUntilRent = Mathf.Max(1, rentInterval);
             return true;
         }
@@ -95,7 +123,7 @@ namespace LootSort
                 rentEnabled ? Format(TextKey.Rent, nextRent) + "\n" +
                     Format(stagesUntilRent == 1 ? TextKey.RentLast : TextKey.RentIn, stagesUntilRent) : null);
             hud.rent.color = earnings >= nextRent ? new Color32(118, 255, 142, 255) : new Color32(255, 112, 105, 255);
-            hud.rent.rectTransform.localScale = Vector3.one * (stagesUntilRent == 1 ? 1.1f : 1);
+            hud.HighlightRent(stagesUntilRent == 1);
             rentFailure.gameObject.SetActive(rentFailed && rentEnabled);
             if (rentFailed) rentFailure.text = Format(TextKey.RentFailed, failedBill);
         }

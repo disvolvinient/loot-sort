@@ -88,8 +88,8 @@ namespace LootSort
         {
             if (!rentEnabled || finished || titleScreen.activeSelf) return;
             Select(null);
-            int amount = nextRent;
-            if (PayRent())
+            int amount = AffordableRent(StandardRent, 0);
+            if (PayRent(amount))
             {
                 // Keep the manual payment on retry without banking unsaved stage income.
                 stageStartGold = Mathf.Max(0, stageStartGold - amount);
@@ -218,7 +218,7 @@ namespace LootSort
             {
                 stageStartGold += 500;
                 earnings += 500;
-                hud.gold.text = earnings.ToString();
+                hud.SetMoney(earnings);
                 SaveProgress();
             });
             ActionButton("+1000 cumulative sales", TextKey.DebugSales, null, () => PreviewSales(1000));
@@ -242,6 +242,11 @@ namespace LootSort
             });
             resetSaveLabel = ActionButton("Reset Save", TextKey.DebugSave, null, () => ConfirmReset("save"), true);
             resetPrefsLabel = ActionButton("Reset PlayerPrefs", TextKey.DebugPrefs, null, () => ConfirmReset("prefs"), true);
+            ActionButton("Tutorial", TextKey.DebugTutorial, null, () =>
+            {
+                CloseDebug();
+                if (!finished && !titleScreen.activeSelf) BeginGuide(true);
+            });
             var heading = Label(panel, "Tuning", -49);
             heading.color = new Color32(151, 213, 255, 255);
             debugLabels.Add((heading, TextKey.Tuning, null));

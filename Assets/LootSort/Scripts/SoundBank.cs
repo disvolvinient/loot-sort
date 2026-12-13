@@ -31,6 +31,7 @@ namespace LootSort
         public Entry stockPurchase = new();
         public Entry stageClear = new();
         public Entry gameOver = new();
+        public Entry rentKnock = new();
 
         public Entry Get(ShopSounds.Cue cue) => cue switch
         {
@@ -43,6 +44,7 @@ namespace LootSort
             ShopSounds.Cue.Stock => stockPurchase,
             ShopSounds.Cue.Clear => stageClear,
             ShopSounds.Cue.GameOver => gameOver,
+            ShopSounds.Cue.Knock => rentKnock,
             _ => null
         };
     }

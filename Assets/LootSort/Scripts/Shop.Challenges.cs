@@ -83,7 +83,7 @@ namespace LootSort
                 {
                     earnings += counterBonus;
                     EarnSales(counterBonus);
-                    hud.gold.text = earnings.ToString();
+                    hud.SetMoney(earnings);
                     rewardTime = 1.15f;
                 }
             }
@@ -117,21 +117,25 @@ namespace LootSort
                 rendered = state;
                 deadlineFailure.gameObject.SetActive(deadlineEnabled && deadlineFailed);
                 deadlineFailure.text = UiText.Table.Get(remainingMoves > 0 ? TextKey.CounterImpossible : TextKey.CounterFailed, language.Japanese);
-                deadlinePanel.gameObject.SetActive(deadlineEnabled && (!counterDone || reward) && !deadlineFailed);
-                gaugeLabel.gameObject.SetActive(!reward);
-                gaugeTrack.gameObject.SetActive(!reward);
+                deadlinePanel.gameObject.SetActive(deadlineEnabled && !deadlineFailed);
+                gaugeLabel.gameObject.SetActive(!counterDone);
+                gaugeTrack.gameObject.SetActive(!counterDone);
                 gaugeLabel.text = UiText.Table.Get(TextKey.CounterGauge, language.Japanese);
                 float fraction = Mathf.Clamp01((float)remainingMoves / moveBudget);
                 gaugeFill.rectTransform.localScale = new Vector3(fraction, 1, 1);
                 gaugeFill.color = urgent ? new Color32(228, 48, 57, 255) :
                     slack <= 5 ? new Color32(236, 173, 37, 255) : new Color32(32, 176, 94, 255);
-                deadlineText.rectTransform.anchoredPosition = reward ? Vector2.zero : gaugeTrack.rectTransform.anchoredPosition;
+                deadlineText.rectTransform.sizeDelta = new Vector2(counterDone ? 395 : 218, 48);
+                deadlineText.rectTransform.anchoredPosition = counterDone ? Vector2.zero : gaugeTrack.rectTransform.anchoredPosition;
                 deadlineText.text = reward ? string.Format(UiText.Table.Get(TextKey.CounterBonus, language.Japanese),
-                    counterBonus) : remainingMoves.ToString();
+                    counterBonus) : counterDone ? UiText.Table.Get(TextKey.CounterClear, language.Japanese) : remainingMoves.ToString();
                 deadlineText.color = reward ? new Color32(255, 223, 65, 255) : Color.white;
             }
             if (!deadlinePanel.gameObject.activeSelf) return;
-            float scale = urgent ? 1 + .045f * Mathf.Sin(Time.unscaledTime * 9) :
+            if (urgent)
+                gaugeFill.color = Color.Lerp(new Color32(174, 20, 36, 255), new Color32(255, 76, 73, 255),
+                    .5f + .5f * Mathf.Sin(Time.unscaledTime * 10));
+            float scale = urgent ? 1 + .018f * Mathf.Sin(Time.unscaledTime * 9) :
                 reward ? 1 + .1f * Mathf.Sin(Mathf.Clamp01((1.15f - rewardTime) * 4) * Mathf.PI) : 1;
             deadlinePanel.localScale = Vector3.one * scale;
         }

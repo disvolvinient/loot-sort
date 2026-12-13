@@ -34,8 +34,8 @@ namespace LootSort
             {
                 if (rentEnabled && stagesUntilRent == 1)
                 {
-                    paidRent = nextRent;
-                    if (!PayRent())
+                    paidRent = AffordableRent(StandardRent, 0);
+                    if (!PayRent(paidRent))
                     {
                         cleared = false;
                         RefreshEconomy(true);

@@ -428,3 +428,6 @@ WalnutCreak (shelf flex) | file:///C:/HAL/_Other/CGJ_Casual/StoreAssets/AdEdits/
 GlassHarmonic (combo) | file:///C:/HAL/_Other/CGJ_Casual/StoreAssets/AdEdits/Rescue/6/GlassHarmonic.wav | CC0 1.0
 CloseRoom (complete processed stereo effects mix) | file:///C:/HAL/_Other/CGJ_Casual/StoreAssets/AdEdits/Rescue/6/CloseRoom.wav | CC0 1.0
 CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/
+
+[In-game rent payment]
+RentKnock.wav | Assets/LootSort/Audio/RentKnock.wav | Original procedurally synthesized double knock, no external samples

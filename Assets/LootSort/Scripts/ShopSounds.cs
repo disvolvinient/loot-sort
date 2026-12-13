@@ -5,7 +5,7 @@ namespace LootSort
     [RequireComponent(typeof(AudioSource))]
     public sealed class ShopSounds : MonoBehaviour
     {
-        public enum Cue { Pick, Drop, Invalid, Sale, Press, Stock, Clear, GameOver, Offer }
+        public enum Cue { Pick, Drop, Invalid, Sale, Press, Stock, Clear, GameOver, Offer, Knock }
 
         [Range(0, 1)] public float volume = .65f;
         public SoundBank bank;

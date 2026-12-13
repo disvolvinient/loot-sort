@@ -87,6 +87,7 @@ namespace LootSort
             // Keep the latest checkpoint until a clear or a confirmed mid-stage restart.
             new ShopProgress
             {
+                firstRentPaid = firstRentPaid,
                 nextRent = nextRent,
                 clearedStages = clearedStages,
                 clearedSales = clearedSales,
@@ -112,6 +113,7 @@ namespace LootSort
         public void ResetSave()
         {
             ShopProgress.Reset();
+            hasBegun = false;
             if (!Application.IsPlaying(gameObject)) return;
             Highlight(null);
             if (held) Restore();
@@ -148,7 +150,7 @@ namespace LootSort
             clearPopup.GetComponentInChildren<Button>(true).onClick.AddListener(AcknowledgeClear);
             gameOverPopup.GetComponentInChildren<Button>(true).onClick.AddListener(Continue);
             startButton.onClick.AddListener(StartGame);
-            hud.InitializeEconomy();
+            hud.InitializeEconomy(this);
             unlockAccept.onClick.AddListener(AcceptUnlock);
             InitializeRetry();
             hud.gameObject.SetActive(false);
@@ -210,6 +212,7 @@ namespace LootSort
 
         void ClearBoard()
         {
+            HideGuide();
             foreach (Transform shelf in shelfArea.transform) Destroy(shelf.gameObject);
             foreach (Transform cell in counter.transform) Destroy(cell.gameObject);
             slots.Clear();
@@ -243,17 +246,20 @@ namespace LootSort
                 slots.Add(Instantiate(slotPrefab, counter.transform));
 
             GetComponent<ShopLanguage>().SetRound(round);
-            hud.gold.text = earnings.ToString();
+            hud.SetMoney(earnings, !hasBegun);
+            hasBegun = true;
             for (int i = 0; i < slots.Count; i++)
             {
                 slots[i].Deal(board?.front[i], board != null && i < board.back.Length ? board.back[i] : null);
                 slots[i].shop = this;
             }
             CheckEnd();
+            if (!finished) BeginGuide();
         }
 
         void LateUpdate()
         {
+            UpdateGuide();
             if (slots.Count == 0) return;
             float dpi = UnityEngine.Device.Screen.dpi;
             float padding = hitPaddingDp * (dpi > 0 ? dpi / 160f : 1f) / rootCanvas.scaleFactor;
@@ -343,6 +349,7 @@ namespace LootSort
             if (source.transform.parent != target.transform.parent && source.transform.IsChildOf(shelfArea.transform))
                 sold |= ResolveShelf(source.transform.parent);
             // A matching placement gets one distinct sale pattern, including simultaneous chains.
+            GuideMove(sold);
             if (sold) haptics.SaleShake();
             haptics.Play(sold ? ShopHaptics.Pattern.Sale : ShopHaptics.Pattern.Placement);
             CheckEnd();
@@ -455,6 +462,7 @@ namespace LootSort
 
         void FinishBoard()
         {
+            HideGuide();
             finished = true;
             retryButton.gameObject.SetActive(false);
             sounds.Play(cleared ? ShopSounds.Cue.Clear : ShopSounds.Cue.GameOver);
@@ -517,7 +525,7 @@ namespace LootSort
                 chained = true;
                 earnings += payout;
                 EarnSales(payout);
-                hud.gold.text = earnings.ToString();
+                hud.SetMoney(earnings);
             }
             return sold;
         }

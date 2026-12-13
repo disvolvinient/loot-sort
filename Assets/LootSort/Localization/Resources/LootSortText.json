@@ -10,7 +10,7 @@
     { "key": "NewItem",  "english": "New Item!",  "japanese": "新商品発売" },
     { "key": "Stock",    "english": "Stock",      "japanese": "入荷する" },
     { "key": "Skip",     "english": "Skip",       "japanese": "やめとく" },
-    { "key": "Rent", "english": "Est. rent {0}G", "japanese": "家賃目安 {0}G" },
+    { "key": "Rent", "english": "Rent {0}G", "japanese": "家賃 {0}G" },
     { "key": "RentIn", "english": "in {0} stages", "japanese": "あと{0}ステージ" },
     { "key": "RentLast", "english": "in 1 stage!", "japanese": "あと1ステージ！" },
     { "key": "RentFailed", "english": "Cannot pay rent of {0}G", "japanese": "家賃 {0}G を払えません" },
@@ -72,9 +72,14 @@
     { "key": "BudgetMin", "english": "Minimum multiplier", "japanese": "最低手数倍率" },
     { "key": "MinimumRent", "english": "Minimum rent", "japanese": "最低家賃" },
     { "key": "RentFactor", "english": "Rent multiplier", "japanese": "家賃倍率" },
-    { "key": "RentPaid", "english": "Rent paid", "japanese": "家賃を支払いました" },
+    { "key": "RentPaid", "english": "Rent paid!", "japanese": "家賃を支払いました！" },
     { "key": "Interval", "english": "Rent interval", "japanese": "家賃の支払い間隔" },
     { "key": "TuneReset", "english": "Reset tuning to defaults", "japanese": "調整値を初期化" },
-    { "key": "Flashy", "english": "Flashy effects", "japanese": "派手な演出" }
+    { "key": "Flashy", "english": "Flashy effects", "japanese": "派手な演出" },
+    { "key": "TutorialMove", "english": "Move items between shelves", "japanese": "棚から棚へアイテムを移動しよう" },
+    { "key": "TutorialMatch", "english": "Match 3 of the same item to sell!", "japanese": "同じアイテムを3つそろえて売ろう！" },
+    { "key": "TutorialGoal", "english": "Sell everything to clear the stage. Watch your moves and rent!", "japanese": "全部売ればクリア！残り手数と家賃に気をつけよう！" },
+    { "key": "DebugTutorial", "english": "Replay tutorial", "japanese": "遊び方をもう一度" },
+    { "key": "CounterClear", "english": "Counter clear!", "japanese": "カウンター完了！" }
   ]
 }

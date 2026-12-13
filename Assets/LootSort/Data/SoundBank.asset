@@ -52,3 +52,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 7e2d02717bdee724e879000e407cbb60, type: 3}
     volume: 0.576
     pitch: 1
+  rentKnock:
+    clip: {fileID: 8300000, guid: a394d51f3726b374095987946fe5f56e, type: 3}
+    volume: 0.68
+    pitch: 1

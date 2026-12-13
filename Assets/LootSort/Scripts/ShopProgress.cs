@@ -51,14 +51,20 @@ namespace LootSort
     }
 
     [Serializable]
-    internal sealed class ShopProgress : TierShopProgress
+    internal class SettlementProgress : TierShopProgress
     {
-        const string Key = "LootSort.Progress";
-        const int CurrentVersion = 5;
         public int clearedStages, clearedSales;
         public bool settled, levelPending;
         public int renovation, paidRent;
         public string[] unlocks;
+    }
+
+    [Serializable]
+    internal sealed class ShopProgress : SettlementProgress
+    {
+        const string Key = "LootSort.Progress";
+        const int CurrentVersion = 6;
+        public bool firstRentPaid;
         public bool HasRent => version >= 3;
         public bool IsLegacy => version < CurrentVersion;
 
@@ -99,6 +105,7 @@ namespace LootSort
                 2 => JsonUtility.FromJson<SalesShopProgress>(json),
                 3 => JsonUtility.FromJson<RentShopProgress>(json),
                 4 => JsonUtility.FromJson<TierShopProgress>(json),
+                5 => JsonUtility.FromJson<SettlementProgress>(json),
                 _ => data
             };
             if (!signed.ValidChecksum()) return null;
@@ -139,7 +146,7 @@ namespace LootSort
             // Older saves only recorded the level. Infer the best visual from the old schedule.
             if (data.version < 4)
                 data.highestTier = data.shopLevel >= 7 ? 4 : data.shopLevel >= 5 ? 3 : data.shopLevel >= 3 ? 2 : 1;
-            if (data.IsLegacy)
+            if (data.version < 5)
             {
                 // The displayed round also counts clears that repeated an internal stage.
                 data.clearedStages = data.round - (data.pendingClear ? 0 : 1);
