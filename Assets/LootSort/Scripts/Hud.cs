@@ -60,6 +60,7 @@ namespace LootSort
             Place(gauge, -217, -117, 416, 112);
             Place(shop.gaugeLabel.rectTransform, 0, 22, 374, 42);
             Fit(shop.gaugeLabel, 30);
+            shop.gaugeLabel.textWrappingMode = TextWrappingModes.NoWrap;
             Place(shop.gaugeTrack.rectTransform, 0, -20, 351, 40);
             Place(shop.gaugeFill.rectTransform, -172, 0, 344, 34);
             Fit(shop.deadlineText, 33);

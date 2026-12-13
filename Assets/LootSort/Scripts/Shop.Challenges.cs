@@ -120,8 +120,8 @@ namespace LootSort
                 deadlinePanel.gameObject.SetActive(deadlineEnabled && !deadlineFailed);
                 gaugeLabel.gameObject.SetActive(!counterDone);
                 gaugeTrack.gameObject.SetActive(!counterDone);
-                gaugeLabel.text = string.Format(UiText.Table.Get(TextKey.CounterGauge, language.Japanese),
-                    remainingMoves);
+                var key = remainingMoves == 1 ? TextKey.CounterGaugeLast : TextKey.CounterGauge;
+                gaugeLabel.text = string.Format(UiText.Table.Get(key, language.Japanese), remainingMoves);
                 float fraction = Mathf.Clamp01((float)remainingMoves / moveBudget);
                 gaugeFill.rectTransform.localScale = new Vector3(fraction, 1, 1);
                 gaugeFill.color = urgent ? new Color32(228, 48, 57, 255) :

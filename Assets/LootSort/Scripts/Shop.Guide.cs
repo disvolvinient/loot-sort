@@ -9,33 +9,43 @@ namespace LootSort
         const string GuideKey = "LootSort.TutorialSeen";
         bool hasBegun;
         int guideStep;
-        RectTransform guide, pointerArrow, guideDim, guideFrame;
+        RectTransform guide, pointerArrow, guideFrame;
+        readonly RectTransform[] guideDims = new RectTransform[4];
+        readonly Vector3[] guideCorners = new Vector3[4];
         Image[] guideFrameBars;
         TMP_Text guideLabel, guideAction;
-        SlotView guideItem;
         bool guideJapanese;
-        float guideUntil, matchUntil;
-        bool saleQueued;
+        const float MinimumInstruction = 1.75f;
+        float guideUntil, earliestAdvance;
+        bool saleQueued, moveQueued;
 
         void BeginGuide(bool replay = false)
         {
             if (!replay && PlayerPrefs.GetInt(GuideKey, 0) != 0) return;
+            if (!slots.Exists(v => v.content.item)) return;
             if (!guide) BuildGuide();
-            // Teach the counter first: it is the deadline the player must beat.
-            guideItem = slots.Find(v => v.transform.parent == counter.transform && v.content.item);
-            bool counterFirst = guideItem;
-            if (!guideItem) guideItem = slots.Find(v => v.transform.IsChildOf(shelfArea.transform) && v.content.item &&
-                slots.Exists(other => IsEmptyShelfSlot(other) && other.transform.parent != v.transform.parent));
-            if (!guideItem) guideItem = slots.Find(v => v.content.item);
-            if (!guideItem) return;
-            PlayerPrefs.SetInt(GuideKey, 1);
-            PlayerPrefs.Save();
+            bool counterFirst = slots.Exists(v => v.transform.parent == counter.transform && v.content.item);
             saleQueued = false;
-            guideStep = counterFirst ? 1 : 3;
             hud.Progress.gameObject.SetActive(false);
             guide.gameObject.SetActive(true);
-            pointerArrow.gameObject.SetActive(true);
+            EnterGuideStep(counterFirst ? 1 : 3);
+        }
+
+        void EnterGuideStep(int step)
+        {
+            guideStep = step;
+            moveQueued = false;
+            earliestAdvance = Time.unscaledTime + MinimumInstruction;
+            guideUntil = Time.unscaledTime + (step == 4 ? 5 : 3);
             LabelGuide();
+        }
+
+        void CompleteGuide()
+        {
+            if (guideStep == 0) return;
+            PlayerPrefs.SetInt(GuideKey, 1);
+            PlayerPrefs.Save();
+            HideGuide();
         }
 
         void BuildGuide()
@@ -68,21 +78,22 @@ namespace LootSort
             bg.raycastTarget = true;
             var skip = bg.gameObject.AddComponent<Button>();
             skip.targetGraphic = bg;
-            skip.onClick.AddListener(HideGuide);
+            skip.onClick.AddListener(CompleteGuide);
             guideAction = Label(bg.rectTransform, 0, 129);
             guideAction.textWrappingMode = TextWrappingModes.NoWrap;
             guideAction.fontSizeMax = 30;
             guideAction.color = new Color32(255, 218, 65, 255);
 
             // Dim everything else while a step highlights the counter or the moves gauge.
-            var dim = new GameObject("Guide dim", typeof(RectTransform)).AddComponent<Image>();
-            dim.rectTransform.SetParent(hud.transform, false);
-            dim.rectTransform.anchoredPosition = new Vector2(0, -500);
-            dim.rectTransform.sizeDelta = new Vector2(4000, 4000);
-            dim.color = new Color(0, 0, 0, .28f);
-            dim.raycastTarget = false;
-            guideDim = dim.rectTransform;
-            guideDim.SetSiblingIndex(guide.GetSiblingIndex());
+            for (int i = 0; i < guideDims.Length; i++)
+            {
+                var dim = new GameObject("Guide dim", typeof(RectTransform)).AddComponent<Image>();
+                dim.rectTransform.SetParent(hud.transform, false);
+                dim.color = new Color(0, 0, 0, .28f);
+                dim.raycastTarget = false;
+                guideDims[i] = dim.rectTransform;
+                dim.rectTransform.SetSiblingIndex(guide.GetSiblingIndex());
+            }
 
             guideFrame = new GameObject("Guide frame", typeof(RectTransform)).GetComponent<RectTransform>();
             guideFrame.SetParent(hud.transform, false);
@@ -130,7 +141,7 @@ namespace LootSort
             if (guideStep == 0) return;
             guideStep = 0;
             guide.gameObject.SetActive(false);
-            guideDim.gameObject.SetActive(false);
+            foreach (var dim in guideDims) dim.gameObject.SetActive(false);
             guideFrame.gameObject.SetActive(false);
             hud.Progress.gameObject.SetActive(true);
         }
@@ -144,62 +155,77 @@ namespace LootSort
             guideLabel.text = UiText.Table.Get(key, guideJapanese);
             guideAction.text = UiText.Table.Get(guideStep == 4 ? TextKey.Accept : TextKey.Skip, guideJapanese);
             bool highlight = guideStep <= 2;
-            guideDim.gameObject.SetActive(highlight);
+            foreach (var dim in guideDims) dim.gameObject.SetActive(highlight);
             guideFrame.gameObject.SetActive(highlight);
             pointerArrow.gameObject.SetActive(highlight);
         }
 
+        bool GaugeVisible => deadlineEnabled && !counterDone && deadlinePanel &&
+            deadlinePanel.gameObject.activeInHierarchy;
+
         void GuideMove(bool sold, bool fromCounter)
         {
             if (guideStep == 0 || guideStep == 4) return;
-            if (sold) matchUntil = Time.unscaledTime + 1.45f;
             saleQueued |= sold;
-            if (guideStep == 1 && fromCounter)
-            {
-                // Counter touched: now point at the moves gauge that limits it.
-                guideStep = deadlineEnabled && !counterDone ? 2 : 3;
-                guideUntil = Time.unscaledTime + 3;
-                LabelGuide();
-            }
-            else if (guideStep == 2)
-            {
-                guideStep = 3;
-                LabelGuide();
-            }
+            if (guideStep == 1 && fromCounter) EnterGuideStep(GaugeVisible ? 2 : 3);
+            else if (guideStep == 2) moveQueued = true;
         }
 
         void UpdateGuide()
         {
             if (guideStep == 0) return;
-            if (guideStep <= 2)
+            float now = Time.unscaledTime;
+            if (guideStep == 2 && (!GaugeVisible || now >= guideUntil ||
+                (moveQueued && now >= earliestAdvance)))
+                EnterGuideStep(3);
+            else if (guideStep == 3 && saleQueued && now >= earliestAdvance)
+                EnterGuideStep(4);
+            else if (guideStep == 4 && now >= guideUntil)
             {
-                var target = guideStep == 1 ? (RectTransform)counter.transform : deadlinePanel;
-                if (target)
-                {
-                    float scale = target.lossyScale.x / hud.transform.lossyScale.x;
-                    guideFrame.position = target.position;
-                    guideFrame.sizeDelta = target.rect.size * scale + Vector2.one * 24;
-                    float pulse = .65f + .35f * Mathf.Sin(Time.unscaledTime * 6);
-                    foreach (var bar in guideFrameBars)
-                        bar.color = new Color(1, .87f, .21f, pulse);
-                    pointerArrow.position = target.position + transform.TransformVector(
-                        Vector3.up * (target.rect.height * target.lossyScale.y / 2 + 60 +
-                            9 * Mathf.Sin(Time.unscaledTime * 6)));
-                }
-            }
-            if (guideStep == 2 && Time.unscaledTime >= guideUntil)
-            {
-                guideStep = 3;
-                LabelGuide();
-            }
-            if (guideStep == 3 && saleQueued && Time.unscaledTime >= matchUntil)
-            {
-                guideStep = 4;
-                guideUntil = Time.unscaledTime + 5;
-                LabelGuide();
+                CompleteGuide();
+                return;
             }
             if (guideJapanese != language.Japanese) LabelGuide();
-            if (guideStep == 4 && Time.unscaledTime >= guideUntil) HideGuide();
+            if (guideStep <= 2) HighlightGuide(guideStep == 2);
+        }
+
+        void HighlightGuide(bool gauge)
+        {
+            // Keep all four masks, the frame and the pointer in HUD-local units.
+            var parent = (RectTransform)hud.transform;
+            var target = gauge ? deadlinePanel : (RectTransform)counter.transform;
+            ((RectTransform)rootCanvas.rootCanvas.transform).GetWorldCorners(guideCorners);
+            Vector2 min = parent.InverseTransformPoint(guideCorners[0]);
+            Vector2 max = parent.InverseTransformPoint(guideCorners[2]);
+            target.GetWorldCorners(guideCorners);
+            Vector2 lo = parent.InverseTransformPoint(guideCorners[0]);
+            Vector2 hi = parent.InverseTransformPoint(guideCorners[2]);
+            lo = Vector2.Max(min + Vector2.one * 16, lo - Vector2.one * 8);
+            hi = Vector2.Min(max - Vector2.one * 16, hi + Vector2.one * 8);
+
+            void MaskPanel(int index, float left, float bottom, float right, float top)
+            {
+                var panel = guideDims[index];
+                panel.localPosition = new Vector3((left + right) / 2, (bottom + top) / 2);
+                panel.sizeDelta = new Vector2(right - left, top - bottom);
+            }
+            MaskPanel(0, min.x, min.y, max.x, lo.y);
+            MaskPanel(1, min.x, hi.y, max.x, max.y);
+            MaskPanel(2, min.x, lo.y, lo.x, hi.y);
+            MaskPanel(3, hi.x, lo.y, max.x, hi.y);
+
+            guideFrame.localPosition = (lo + hi) / 2;
+            guideFrame.sizeDelta = hi - lo;
+            float pulse = Mathf.Sin(Time.unscaledTime * 6);
+            foreach (var bar in guideFrameBars)
+                bar.color = new Color(1, .87f, .21f, .65f + .35f * pulse);
+
+            // Reserve space between the gauge and the instruction for the upward arrow.
+            guide.anchoredPosition = new Vector2(0, gauge ? -316 : -241);
+            pointerArrow.localRotation = Quaternion.Euler(0, 0, gauge ? 180 : 0);
+            pointerArrow.localScale = Vector3.one * (gauge ? .8f : 1);
+            float y = gauge ? lo.y - 33 - 4 * pulse : hi.y + 46 + 8 * pulse;
+            pointerArrow.position = parent.TransformPoint(new Vector3((lo.x + hi.x) / 2, y));
         }
     }
 }

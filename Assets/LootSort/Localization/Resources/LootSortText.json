@@ -62,6 +62,7 @@
     { "key": "LevelUp", "english": "Shop level up! Lv{0}", "japanese": "お店レベルアップ！ Lv{0}" },
     { "key": "PriceUp", "english": "Sell prices up! Now x{0}", "japanese": "売価アップ！ 現在 x{0}" },
     { "key": "CounterGauge", "english": "{0} moves left", "japanese": "あと{0}手" },
+    { "key": "CounterGaugeLast", "english": "{0} move left", "japanese": "あと{0}手" },
     { "key": "CounterImpossible", "english": "Too few moves to clear the counter!", "japanese": "カウンターを空にする手数が不足！" },
     { "key": "RetryAsk", "english": "Restart this stage?", "japanese": "このステージをやり直す？" },
     { "key": "RetryKeep", "english": "Keep your gold and progress.", "japanese": "所持金と進行状況はそのままです" },
