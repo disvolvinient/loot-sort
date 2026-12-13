@@ -32,10 +32,11 @@ namespace LootSort
             clearPopup.SetActive(false);
             if (!settled)
             {
-                if (rentEnabled && stagesUntilRent == 1)
+                bool due = rentEnabled && stagesUntilRent == 1;
+                if (due)
                 {
-                    paidRent = AffordableRent(StandardRent, 0);
-                    if (!PayRent(paidRent))
+                    paidRent = nextRent;
+                    if (!PayRent())
                     {
                         cleared = false;
                         RefreshEconomy(true);
@@ -49,6 +50,7 @@ namespace LootSort
                 clearedStages++;
                 clearedSales += stageGain;
                 settled = true;
+                if (due) nextRent = CycleRent();
                 SaveProgress();
                 RefreshEconomy(true);
             }

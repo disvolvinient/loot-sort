@@ -20,41 +20,40 @@ namespace LootSort
         bool rentFailed;
         int stagesUntilRent, clearedStages, clearedSales;
         bool firstRentPaid;
-        int StandardRent
+        int nextRent;
+
+        int CycleRent()
         {
-            get
-            {
-                // Project this board only after its first sale. Settled clears already include it.
-                bool project = !settled && !rentFailed && stageGain > 0;
-                decimal total = (decimal)clearedSales + (project ? stageGain : 0);
-                decimal count = Mathf.Max(1, clearedStages + (project ? 1 : 0));
-                decimal rounded = 10m * System.Math.Round(total * (decimal)rentMultiplier / count / 10m,
-                    System.MidpointRounding.AwayFromZero);
-                int normal = Mathf.Max(minimumRent, (int)System.Math.Min(int.MaxValue, rounded));
-                return normal;
-            }
-        }
-        int AffordableRent(int standard, decimal projectedIncome)
-        {
-            if (firstRentPaid) return standard;
-            // Include only realized sales and cash on hand when actually charging.
-            decimal earned = (decimal)clearedSales + (settled ? 0 : stageGain);
-            decimal available = System.Math.Min(earned, earnings) + projectedIncome;
-            return (int)System.Math.Min(standard, System.Math.Max(0m, decimal.Floor(available * .8m)));
+            decimal average = (decimal)clearedSales / Mathf.Max(1, clearedStages);
+            decimal rounded = 10m * System.Math.Round(average * (decimal)rentMultiplier / 10m,
+                System.MidpointRounding.AwayFromZero);
+            return Mathf.Max(minimumRent, (int)System.Math.Min(int.MaxValue, rounded));
         }
 
-        int nextRent
+        int FirstRentCap(decimal guaranteedSales)
         {
-            get
+            decimal earned = (decimal)clearedSales + (settled ? 0 : stageGain);
+            decimal available = System.Math.Min(earned, earnings) + guaranteedSales;
+            return (int)System.Math.Min(int.MaxValue, decimal.Floor(available * .8m));
+        }
+
+        void LockFirstBill(BoardGenerator.Board board)
+        {
+            // A clear sells every triple. Ignore optional bonuses so the cap holds even
+            // if the player earns no combos, demand premiums or counter reward.
+            decimal total = 0;
+            if (board != null)
             {
-                int standard = StandardRent;
-                if (firstRentPaid) return standard;
-                decimal sales = (decimal)clearedSales + (settled ? 0 : stageGain);
-                if (sales == 0 && !pendingClear) return standard;
-                int observed = clearedStages + (!settled && stageGain > 0 ? 1 : 0);
-                int future = Mathf.Max(0, stagesUntilRent - (!settled && stageGain > 0 ? 1 : 0));
-                return AffordableRent(standard, sales * future / Mathf.Max(1, observed));
+                void Count(LootItem[] items)
+                {
+                    foreach (var item in items)
+                        if (item) total += System.Math.Round(item.sellPrice * NextMultiplier,
+                            System.MidpointRounding.AwayFromZero);
+                }
+                Count(board.front);
+                Count(board.back);
             }
+            nextRent = Mathf.Min(nextRent, FirstRentCap(total / BoardGenerator.ShelfSize));
         }
 
         (bool demand, int multiplier, bool rent, int cost, int remaining, bool covered, bool japanese) displayed;
@@ -67,6 +66,7 @@ namespace LootSort
             firstRentPaid = saved != null && (saved.firstRentPaid || (saved.IsLegacy &&
                 (saved.paidRent > 0 || clearedStages >= Mathf.Max(1, rentInterval))));
             paidRent = saved?.paidRent ?? 0;
+            nextRent = saved != null && saved.HasRent ? saved.nextRent : CycleRent();
             if (saved != null && saved.HasRent)
             {
                 stagesUntilRent = saved.stagesUntilRent;
@@ -78,8 +78,9 @@ namespace LootSort
             stagesUntilRent = interval - completed % interval;
         }
 
-        bool PayRent(int amount)
+        bool PayRent()
         {
+            int amount = nextRent;
             rentFailed = earnings < amount;
             if (rentFailed) failedBill = amount;
             if (rentFailed) return false;
@@ -93,6 +94,11 @@ namespace LootSort
 
         void BeginEconomy(BoardGenerator.Board board)
         {
+            if (!firstRentPaid && !settled)
+            {
+                if (board != null) nextRent = minimumRent;
+                if (stagesUntilRent == 1) LockFirstBill(board);
+            }
             demandItem = null;
             rentFailed = false;
             if (board != null)
@@ -108,7 +114,6 @@ namespace LootSort
 
         void RefreshEconomy(bool force = false)
         {
-            int nextRent = this.nextRent;
             var state = (demandEnabled, demandMultiplier, rentEnabled, nextRent, stagesUntilRent, earnings >= nextRent, language.Japanese);
             if (!force && displayed == state) return;
             if (displayed.rent && !rentEnabled && !finished && GrantMilestones())
