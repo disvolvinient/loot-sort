@@ -55,7 +55,7 @@ def creak(f,d):
  return norm(y*np.sin(np.pi*u)**1.8)
 def cascade(level):
  # Two staggered contact trains, bright bronze transients, and a final rolling coin.
- buf=np.zeros((rate,2))
+ buf=np.zeros((int(rate*1.1),2))
  for i in range(6+min(level,7)):
   sec=.027*i+.00275*i*i+rng.uniform(0,.009)
   j=round(sec*rate)

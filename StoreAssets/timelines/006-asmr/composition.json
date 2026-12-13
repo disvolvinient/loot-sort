@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rev": 2,
+  "rev": 3,
   "width": 1440,
   "height": 1800,
   "fps": 30,
@@ -16,64 +16,64 @@
       "clips": [
         {
           "kind": "media",
-          "id": "cut-potion",
+          "id": "foley-potion",
           "startSec": 0,
           "effects": [],
-          "mediaId": "m_d3c66cf0f275",
+          "mediaId": "m_5f0d22d808df",
           "sourceInSec": 0,
           "sourceOutSec": 3.933333333333333
         },
         {
           "kind": "media",
-          "id": "cut-sword",
+          "id": "foley-sword",
           "startSec": 3.933333333333333,
           "effects": [],
-          "mediaId": "m_424b76d8fb4c",
+          "mediaId": "m_23ac3ec4a4a2",
           "sourceInSec": 0,
           "sourceOutSec": 5.8
         },
         {
           "kind": "media",
-          "id": "cut-shield",
+          "id": "foley-shield",
           "startSec": 9.733333333333333,
           "effects": [],
-          "mediaId": "m_808a0c7509b1",
+          "mediaId": "m_76b101e33a60",
           "sourceInSec": 0,
           "sourceOutSec": 8.333333333333334
         },
         {
           "kind": "media",
-          "id": "cut-chain",
+          "id": "foley-chain",
           "startSec": 18.066666666666666,
           "effects": [],
-          "mediaId": "m_485e2cc40019",
+          "mediaId": "m_a1b43a829226",
           "sourceInSec": 0,
           "sourceOutSec": 4.233333333333333
         },
         {
           "kind": "media",
-          "id": "cut-pairs",
+          "id": "foley-pairs",
           "startSec": 22.3,
           "effects": [],
-          "mediaId": "m_8c2ad739785d",
+          "mediaId": "m_18f386ab6352",
           "sourceInSec": 0,
           "sourceOutSec": 6.2
         },
         {
           "kind": "media",
-          "id": "cut-treasures",
+          "id": "foley-treasures",
           "startSec": 28.5,
           "effects": [],
-          "mediaId": "m_bd65b5d54a57",
+          "mediaId": "m_cc1790a0007c",
           "sourceInSec": 0,
           "sourceOutSec": 8.8
         },
         {
           "kind": "media",
-          "id": "cut-logo",
+          "id": "foley-logo",
           "startSec": 37.3,
           "effects": [],
-          "mediaId": "m_464b8b0edeaf",
+          "mediaId": "m_68500d5bb50f",
           "sourceInSec": 0,
           "sourceOutSec": 3.1666666666666665
         }

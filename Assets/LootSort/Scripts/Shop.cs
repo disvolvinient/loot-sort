@@ -34,6 +34,7 @@ namespace LootSort
         public Color dropColor = new Color32(118, 164, 85, 255);
         [Min(0)] public float returnSeconds = 0.15f;
         SlotView held;
+        Coroutine tapSlide;
         ShelfTarget hover;
         int pointer;
         ShopFeedback feedback;
@@ -293,7 +294,36 @@ namespace LootSort
 
         internal void TapShelf(ShelfTarget shelf, PointerEventData pointer)
         {
-            if (!held && !finished && selected) Move(selected, shelf.NearestEmpty(pointer));
+            if (held || finished || !selected) return;
+            var target = shelf.NearestEmpty(pointer);
+            if (IsEmptyShelfSlot(target)) tapSlide = StartCoroutine(Slide(selected, target));
+        }
+
+        System.Collections.IEnumerator Slide(SlotView source, SlotView target)
+        {
+            // Either shelf can sell or reveal a new layer, so reserve the board until landing.
+            Select(null);
+            held = source;
+            var visual = source.content.transform;
+            source.content.motion.Lift(1.07f, 0);
+            visual.SetParent(transform, true);
+            var from = visual.position;
+            var lift = source.transform.TransformVector(Vector3.up * ((RectTransform)source.transform).rect.height * .12f);
+            const float seconds = .18f;
+            float start = Time.unscaledTime;
+            while (true)
+            {
+                yield return null;
+                float t = (Time.unscaledTime - start) / seconds;
+                if (t >= 1) break;
+                float ease = 1 - (1 - t) * (1 - t);
+                visual.position = Vector3.Lerp(from, target.content.transform.position, ease)
+                    + lift * Mathf.Sin(Mathf.PI * t);
+            }
+
+            tapSlide = null;
+            Restore();
+            Move(source, target);
         }
 
         bool IsEmptyShelfSlot(SlotView slot) =>
@@ -340,7 +370,7 @@ namespace LootSort
         }
 
         bool Owns(SlotView source, PointerEventData e) =>
-            held == source && pointer == e.pointerId &&
+            tapSlide == null && held == source && pointer == e.pointerId &&
             e.button == PointerEventData.InputButton.Left;
 
         SlotView EmptyUnder(PointerEventData e)
@@ -396,6 +426,11 @@ namespace LootSort
 
         void Restore()
         {
+            if (tapSlide != null)
+            {
+                StopCoroutine(tapSlide);
+                tapSlide = null;
+            }
             var visual = held.content.transform;
             visual.SetParent(held.transform, true);
             held.content.motion.ResetPose();

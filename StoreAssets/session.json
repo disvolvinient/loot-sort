@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rev": 124,
+  "rev": 131,
   "entries": [
     {
       "id": "op_2983f908",
@@ -3202,7 +3202,6 @@
     },
     {
       "id": "op_b8dd477b",
-      "timestamp": "2026-12-13T03:02:25.186Z",
       "tool": "ingest",
       "args": {
         "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-paid.mp4"
@@ -3212,6 +3211,189 @@
         "ref": {
           "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-paid.mp4",
           "durationSec": 3.57,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T03:02:25.186Z"
+    },
+    {
+      "id": "op_6959d2a0",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-potion.mp4"
+      },
+      "result": {
+        "mediaId": "m_5f0d22d808df",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-potion.mp4",
+          "durationSec": 3.93,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T03:19:59.024Z"
+    },
+    {
+      "id": "op_d0a765b2",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-sword.mp4"
+      },
+      "result": {
+        "mediaId": "m_23ac3ec4a4a2",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-sword.mp4",
+          "durationSec": 5.8,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T03:19:59.169Z"
+    },
+    {
+      "id": "op_ef7f7d6a",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-shield.mp4"
+      },
+      "result": {
+        "mediaId": "m_76b101e33a60",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-shield.mp4",
+          "durationSec": 8.33,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T03:19:59.297Z"
+    },
+    {
+      "id": "op_ebb6f713",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-chain.mp4"
+      },
+      "result": {
+        "mediaId": "m_a1b43a829226",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-chain.mp4",
+          "durationSec": 4.23,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T03:19:59.440Z"
+    },
+    {
+      "id": "op_6865d9bb",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-pairs.mp4"
+      },
+      "result": {
+        "mediaId": "m_18f386ab6352",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-pairs.mp4",
+          "durationSec": 6.2,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T03:19:59.586Z"
+    },
+    {
+      "id": "op_29ffffce",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-treasures.mp4"
+      },
+      "result": {
+        "mediaId": "m_cc1790a0007c",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-treasures.mp4",
+          "durationSec": 8.8,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T03:19:59.727Z"
+    },
+    {
+      "id": "op_ec2aed95",
+      "timestamp": "2026-12-13T03:19:59.865Z",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-logo.mp4"
+      },
+      "result": {
+        "mediaId": "m_68500d5bb50f",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\foley-logo.mp4",
+          "durationSec": 3.17,
           "video": {
             "codec": "h264",
             "width": 1440,

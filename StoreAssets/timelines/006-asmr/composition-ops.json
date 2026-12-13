@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "rev": 2,
-  "cursor": 1,
+  "rev": 3,
+  "cursor": 2,
   "entries": [
     {
       "id": "dop_b4acecd7",
@@ -149,6 +149,252 @@
         {
           "op": "removeTrack",
           "trackId": "v0"
+        }
+      ]
+    },
+    {
+      "id": "dop_ad498ef1",
+      "label": "removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip",
+      "forward": [
+        {
+          "op": "removeClip",
+          "clipId": "cut-potion"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-sword"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-shield"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-chain"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-pairs"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-treasures"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-logo"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "foley-potion",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_5f0d22d808df",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.933333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "foley-sword",
+            "startSec": 3.933333333333333,
+            "effects": [],
+            "mediaId": "m_23ac3ec4a4a2",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.8
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "foley-shield",
+            "startSec": 9.733333333333333,
+            "effects": [],
+            "mediaId": "m_76b101e33a60",
+            "sourceInSec": 0,
+            "sourceOutSec": 8.333333333333334
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "foley-chain",
+            "startSec": 18.066666666666666,
+            "effects": [],
+            "mediaId": "m_a1b43a829226",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.233333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "foley-pairs",
+            "startSec": 22.3,
+            "effects": [],
+            "mediaId": "m_18f386ab6352",
+            "sourceInSec": 0,
+            "sourceOutSec": 6.2
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "foley-treasures",
+            "startSec": 28.5,
+            "effects": [],
+            "mediaId": "m_cc1790a0007c",
+            "sourceInSec": 0,
+            "sourceOutSec": 8.8
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "foley-logo",
+            "startSec": 37.3,
+            "effects": [],
+            "mediaId": "m_68500d5bb50f",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.1666666666666665
+          }
+        }
+      ],
+      "inverse": [
+        {
+          "op": "removeClip",
+          "clipId": "foley-logo"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "foley-treasures"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "foley-pairs"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "foley-chain"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "foley-shield"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "foley-sword"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "foley-potion"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-logo",
+            "startSec": 37.3,
+            "effects": [],
+            "mediaId": "m_464b8b0edeaf",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.1666666666666665
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-treasures",
+            "startSec": 28.5,
+            "effects": [],
+            "mediaId": "m_bd65b5d54a57",
+            "sourceInSec": 0,
+            "sourceOutSec": 8.8
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-pairs",
+            "startSec": 22.3,
+            "effects": [],
+            "mediaId": "m_8c2ad739785d",
+            "sourceInSec": 0,
+            "sourceOutSec": 6.2
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-chain",
+            "startSec": 18.066666666666666,
+            "effects": [],
+            "mediaId": "m_485e2cc40019",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.233333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-shield",
+            "startSec": 9.733333333333333,
+            "effects": [],
+            "mediaId": "m_808a0c7509b1",
+            "sourceInSec": 0,
+            "sourceOutSec": 8.333333333333334
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-sword",
+            "startSec": 3.933333333333333,
+            "effects": [],
+            "mediaId": "m_424b76d8fb4c",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.8
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-potion",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_d3c66cf0f275",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.933333333333333
+          }
         }
       ]
     }

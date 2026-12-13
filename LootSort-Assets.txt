@@ -417,3 +417,14 @@ Kenney Casino Audio | https://kenney.nl/assets/casino-audio | CC0
   chips-stack-1.ogg
 Kenney Music Jingles | https://kenney.nl/assets/music-jingles | CC0
   jingles_PIZZI01.ogg, jingles_SAX13.ogg
+
+[Audio for ad 006 | original procedural Foley | StoreAssets/AdEdits/Rescue/6]
+Synthesized locally with StoreAssets/AdEdits/Rescue/foley.py. No external samples or BGM. The following original sound designs are supplied under CC0 1.0. Local URLs refer to representative renders. The final mix uses procedural variations.
+FeltLift (pickup) | file:///C:/HAL/_Other/CGJ_Casual/StoreAssets/AdEdits/Rescue/6/FeltLift.wav | CC0 1.0
+MapleTap (wood placement) | file:///C:/HAL/_Other/CGJ_Casual/StoreAssets/AdEdits/Rescue/6/MapleTap.wav | CC0 1.0
+PotionGlass (bottle contact) | file:///C:/HAL/_Other/CGJ_Casual/StoreAssets/AdEdits/Rescue/6/PotionGlass.wav | CC0 1.0
+CopperCascade (sale) | file:///C:/HAL/_Other/CGJ_Casual/StoreAssets/AdEdits/Rescue/6/CopperCascade.wav | CC0 1.0
+WalnutCreak (shelf flex) | file:///C:/HAL/_Other/CGJ_Casual/StoreAssets/AdEdits/Rescue/6/WalnutCreak.wav | CC0 1.0
+GlassHarmonic (combo) | file:///C:/HAL/_Other/CGJ_Casual/StoreAssets/AdEdits/Rescue/6/GlassHarmonic.wav | CC0 1.0
+CloseRoom (complete processed stereo effects mix) | file:///C:/HAL/_Other/CGJ_Casual/StoreAssets/AdEdits/Rescue/6/CloseRoom.wav | CC0 1.0
+CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/

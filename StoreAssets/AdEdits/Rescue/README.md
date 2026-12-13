@@ -22,3 +22,6 @@ Run from the Unity project root. Back up custom edits to section media before re
 - Run the same command with 6 or 7 for the sorting and rent sections. Those use the recorded clips directly. The score function mixes game audio with timed effects. The sequence function controls source frames, timing, payout and zoom cues.
 
 The render scripts use Python, OpenCV, SciPy, NumPy, Pillow, Arial Black, FFmpeg with h264_nvenc and the shared helpers in the parent AdEdits folders. Adjust trims and caption positions if changing section lengths.
+## Latest 006 and 007 timelines
+
+Use foley.py from this folder to rebuild the foley-* sections for 006. It creates all sounds locally and replaces the complete audio including the logo cue. See LootSort-Assets.txt for the original CC0 effect renders. Use rent_days.py to regenerate the days-* sections for 007. The invoice, title card and caption track stay in place. The updated MakeMyClip timelines are 006-asmr and 007-rent. In each numbered folder, before-audio-days.mp4 is the earlier master and mix-v2.mp4 is the updated MakeMyClip render. The delivered files remux the original 006 picture or 007 sound with the revised stream to prevent re-encoding the unchanged stream.
