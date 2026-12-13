@@ -88,9 +88,15 @@ namespace LootSort
         {
             if (!rentEnabled || finished || titleScreen.activeSelf) return;
             Select(null);
-            int amount = AffordableRent(StandardRent, 0);
-            if (PayRent(amount))
+            int amount = nextRent;
+            if (!firstRentPaid && amount > FirstRentCap(0))
             {
+                Debug.Log("First rent cannot be collected early above the 80% cap.");
+                return;
+            }
+            if (PayRent())
+            {
+                nextRent = CycleRent();
                 // Keep the manual payment on retry without banking unsaved stage income.
                 stageStartGold = Mathf.Max(0, stageStartGold - amount);
                 GrantMilestones();

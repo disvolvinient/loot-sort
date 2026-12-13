@@ -349,7 +349,7 @@ namespace LootSort
             if (source.transform.parent != target.transform.parent && source.transform.IsChildOf(shelfArea.transform))
                 sold |= ResolveShelf(source.transform.parent);
             // A matching placement gets one distinct sale pattern, including simultaneous chains.
-            GuideMove(sold);
+            GuideMove(sold, source.transform.parent == counter.transform);
             if (sold) haptics.SaleShake();
             haptics.Play(sold ? ShopHaptics.Pattern.Sale : ShopHaptics.Pattern.Placement);
             CheckEnd();

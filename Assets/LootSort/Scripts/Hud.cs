@@ -58,10 +58,11 @@ namespace LootSort
             var gauge = shop.GetComponent<ShopLayout>().deadline;
             gauge.SetParent(transform, false);
             Place(gauge, -217, -117, 416, 112);
-            Place(shop.gaugeLabel.rectTransform, 0, 22, 374, 42);
-            Fit(shop.gaugeLabel, 30);
-            Place(shop.gaugeTrack.rectTransform, 0, -20, 351, 40);
-            Place(shop.gaugeFill.rectTransform, -172, 0, 344, 34);
+            Place(shop.gaugeLabel.rectTransform, -80, 0, 196, 48);
+            Fit(shop.gaugeLabel, 28);
+            shop.gaugeLabel.textWrappingMode = TextWrappingModes.NoWrap;
+            Place(shop.gaugeTrack.rectTransform, 104, 0, 144, 38);
+            Place(shop.gaugeFill.rectTransform, -68, 0, 136, 30);
             Fit(shop.deadlineText, 33);
         }
 
