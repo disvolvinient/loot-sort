@@ -16,7 +16,7 @@ namespace LootSort
         DebugSkip, DebugLanguage, DebugSave, DebugPrefs, DebugSaveConfirm,
         DebugPrefsConfirm, DebugClose,
         Prices, LevelUp, PriceUp, CounterGauge, CounterImpossible, RetryAsk, RetryKeep, Cancel,
-        Tuning, BudgetStart, BudgetStep, BudgetMin, MinimumRent, RentFactor, RentPaid, Interval, TuneReset, Flashy, TutorialMove, TutorialMatch, TutorialGoal, DebugTutorial, CounterClear }
+        Tuning, BudgetStart, BudgetStep, BudgetMin, MinimumRent, RentFactor, RentPaid, Interval, TuneReset, Flashy, TutorialMove, TutorialMatch, TutorialGoal, DebugTutorial, CounterClear, TutorialCounter, TutorialDeadline }
 
     [Serializable]
     public class UiText

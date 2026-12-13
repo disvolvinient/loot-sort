@@ -120,7 +120,8 @@ namespace LootSort
                 deadlinePanel.gameObject.SetActive(deadlineEnabled && !deadlineFailed);
                 gaugeLabel.gameObject.SetActive(!counterDone);
                 gaugeTrack.gameObject.SetActive(!counterDone);
-                gaugeLabel.text = UiText.Table.Get(TextKey.CounterGauge, language.Japanese);
+                gaugeLabel.text = string.Format(UiText.Table.Get(TextKey.CounterGauge, language.Japanese),
+                    remainingMoves);
                 float fraction = Mathf.Clamp01((float)remainingMoves / moveBudget);
                 gaugeFill.rectTransform.localScale = new Vector3(fraction, 1, 1);
                 gaugeFill.color = urgent ? new Color32(228, 48, 57, 255) :
@@ -128,7 +129,7 @@ namespace LootSort
                 deadlineText.rectTransform.sizeDelta = new Vector2(counterDone ? 395 : 218, 48);
                 deadlineText.rectTransform.anchoredPosition = counterDone ? Vector2.zero : gaugeTrack.rectTransform.anchoredPosition;
                 deadlineText.text = reward ? string.Format(UiText.Table.Get(TextKey.CounterBonus, language.Japanese),
-                    counterBonus) : counterDone ? UiText.Table.Get(TextKey.CounterClear, language.Japanese) : remainingMoves.ToString();
+                    counterBonus) : counterDone ? UiText.Table.Get(TextKey.CounterClear, language.Japanese) : "";
                 deadlineText.color = reward ? new Color32(255, 223, 65, 255) : Color.white;
             }
             if (!deadlinePanel.gameObject.activeSelf) return;

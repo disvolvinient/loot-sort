@@ -61,7 +61,7 @@
     { "key": "Prices", "english": "Prices x{0}", "japanese": "売価 x{0}" },
     { "key": "LevelUp", "english": "Shop level up! Lv{0}", "japanese": "お店レベルアップ！ Lv{0}" },
     { "key": "PriceUp", "english": "Sell prices up! Now x{0}", "japanese": "売価アップ！ 現在 x{0}" },
-    { "key": "CounterGauge", "english": "Counter moves", "japanese": "カウンター手数" },
+    { "key": "CounterGauge", "english": "{0} moves left", "japanese": "あと{0}手" },
     { "key": "CounterImpossible", "english": "Too few moves to clear the counter!", "japanese": "カウンターを空にする手数が不足！" },
     { "key": "RetryAsk", "english": "Restart this stage?", "japanese": "このステージをやり直す？" },
     { "key": "RetryKeep", "english": "Keep your gold and progress.", "japanese": "所持金と進行状況はそのままです" },
@@ -80,6 +80,8 @@
     { "key": "TutorialMatch", "english": "Match 3 of the same item to sell!", "japanese": "同じアイテムを3つそろえて売ろう！" },
     { "key": "TutorialGoal", "english": "Sell everything to clear the stage. Watch your moves and rent!", "japanese": "全部売ればクリア！残り手数と家賃に気をつけよう！" },
     { "key": "DebugTutorial", "english": "Replay tutorial", "japanese": "遊び方をもう一度" },
+    { "key": "TutorialCounter", "english": "Clear the counter first!", "japanese": "まずはカウンターを片付けよう！" },
+    { "key": "TutorialDeadline", "english": "Clear the counter within these moves!", "japanese": "このターン数以内にカウンターを片付けよう！" },
     { "key": "CounterClear", "english": "Counter clear!", "japanese": "カウンター完了！" }
   ]
 }
