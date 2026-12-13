@@ -73,15 +73,15 @@ namespace LootSort
             guideLabel = Label(guide, -108, 548);
             var bg = Instantiate(hud.purse.GetComponent<RawImage>(), guide);
             bg.name = "Skip tutorial";
-            bg.rectTransform.anchoredPosition = Vector2.right * 290;
-            bg.rectTransform.sizeDelta = new Vector2(222, 90);
+            bg.rectTransform.anchoredPosition = Vector2.right * 286;
+            bg.rectTransform.sizeDelta = new Vector2(230, 90);
             bg.raycastTarget = true;
             var skip = bg.gameObject.AddComponent<Button>();
             skip.targetGraphic = bg;
             skip.onClick.AddListener(CompleteGuide);
-            guideAction = Label(bg.rectTransform, 0, 190);
+            guideAction = Label(bg.rectTransform, 0, 198);
             guideAction.textWrappingMode = TextWrappingModes.NoWrap;
-            guideAction.fontSizeMax = 30;
+            guideAction.fontSizeMax = 32;
             guideAction.color = new Color32(255, 218, 65, 255);
 
             // Dim everything else while a step highlights the counter or the moves gauge.

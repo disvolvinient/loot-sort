@@ -81,7 +81,7 @@
     { "key": "TutorialMatch", "english": "Match 3 of the same item to sell!", "japanese": "同じアイテムを3つそろえて売ろう！" },
     { "key": "TutorialGoal", "english": "Sell everything to clear the stage. Watch your moves and rent!", "japanese": "全部売ればクリア！残り手数と家賃に気をつけよう！" },
     { "key": "DebugTutorial", "english": "Replay tutorial", "japanese": "遊び方をもう一度" },
-    { "key": "TutorialSkip", "english": "スキップ/Skip", "japanese": "スキップ/Skip" },
+    { "key": "TutorialSkip", "english": "Skip", "japanese": "スキップ" },
     { "key": "TutorialCounter", "english": "Clear the counter first!", "japanese": "まずはカウンターを片付けよう！" },
     { "key": "TutorialDeadline", "english": "Clear the counter within these moves!", "japanese": "このターン数以内にカウンターを片付けよう！" },
     { "key": "CounterClear", "english": "Counter clear!", "japanese": "カウンター完了！" }
