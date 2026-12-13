@@ -14,19 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LootSort.SoundBank
   bgm:
     clip: {fileID: 8300000, guid: 0212ae10a0fb0c14a8a371e67944f5ac, type: 3}
-    volume: 0.117
+    volume: 0.246
     loop: 1
   pickUp:
     clip: {fileID: 8300000, guid: ab280eecb4f15904f8972df4a37d6674, type: 3}
-    volume: 0.23
+    volume: 0.276
     pitch: 1
   drop:
     clip: {fileID: 8300000, guid: d7d45145fa5ee7d4096d65a2333ea2c6, type: 3}
-    volume: 0.19
+    volume: 0.228
     pitch: 1
   invalidReturn:
     clip: {fileID: 8300000, guid: 7290b581f89236c4b98198f2df4b06e9, type: 3}
-    volume: 0.346
+    volume: 0.4152
     pitch: 1
   sale:
     clip: {fileID: 8300000, guid: 9d59bcf835a5dd54dbfe92f445d77b84, type: 3}
@@ -34,21 +34,21 @@ MonoBehaviour:
     pitch: 1
   buttonPress:
     clip: {fileID: 8300000, guid: 1c11d30eab827ae4796fe19ef6aa021e, type: 3}
-    volume: 0.28
+    volume: 0.336
     pitch: 1
   stockOfferAppears:
     clip: {fileID: 8300000, guid: 1bd3435478f3e5444b54d2072f1beaf8, type: 3}
-    volume: 0.531
+    volume: 0.6372
     pitch: 1
   stockPurchase:
     clip: {fileID: 8300000, guid: f0984bf6e5059c5489dce8cdb00c4e59, type: 3}
-    volume: 0.83
+    volume: 0.996
     pitch: 1
   stageClear:
     clip: {fileID: 8300000, guid: 9405af82ef017b64796ae80f6e12345c, type: 3}
-    volume: 0.33
+    volume: 0.396
     pitch: 1
   gameOver:
     clip: {fileID: 8300000, guid: 7e2d02717bdee724e879000e407cbb60, type: 3}
-    volume: 0.48
+    volume: 0.576
     pitch: 1
