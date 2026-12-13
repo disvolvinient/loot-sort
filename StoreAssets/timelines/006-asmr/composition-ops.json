@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "rev": 2,
+  "cursor": 1,
+  "entries": [
+    {
+      "id": "dop_b4acecd7",
+      "label": "addTrack+addClip+addClip+addClip+addClip+addClip+addClip+addClip+setLoudness",
+      "forward": [
+        {
+          "op": "addTrack",
+          "track": {
+            "id": "v0",
+            "kind": "video",
+            "clips": [],
+            "transitions": [],
+            "muted": false
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-potion",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_d3c66cf0f275",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.933333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-sword",
+            "startSec": 3.933333333333333,
+            "effects": [],
+            "mediaId": "m_424b76d8fb4c",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.8
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-shield",
+            "startSec": 9.733333333333333,
+            "effects": [],
+            "mediaId": "m_808a0c7509b1",
+            "sourceInSec": 0,
+            "sourceOutSec": 8.333333333333334
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-chain",
+            "startSec": 18.066666666666666,
+            "effects": [],
+            "mediaId": "m_485e2cc40019",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.233333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-pairs",
+            "startSec": 22.3,
+            "effects": [],
+            "mediaId": "m_8c2ad739785d",
+            "sourceInSec": 0,
+            "sourceOutSec": 6.2
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-treasures",
+            "startSec": 28.5,
+            "effects": [],
+            "mediaId": "m_bd65b5d54a57",
+            "sourceInSec": 0,
+            "sourceOutSec": 8.8
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-logo",
+            "startSec": 37.3,
+            "effects": [],
+            "mediaId": "m_464b8b0edeaf",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.1666666666666665
+          }
+        },
+        {
+          "op": "setLoudness",
+          "targetLufs": -16
+        }
+      ],
+      "inverse": [
+        {
+          "op": "setLoudness",
+          "targetLufs": null
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-logo"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-treasures"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-pairs"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-chain"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-shield"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-sword"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-potion"
+        },
+        {
+          "op": "removeTrack",
+          "trackId": "v0"
+        }
+      ]
+    }
+  ]
+}

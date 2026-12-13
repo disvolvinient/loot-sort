@@ -1,0 +1,51 @@
+{
+  "clips": [
+    {
+      "path": "AdEdits/Distinct/5/question.mp4",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "path": "AdEdits/Distinct/5/wrong-1.mp4",
+      "start": 92,
+      "frames": 113
+    },
+    {
+      "path": "AdEdits/Distinct/5/wrong-2.mp4",
+      "start": 205,
+      "frames": 129
+    },
+    {
+      "path": "AdEdits/Distinct/5/wrong-3.mp4",
+      "start": 334,
+      "frames": 123
+    },
+    {
+      "path": "AdEdits/Distinct/5/wrong-4.mp4",
+      "start": 457,
+      "frames": 125
+    },
+    {
+      "path": "AdEdits/Distinct/5/wrong-5.mp4",
+      "start": 582,
+      "frames": 114
+    },
+    {
+      "path": "AdEdits/Distinct/5/wrong-6.mp4",
+      "start": 696,
+      "frames": 100
+    },
+    {
+      "path": "AdEdits/Distinct/5/FAIL.mp4",
+      "start": 796,
+      "frames": 66
+    },
+    {
+      "path": "AdEdits/Distinct/5/gallery.mp4",
+      "start": 862,
+      "frames": 164
+    }
+  ],
+  "title": "Can you save the shop?",
+  "frames": 1026
+}

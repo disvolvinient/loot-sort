@@ -1,0 +1,3230 @@
+{
+  "version": 1,
+  "rev": 124,
+  "entries": [
+    {
+      "id": "op_2983f908",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\miss-rewind.mp4"
+      },
+      "result": {
+        "mediaId": "m_51fc3cc7c4d9",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\miss-rewind.mp4",
+          "durationSec": 1.9,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:11:54.000Z"
+    },
+    {
+      "id": "op_af2f903e",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\1-basic.mp4"
+      },
+      "result": {
+        "mediaId": "m_127a105f58b4",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\1-basic.mp4",
+          "durationSec": 3.4,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:11:54.245Z"
+    },
+    {
+      "id": "op_9572367f",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\2-basic.mp4"
+      },
+      "result": {
+        "mediaId": "m_a2fc17095067",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\2-basic.mp4",
+          "durationSec": 4.77,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:11:54.436Z"
+    },
+    {
+      "id": "op_14bd24d5",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\3-basic.mp4"
+      },
+      "result": {
+        "mediaId": "m_c2036e48ae1c",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\3-basic.mp4",
+          "durationSec": 5.13,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:11:54.612Z"
+    },
+    {
+      "id": "op_a282e09e",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\4-evolution.mp4"
+      },
+      "result": {
+        "mediaId": "m_ad3a63349293",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\4-evolution.mp4",
+          "durationSec": 3.67,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:11:54.840Z"
+    },
+    {
+      "id": "op_066c4317",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\5-evolution.mp4"
+      },
+      "result": {
+        "mediaId": "m_eb5da2639392",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\5-evolution.mp4",
+          "durationSec": 4.63,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:11:55.057Z"
+    },
+    {
+      "id": "op_3b08ce49",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\6-evolution.mp4"
+      },
+      "result": {
+        "mediaId": "m_3f635d901300",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\6-evolution.mp4",
+          "durationSec": 6.1,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:11:55.265Z"
+    },
+    {
+      "id": "op_1f266a05",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\play-now.mp4"
+      },
+      "result": {
+        "mediaId": "m_a4aad543aac2",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\play-now.mp4",
+          "durationSec": 4.5,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:11:55.489Z"
+    },
+    {
+      "id": "op_92ece31d",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\loop.mp4"
+      },
+      "result": {
+        "mediaId": "m_609cbc177af3",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\loop.mp4",
+          "durationSec": 0.43,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:11:55.693Z"
+    },
+    {
+      "id": "op_33502e72",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\miss-rewind.mp4"
+      },
+      "result": {
+        "mediaId": "m_51fc3cc7c4d9",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\miss-rewind.mp4",
+          "durationSec": 1.9,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:33.067Z"
+    },
+    {
+      "id": "op_faa8e54c",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\1-basic.mp4"
+      },
+      "result": {
+        "mediaId": "m_127a105f58b4",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\1-basic.mp4",
+          "durationSec": 3.4,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:33.246Z"
+    },
+    {
+      "id": "op_d8de5da5",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\2-basic.mp4"
+      },
+      "result": {
+        "mediaId": "m_a2fc17095067",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\2-basic.mp4",
+          "durationSec": 4.77,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:33.415Z"
+    },
+    {
+      "id": "op_3fd519db",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\3-basic.mp4"
+      },
+      "result": {
+        "mediaId": "m_c2036e48ae1c",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\3-basic.mp4",
+          "durationSec": 5.13,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:33.582Z"
+    },
+    {
+      "id": "op_b985772f",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\4-evolution.mp4"
+      },
+      "result": {
+        "mediaId": "m_ad3a63349293",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\4-evolution.mp4",
+          "durationSec": 3.67,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:33.757Z"
+    },
+    {
+      "id": "op_403e444f",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\5-evolution.mp4"
+      },
+      "result": {
+        "mediaId": "m_eb5da2639392",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\5-evolution.mp4",
+          "durationSec": 4.63,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:33.928Z"
+    },
+    {
+      "id": "op_2eb7944c",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\6-evolution.mp4"
+      },
+      "result": {
+        "mediaId": "m_3f635d901300",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\6-evolution.mp4",
+          "durationSec": 6.1,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:34.099Z"
+    },
+    {
+      "id": "op_aafca971",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\play-now.mp4"
+      },
+      "result": {
+        "mediaId": "m_a4aad543aac2",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\play-now.mp4",
+          "durationSec": 4.5,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:34.278Z"
+    },
+    {
+      "id": "op_f7735a22",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\loop.mp4"
+      },
+      "result": {
+        "mediaId": "m_609cbc177af3",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\1\\loop.mp4",
+          "durationSec": 0.43,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:34.465Z"
+    },
+    {
+      "id": "op_f6f0b343",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\miss-rewind.mp4"
+      },
+      "result": {
+        "mediaId": "m_054d6a3d070d",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\miss-rewind.mp4",
+          "durationSec": 1.9,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:52.483Z"
+    },
+    {
+      "id": "op_0018667c",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\1-counter.mp4"
+      },
+      "result": {
+        "mediaId": "m_608c9e5187ea",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\1-counter.mp4",
+          "durationSec": 2.8,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:52.832Z"
+    },
+    {
+      "id": "op_330b11ea",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\2-counter.mp4"
+      },
+      "result": {
+        "mediaId": "m_1bda1610f147",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\2-counter.mp4",
+          "durationSec": 3.63,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:53.111Z"
+    },
+    {
+      "id": "op_1b5acaa7",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\3-counter.mp4"
+      },
+      "result": {
+        "mediaId": "m_a0084128eac8",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\3-counter.mp4",
+          "durationSec": 4.7,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:53.342Z"
+    },
+    {
+      "id": "op_ffc97552",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\4-counter.mp4"
+      },
+      "result": {
+        "mediaId": "m_1cf258af1155",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\4-counter.mp4",
+          "durationSec": 4.37,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:53.625Z"
+    },
+    {
+      "id": "op_e71c0d78",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\5-basic.mp4"
+      },
+      "result": {
+        "mediaId": "m_7fe0ab97a326",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\5-basic.mp4",
+          "durationSec": 3.17,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:53.983Z"
+    },
+    {
+      "id": "op_28be15af",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\6-basic.mp4"
+      },
+      "result": {
+        "mediaId": "m_9fcb5d287b97",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\6-basic.mp4",
+          "durationSec": 4.23,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:54.350Z"
+    },
+    {
+      "id": "op_3d7f2aa5",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\7-basic.mp4"
+      },
+      "result": {
+        "mediaId": "m_ef90978b8b50",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\7-basic.mp4",
+          "durationSec": 5.77,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:54.584Z"
+    },
+    {
+      "id": "op_ab93c5a3",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\play-now.mp4"
+      },
+      "result": {
+        "mediaId": "m_e7d8d785b554",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\play-now.mp4",
+          "durationSec": 4.5,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:54.790Z"
+    },
+    {
+      "id": "op_6416dc28",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\loop.mp4"
+      },
+      "result": {
+        "mediaId": "m_b4e999cce149",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\2\\loop.mp4",
+          "durationSec": 0.43,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:12:54.982Z"
+    },
+    {
+      "id": "op_a186aa2a",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\miss-rewind.mp4"
+      },
+      "result": {
+        "mediaId": "m_026dc4b6fc87",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\miss-rewind.mp4",
+          "durationSec": 1.9,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:00.964Z"
+    },
+    {
+      "id": "op_bc1f7fe5",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\1-evolution.mp4"
+      },
+      "result": {
+        "mediaId": "m_d1b3d125c1af",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\1-evolution.mp4",
+          "durationSec": 2.87,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:01.648Z"
+    },
+    {
+      "id": "op_5c3b3522",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\2-evolution.mp4"
+      },
+      "result": {
+        "mediaId": "m_57d86f245995",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\2-evolution.mp4",
+          "durationSec": 4.4,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:02.182Z"
+    },
+    {
+      "id": "op_ac53a632",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\3-evolution.mp4"
+      },
+      "result": {
+        "mediaId": "m_f7b802473643",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\3-evolution.mp4",
+          "durationSec": 5.03,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:02.391Z"
+    },
+    {
+      "id": "op_fdd1c159",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\4-evolution.mp4"
+      },
+      "result": {
+        "mediaId": "m_ea74a9517e38",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\4-evolution.mp4",
+          "durationSec": 6.83,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:02.637Z"
+    },
+    {
+      "id": "op_a835223e",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\5-basic.mp4"
+      },
+      "result": {
+        "mediaId": "m_45357b5ba4ad",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\5-basic.mp4",
+          "durationSec": 3.13,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:03.511Z"
+    },
+    {
+      "id": "op_17a66e5f",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\6-basic.mp4"
+      },
+      "result": {
+        "mediaId": "m_17e846ea64cf",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\6-basic.mp4",
+          "durationSec": 4.47,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:04.337Z"
+    },
+    {
+      "id": "op_d03a93bc",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\7-basic.mp4"
+      },
+      "result": {
+        "mediaId": "m_6b229bb22dd6",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\7-basic.mp4",
+          "durationSec": 4.8,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:05.134Z"
+    },
+    {
+      "id": "op_015820eb",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\play-now.mp4"
+      },
+      "result": {
+        "mediaId": "m_693df289ac13",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\play-now.mp4",
+          "durationSec": 4.5,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:05.371Z"
+    },
+    {
+      "id": "op_e18f12fa",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\loop.mp4"
+      },
+      "result": {
+        "mediaId": "m_c4d9541c9e8e",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\3\\loop.mp4",
+          "durationSec": 0.43,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:05.520Z"
+    },
+    {
+      "id": "op_94082bbe",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\miss-rewind.mp4"
+      },
+      "result": {
+        "mediaId": "m_04b21bf8979c",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\miss-rewind.mp4",
+          "durationSec": 1.9,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:12.036Z"
+    },
+    {
+      "id": "op_e7092fce",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\1-nearfail.mp4"
+      },
+      "result": {
+        "mediaId": "m_e01f3d7028cb",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\1-nearfail.mp4",
+          "durationSec": 3.37,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:12.384Z"
+    },
+    {
+      "id": "op_5af11839",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\2-nearfail.mp4"
+      },
+      "result": {
+        "mediaId": "m_66f53c77457d",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\2-nearfail.mp4",
+          "durationSec": 4.53,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:12.557Z"
+    },
+    {
+      "id": "op_6309cacc",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\3-nearfail.mp4"
+      },
+      "result": {
+        "mediaId": "m_0d7903ebe8ee",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\3-nearfail.mp4",
+          "durationSec": 7.1,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:12.770Z"
+    },
+    {
+      "id": "op_c742b3c6",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\4-counter.mp4"
+      },
+      "result": {
+        "mediaId": "m_7e076699e458",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\4-counter.mp4",
+          "durationSec": 2.33,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:12.965Z"
+    },
+    {
+      "id": "op_587664dc",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\5-counter.mp4"
+      },
+      "result": {
+        "mediaId": "m_6bd06d16d6ac",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\5-counter.mp4",
+          "durationSec": 3.3,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:13.413Z"
+    },
+    {
+      "id": "op_fe62d9fd",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\6-counter.mp4"
+      },
+      "result": {
+        "mediaId": "m_a2f63e0aae8a",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\6-counter.mp4",
+          "durationSec": 4.77,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:14.031Z"
+    },
+    {
+      "id": "op_ef88db4f",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\7-counter.mp4"
+      },
+      "result": {
+        "mediaId": "m_2f483979efff",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\7-counter.mp4",
+          "durationSec": 4.2,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:15.056Z"
+    },
+    {
+      "id": "op_8bbad908",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\play-now.mp4"
+      },
+      "result": {
+        "mediaId": "m_c0346c177b04",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\play-now.mp4",
+          "durationSec": 4.5,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:15.852Z"
+    },
+    {
+      "id": "op_a819390b",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\loop.mp4"
+      },
+      "result": {
+        "mediaId": "m_89713c319846",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\4\\loop.mp4",
+          "durationSec": 0.43,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:13:16.642Z"
+    },
+    {
+      "id": "op_b6e529f0",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\wrong-shelf.mp4"
+      },
+      "result": {
+        "mediaId": "m_d25afd25639d",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\wrong-shelf.mp4",
+          "durationSec": 2.2,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:27:40.742Z"
+    },
+    {
+      "id": "op_0b3cd821",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\correct.mp4"
+      },
+      "result": {
+        "mediaId": "m_a1149b5d1cd2",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\correct.mp4",
+          "durationSec": 3.67,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:27:40.899Z"
+    },
+    {
+      "id": "op_39a41ceb",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\swords.mp4"
+      },
+      "result": {
+        "mediaId": "m_768bed723492",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\swords.mp4",
+          "durationSec": 4.37,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:27:41.059Z"
+    },
+    {
+      "id": "op_875acbfc",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\shields.mp4"
+      },
+      "result": {
+        "mediaId": "m_974fc22ccf5b",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\shields.mp4",
+          "durationSec": 5.03,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:27:41.230Z"
+    },
+    {
+      "id": "op_1a856283",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\next-level.mp4"
+      },
+      "result": {
+        "mediaId": "m_0ccd7f59aad6",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\next-level.mp4",
+          "durationSec": 4.9,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:27:41.378Z"
+    },
+    {
+      "id": "op_f17e4c87",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\reward.mp4"
+      },
+      "result": {
+        "mediaId": "m_b2d6f0eab8ee",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\reward.mp4",
+          "durationSec": 10.07,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:27:41.529Z"
+    },
+    {
+      "id": "op_45b85e9d",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\title.mp4"
+      },
+      "result": {
+        "mediaId": "m_b1d363915719",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\title.mp4",
+          "durationSec": 4.03,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:27:41.684Z"
+    },
+    {
+      "id": "op_1c6edee6",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\warm-up.mp4"
+      },
+      "result": {
+        "mediaId": "m_973c3898cd96",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\warm-up.mp4",
+          "durationSec": 5,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:06.964Z"
+    },
+    {
+      "id": "op_63801fcb",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\one-left.mp4"
+      },
+      "result": {
+        "mediaId": "m_d6ae741ebbc2",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\one-left.mp4",
+          "durationSec": 5.77,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:07.262Z"
+    },
+    {
+      "id": "op_afcb0894",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\six-more.mp4"
+      },
+      "result": {
+        "mediaId": "m_2e92274146af",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\six-more.mp4",
+          "durationSec": 5.33,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:07.690Z"
+    },
+    {
+      "id": "op_a446ea4f",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\pressure.mp4"
+      },
+      "result": {
+        "mediaId": "m_567eba7e4d3a",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\pressure.mp4",
+          "durationSec": 5.13,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:08.190Z"
+    },
+    {
+      "id": "op_a55cd4d8",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\heartbeat.mp4"
+      },
+      "result": {
+        "mediaId": "m_30b21640ad6a",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\heartbeat.mp4",
+          "durationSec": 5.37,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:08.543Z"
+    },
+    {
+      "id": "op_507a18f9",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\rescue.mp4"
+      },
+      "result": {
+        "mediaId": "m_d60d8c0ed440",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\rescue.mp4",
+          "durationSec": 4.77,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:08.959Z"
+    },
+    {
+      "id": "op_cfadf9f5",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\title.mp4"
+      },
+      "result": {
+        "mediaId": "m_8bdbef37fdc7",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\title.mp4",
+          "durationSec": 3.63,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:09.279Z"
+    },
+    {
+      "id": "op_28d9ca79",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\humble.mp4"
+      },
+      "result": {
+        "mediaId": "m_f3b3ecb826a4",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\humble.mp4",
+          "durationSec": 5.07,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:15.957Z"
+    },
+    {
+      "id": "op_cf670ad8",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\early-sales.mp4"
+      },
+      "result": {
+        "mediaId": "m_a2358c3acbee",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\early-sales.mp4",
+          "durationSec": 4.9,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:16.088Z"
+    },
+    {
+      "id": "op_ae04a5ba",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\milestone.mp4"
+      },
+      "result": {
+        "mediaId": "m_722e24af1084",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\milestone.mp4",
+          "durationSec": 5.07,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:16.216Z"
+    },
+    {
+      "id": "op_279f7b12",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\level-up.mp4"
+      },
+      "result": {
+        "mediaId": "m_04575a4579d6",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\level-up.mp4",
+          "durationSec": 3.97,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:16.343Z"
+    },
+    {
+      "id": "op_fde806d7",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\renovation.mp4"
+      },
+      "result": {
+        "mediaId": "m_3c94596671b0",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\renovation.mp4",
+          "durationSec": 5.2,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:16.475Z"
+    },
+    {
+      "id": "op_10cb59d7",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\royal.mp4"
+      },
+      "result": {
+        "mediaId": "m_fca895a029bd",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\royal.mp4",
+          "durationSec": 8.23,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:16.601Z"
+    },
+    {
+      "id": "op_0c5d2d84",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\title.mp4"
+      },
+      "result": {
+        "mediaId": "m_6b5e9f2512b0",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\title.mp4",
+          "durationSec": 4.2,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:28:16.747Z"
+    },
+    {
+      "id": "op_f3d35691",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\question.mp4"
+      },
+      "result": {
+        "mediaId": "m_899cd7a1118e",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\question.mp4",
+          "durationSec": 3.07,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:29:23.485Z"
+    },
+    {
+      "id": "op_cf713e02",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\wrong-1.mp4"
+      },
+      "result": {
+        "mediaId": "m_e7e4f4d3463c",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\wrong-1.mp4",
+          "durationSec": 3.77,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:29:23.620Z"
+    },
+    {
+      "id": "op_c97e139f",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\wrong-2.mp4"
+      },
+      "result": {
+        "mediaId": "m_5dbb6a4c25db",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\wrong-2.mp4",
+          "durationSec": 4.3,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:29:23.752Z"
+    },
+    {
+      "id": "op_ac49b358",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\wrong-3.mp4"
+      },
+      "result": {
+        "mediaId": "m_85eeea3280b1",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\wrong-3.mp4",
+          "durationSec": 4.1,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:29:23.894Z"
+    },
+    {
+      "id": "op_39456ee0",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\wrong-4.mp4"
+      },
+      "result": {
+        "mediaId": "m_f08091f9ad64",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\wrong-4.mp4",
+          "durationSec": 4.17,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:29:24.028Z"
+    },
+    {
+      "id": "op_7fb0d41a",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\wrong-5.mp4"
+      },
+      "result": {
+        "mediaId": "m_87d7255198a2",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\wrong-5.mp4",
+          "durationSec": 3.8,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:29:24.163Z"
+    },
+    {
+      "id": "op_782406e1",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\wrong-6.mp4"
+      },
+      "result": {
+        "mediaId": "m_4ce6416c1b71",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\wrong-6.mp4",
+          "durationSec": 3.33,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:29:24.299Z"
+    },
+    {
+      "id": "op_fabaaf32",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\FAIL.mp4"
+      },
+      "result": {
+        "mediaId": "m_65ac2bd77844",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\FAIL.mp4",
+          "durationSec": 2.2,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:29:24.415Z"
+    },
+    {
+      "id": "op_767c2669",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\gallery.mp4"
+      },
+      "result": {
+        "mediaId": "m_2e360130cdbf",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\gallery.mp4",
+          "durationSec": 5.47,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:29:24.546Z"
+    },
+    {
+      "id": "op_5edb3905",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\play-now.mp4"
+      },
+      "result": {
+        "mediaId": "m_93a3553c6333",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\play-now.mp4",
+          "durationSec": 3,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:34:19.706Z"
+    },
+    {
+      "id": "op_16f0ef33",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\play-now.mp4"
+      },
+      "result": {
+        "mediaId": "m_d7e20415cca2",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\3\\play-now.mp4",
+          "durationSec": 3,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:34:19.974Z"
+    },
+    {
+      "id": "op_2064e357",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\play-now.mp4"
+      },
+      "result": {
+        "mediaId": "m_9938ea5d1f37",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\4\\play-now.mp4",
+          "durationSec": 3,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:34:20.220Z"
+    },
+    {
+      "id": "op_cfeaaa9c",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\meter-wrong-shelf.mp4"
+      },
+      "result": {
+        "mediaId": "m_0c6cd1fe3771",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\meter-wrong-shelf.mp4",
+          "durationSec": 2.2,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:50:13.236Z"
+    },
+    {
+      "id": "op_1ec3a2e2",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\meter-correct.mp4"
+      },
+      "result": {
+        "mediaId": "m_cb74a0e6a0ba",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\meter-correct.mp4",
+          "durationSec": 3.67,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:50:13.386Z"
+    },
+    {
+      "id": "op_200a5724",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\meter-swords.mp4"
+      },
+      "result": {
+        "mediaId": "m_18d091abba7b",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\meter-swords.mp4",
+          "durationSec": 4.37,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:50:13.548Z"
+    },
+    {
+      "id": "op_8cb3fda8",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\meter-shields.mp4"
+      },
+      "result": {
+        "mediaId": "m_3266bc039af6",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\meter-shields.mp4",
+          "durationSec": 5.03,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:50:13.696Z"
+    },
+    {
+      "id": "op_5d9f1dbb",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\meter-next-level.mp4"
+      },
+      "result": {
+        "mediaId": "m_233aefba33cd",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\meter-next-level.mp4",
+          "durationSec": 4.9,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:50:13.829Z"
+    },
+    {
+      "id": "op_a088f851",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\meter-reward.mp4"
+      },
+      "result": {
+        "mediaId": "m_5ffec45cdb88",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\2\\meter-reward.mp4",
+          "durationSec": 10.07,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:50:13.971Z"
+    },
+    {
+      "id": "op_80179edc",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\hesitate-wrong-1.mp4"
+      },
+      "result": {
+        "mediaId": "m_6f839c3bccdf",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\hesitate-wrong-1.mp4",
+          "durationSec": 3.77,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:50:14.364Z"
+    },
+    {
+      "id": "op_e369a816",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\hesitate-wrong-2.mp4"
+      },
+      "result": {
+        "mediaId": "m_5456f447f1ec",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\hesitate-wrong-2.mp4",
+          "durationSec": 4.3,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:50:14.674Z"
+    },
+    {
+      "id": "op_9a41e847",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\hesitate-wrong-3.mp4"
+      },
+      "result": {
+        "mediaId": "m_3a160a2ff6bc",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\hesitate-wrong-3.mp4",
+          "durationSec": 4.1,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:50:14.994Z"
+    },
+    {
+      "id": "op_70a12f6b",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\hesitate-wrong-4.mp4"
+      },
+      "result": {
+        "mediaId": "m_1d1fefde20d7",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\hesitate-wrong-4.mp4",
+          "durationSec": 4.17,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:50:15.158Z"
+    },
+    {
+      "id": "op_51d63437",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\hesitate-wrong-5.mp4"
+      },
+      "result": {
+        "mediaId": "m_4765c9fc6717",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\hesitate-wrong-5.mp4",
+          "durationSec": 3.8,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:50:15.317Z"
+    },
+    {
+      "id": "op_8d5c8dcf",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\hesitate-wrong-6.mp4"
+      },
+      "result": {
+        "mediaId": "m_2dc634040372",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Distinct\\5\\hesitate-wrong-6.mp4",
+          "durationSec": 3.33,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:50:15.480Z"
+    },
+    {
+      "id": "op_83a2d4fc",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\help.mp4"
+      },
+      "result": {
+        "mediaId": "m_ad4f02fa5f59",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\help.mp4",
+          "durationSec": 3.47,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:52:36.591Z"
+    },
+    {
+      "id": "op_675efb7e",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\choose.mp4"
+      },
+      "result": {
+        "mediaId": "m_546579185aa5",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\choose.mp4",
+          "durationSec": 4.8,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:52:36.745Z"
+    },
+    {
+      "id": "op_765618f0",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\broken.mp4"
+      },
+      "result": {
+        "mediaId": "m_e3f1ece67755",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\broken.mp4",
+          "durationSec": 3.83,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:52:36.894Z"
+    },
+    {
+      "id": "op_dad36b70",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\rewind.mp4"
+      },
+      "result": {
+        "mediaId": "m_0e61454587df",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\rewind.mp4",
+          "durationSec": 2.2,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:52:37.065Z"
+    },
+    {
+      "id": "op_50c7f5c2",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\shield.mp4"
+      },
+      "result": {
+        "mediaId": "m_523e04340881",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\shield.mp4",
+          "durationSec": 3.97,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:52:37.223Z"
+    },
+    {
+      "id": "op_f78549fc",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\float.mp4"
+      },
+      "result": {
+        "mediaId": "m_65ac2d4f16a3",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\float.mp4",
+          "durationSec": 4.63,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:52:37.372Z"
+    },
+    {
+      "id": "op_8b70429c",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\loot.mp4"
+      },
+      "result": {
+        "mediaId": "m_06bf3d969b6b",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\loot.mp4",
+          "durationSec": 6.7,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:52:37.523Z"
+    },
+    {
+      "id": "op_a578146b",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\logo.mp4"
+      },
+      "result": {
+        "mediaId": "m_d9597a448409",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\5\\logo.mp4",
+          "durationSec": 5.2,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:52:37.663Z"
+    },
+    {
+      "id": "op_6bac1523",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\potion.mp4"
+      },
+      "result": {
+        "mediaId": "m_d3c66cf0f275",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\potion.mp4",
+          "durationSec": 3.93,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:54:32.047Z"
+    },
+    {
+      "id": "op_5ec2ede8",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\sword.mp4"
+      },
+      "result": {
+        "mediaId": "m_424b76d8fb4c",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\sword.mp4",
+          "durationSec": 5.8,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:54:32.216Z"
+    },
+    {
+      "id": "op_00d6d50c",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\shield.mp4"
+      },
+      "result": {
+        "mediaId": "m_808a0c7509b1",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\shield.mp4",
+          "durationSec": 8.33,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:54:32.403Z"
+    },
+    {
+      "id": "op_b37ec2d2",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\chain.mp4"
+      },
+      "result": {
+        "mediaId": "m_485e2cc40019",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\chain.mp4",
+          "durationSec": 4.23,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:54:32.566Z"
+    },
+    {
+      "id": "op_9b5a43db",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\pairs.mp4"
+      },
+      "result": {
+        "mediaId": "m_8c2ad739785d",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\pairs.mp4",
+          "durationSec": 6.2,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:54:32.763Z"
+    },
+    {
+      "id": "op_520d6d3e",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\treasures.mp4"
+      },
+      "result": {
+        "mediaId": "m_bd65b5d54a57",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\treasures.mp4",
+          "durationSec": 8.8,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:54:32.939Z"
+    },
+    {
+      "id": "op_ce268262",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\logo.mp4"
+      },
+      "result": {
+        "mediaId": "m_464b8b0edeaf",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\6\\logo.mp4",
+          "durationSec": 3.17,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:54:33.102Z"
+    },
+    {
+      "id": "op_695ba436",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\invoice.mp4"
+      },
+      "result": {
+        "mediaId": "m_3c1af1fb82c4",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\invoice.mp4",
+          "durationSec": 3.3,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:55:42.126Z"
+    },
+    {
+      "id": "op_530628fd",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\first.mp4"
+      },
+      "result": {
+        "mediaId": "m_1c703d016fc7",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\first.mp4",
+          "durationSec": 4.77,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:55:42.280Z"
+    },
+    {
+      "id": "op_d0031283",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\second.mp4"
+      },
+      "result": {
+        "mediaId": "m_1539d618bc22",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\second.mp4",
+          "durationSec": 3.5,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:55:42.410Z"
+    },
+    {
+      "id": "op_30e4d77d",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\counter.mp4"
+      },
+      "result": {
+        "mediaId": "m_287e277973cb",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\counter.mp4",
+          "durationSec": 4.47,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:55:42.549Z"
+    },
+    {
+      "id": "op_2cb881b9",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\sell.mp4"
+      },
+      "result": {
+        "mediaId": "m_e7f64eed0287",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\sell.mp4",
+          "durationSec": 5.2,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:55:42.712Z"
+    },
+    {
+      "id": "op_0584cd10",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\race.mp4"
+      },
+      "result": {
+        "mediaId": "m_3c5342ea8227",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\race.mp4",
+          "durationSec": 4.6,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:55:42.882Z"
+    },
+    {
+      "id": "op_bab05712",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\finish.mp4"
+      },
+      "result": {
+        "mediaId": "m_d5f831ddc48e",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\finish.mp4",
+          "durationSec": 3.73,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:55:43.039Z"
+    },
+    {
+      "id": "op_1107c5ab",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\paid.mp4"
+      },
+      "result": {
+        "mediaId": "m_aaafce4fc73c",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\paid.mp4",
+          "durationSec": 3.57,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:55:43.202Z"
+    },
+    {
+      "id": "op_87f06902",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\logo.mp4"
+      },
+      "result": {
+        "mediaId": "m_02b31a0c8cec",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\logo.mp4",
+          "durationSec": 3,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T02:55:43.344Z"
+    },
+    {
+      "id": "op_73457793",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-first.mp4"
+      },
+      "result": {
+        "mediaId": "m_fcd9eb99bf19",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-first.mp4",
+          "durationSec": 4.77,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T03:02:24.322Z"
+    },
+    {
+      "id": "op_390ea6e5",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-second.mp4"
+      },
+      "result": {
+        "mediaId": "m_cc091e45ec74",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-second.mp4",
+          "durationSec": 3.5,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T03:02:24.458Z"
+    },
+    {
+      "id": "op_9a88009a",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-counter.mp4"
+      },
+      "result": {
+        "mediaId": "m_1fa38c382c17",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-counter.mp4",
+          "durationSec": 4.47,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T03:02:24.592Z"
+    },
+    {
+      "id": "op_83136c23",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-sell.mp4"
+      },
+      "result": {
+        "mediaId": "m_0e30f6240f0c",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-sell.mp4",
+          "durationSec": 5.2,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T03:02:24.741Z"
+    },
+    {
+      "id": "op_95097ec4",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-race.mp4"
+      },
+      "result": {
+        "mediaId": "m_f8ca46acd1af",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-race.mp4",
+          "durationSec": 4.6,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T03:02:24.895Z"
+    },
+    {
+      "id": "op_0547ac8c",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-finish.mp4"
+      },
+      "result": {
+        "mediaId": "m_5f236627caa5",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-finish.mp4",
+          "durationSec": 3.73,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      },
+      "timestamp": "2026-12-13T03:02:25.042Z"
+    },
+    {
+      "id": "op_b8dd477b",
+      "timestamp": "2026-12-13T03:02:25.186Z",
+      "tool": "ingest",
+      "args": {
+        "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-paid.mp4"
+      },
+      "result": {
+        "mediaId": "m_3ec41880640f",
+        "ref": {
+          "path": "C:\\HAL\\_Other\\CGJ_Casual\\StoreAssets\\AdEdits\\Rescue\\7\\days-paid.mp4",
+          "durationSec": 3.57,
+          "video": {
+            "codec": "h264",
+            "width": 1440,
+            "height": 1800,
+            "fps": 30
+          },
+          "audio": {
+            "codec": "aac",
+            "sampleRate": 48000,
+            "channels": "stereo"
+          }
+        }
+      }
+    }
+  ]
+}

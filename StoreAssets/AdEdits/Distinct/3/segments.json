@@ -1,0 +1,41 @@
+{
+  "clips": [
+    {
+      "path": "AdEdits/Distinct/3/warm-up.mp4",
+      "start": 0,
+      "frames": 150
+    },
+    {
+      "path": "AdEdits/Distinct/3/one-left.mp4",
+      "start": 150,
+      "frames": 173
+    },
+    {
+      "path": "AdEdits/Distinct/3/six-more.mp4",
+      "start": 323,
+      "frames": 160
+    },
+    {
+      "path": "AdEdits/Distinct/3/pressure.mp4",
+      "start": 483,
+      "frames": 154
+    },
+    {
+      "path": "AdEdits/Distinct/3/heartbeat.mp4",
+      "start": 637,
+      "frames": 161
+    },
+    {
+      "path": "AdEdits/Distinct/3/rescue.mp4",
+      "start": 798,
+      "frames": 143
+    },
+    {
+      "path": "AdEdits/Distinct/3/title.mp4",
+      "start": 941,
+      "frames": 109
+    }
+  ],
+  "title": "Clear the Counter!",
+  "frames": 1050
+}

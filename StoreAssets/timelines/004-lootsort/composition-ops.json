@@ -1,0 +1,919 @@
+{
+  "version": 1,
+  "rev": 4,
+  "cursor": 3,
+  "entries": [
+    {
+      "id": "dop_62c13b53",
+      "label": "addTrack+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addTrack+addClip+addClip+setLoudness",
+      "forward": [
+        {
+          "op": "addTrack",
+          "track": {
+            "id": "v0",
+            "kind": "video",
+            "clips": [],
+            "transitions": [],
+            "muted": false
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-0",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_04b21bf8979c",
+            "sourceInSec": 0,
+            "sourceOutSec": 1.9
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-1",
+            "startSec": 1.9,
+            "effects": [],
+            "mediaId": "m_e01f3d7028cb",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.3666666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-2",
+            "startSec": 5.266666666666667,
+            "effects": [],
+            "mediaId": "m_66f53c77457d",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.533333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-3",
+            "startSec": 9.8,
+            "effects": [],
+            "mediaId": "m_0d7903ebe8ee",
+            "sourceInSec": 0,
+            "sourceOutSec": 7.1
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-4",
+            "startSec": 16.9,
+            "effects": [],
+            "mediaId": "m_7e076699e458",
+            "sourceInSec": 0,
+            "sourceOutSec": 2.3333333333333335
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-5",
+            "startSec": 19.23333333333333,
+            "effects": [],
+            "mediaId": "m_6bd06d16d6ac",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.3
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-6",
+            "startSec": 22.53333333333333,
+            "effects": [],
+            "mediaId": "m_a2f63e0aae8a",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.766666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-7",
+            "startSec": 27.299999999999997,
+            "effects": [],
+            "mediaId": "m_2f483979efff",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.2
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-8",
+            "startSec": 31.499999999999996,
+            "effects": [],
+            "mediaId": "m_c0346c177b04",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.5
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-9",
+            "startSec": 36,
+            "effects": [],
+            "mediaId": "m_89713c319846",
+            "sourceInSec": 0,
+            "sourceOutSec": 0.43333333333333335
+          }
+        },
+        {
+          "op": "addTrack",
+          "track": {
+            "id": "titles",
+            "kind": "video",
+            "clips": [],
+            "transitions": [],
+            "muted": false
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "theme",
+            "startSec": 1.94,
+            "effects": [],
+            "text": "One Move to Save the Shop!",
+            "durationSec": 4.3,
+            "style": {
+              "fontSize": 88,
+              "color": "#fff378",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 8,
+                "color": "#1f0b26"
+              },
+              "shadow": {
+                "x": 2,
+                "y": 8,
+                "color": "#270d26"
+              }
+            }
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "challenge",
+            "startSec": 17,
+            "effects": [],
+            "text": "Beat the clock!",
+            "durationSec": 3.2,
+            "style": {
+              "fontSize": 93,
+              "color": "#ffffff",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 8,
+                "color": "#1f0b26"
+              },
+              "shadow": {
+                "x": 2,
+                "y": 8,
+                "color": "#270d26"
+              }
+            }
+          }
+        },
+        {
+          "op": "setLoudness",
+          "targetLufs": -14
+        }
+      ],
+      "inverse": [
+        {
+          "op": "setLoudness",
+          "targetLufs": null
+        },
+        {
+          "op": "removeClip",
+          "clipId": "challenge"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "theme"
+        },
+        {
+          "op": "removeTrack",
+          "trackId": "titles"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-9"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-8"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-7"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-6"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-5"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-4"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-3"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-2"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-1"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-0"
+        },
+        {
+          "op": "removeTrack",
+          "trackId": "v0"
+        }
+      ]
+    },
+    {
+      "id": "dop_a6107891",
+      "label": "removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip",
+      "forward": [
+        {
+          "op": "removeClip",
+          "clipId": "challenge"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "theme"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-9"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-8"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-7"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-6"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-5"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-4"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-3"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-2"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-1"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-0"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-question",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_899cd7a1118e",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.066666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-1",
+            "startSec": 3.066666666666667,
+            "effects": [],
+            "mediaId": "m_e7e4f4d3463c",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.7666666666666666
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-2",
+            "startSec": 6.833333333333333,
+            "effects": [],
+            "mediaId": "m_5dbb6a4c25db",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.3
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-3",
+            "startSec": 11.133333333333333,
+            "effects": [],
+            "mediaId": "m_85eeea3280b1",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.1
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-4",
+            "startSec": 15.233333333333333,
+            "effects": [],
+            "mediaId": "m_f08091f9ad64",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.166666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-5",
+            "startSec": 19.4,
+            "effects": [],
+            "mediaId": "m_87d7255198a2",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.8
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-6",
+            "startSec": 23.2,
+            "effects": [],
+            "mediaId": "m_4ce6416c1b71",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.3333333333333335
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-FAIL",
+            "startSec": 26.533333333333335,
+            "effects": [],
+            "mediaId": "m_65ac2bd77844",
+            "sourceInSec": 0,
+            "sourceOutSec": 2.2
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-gallery",
+            "startSec": 28.733333333333334,
+            "effects": [],
+            "mediaId": "m_2e360130cdbf",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.466666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "message",
+            "startSec": 0,
+            "effects": [],
+            "text": "Can you save the shop?",
+            "durationSec": 2.2,
+            "style": {
+              "fontSize": 105,
+              "color": "#fff059",
+              "background": null,
+              "anchor": "center",
+              "outline": {
+                "width": 9,
+                "color": "#1c0a21"
+              },
+              "shadow": {
+                "x": 1,
+                "y": 9,
+                "color": "#2b0a24"
+              }
+            }
+          }
+        }
+      ],
+      "inverse": [
+        {
+          "op": "removeClip",
+          "clipId": "message"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-gallery"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-FAIL"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-6"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-5"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-4"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-3"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-2"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-1"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-question"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-0",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_04b21bf8979c",
+            "sourceInSec": 0,
+            "sourceOutSec": 1.9
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-1",
+            "startSec": 1.9,
+            "effects": [],
+            "mediaId": "m_e01f3d7028cb",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.3666666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-2",
+            "startSec": 5.266666666666667,
+            "effects": [],
+            "mediaId": "m_66f53c77457d",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.533333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-3",
+            "startSec": 9.8,
+            "effects": [],
+            "mediaId": "m_0d7903ebe8ee",
+            "sourceInSec": 0,
+            "sourceOutSec": 7.1
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-4",
+            "startSec": 16.9,
+            "effects": [],
+            "mediaId": "m_7e076699e458",
+            "sourceInSec": 0,
+            "sourceOutSec": 2.3333333333333335
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-5",
+            "startSec": 19.23333333333333,
+            "effects": [],
+            "mediaId": "m_6bd06d16d6ac",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.3
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-6",
+            "startSec": 22.53333333333333,
+            "effects": [],
+            "mediaId": "m_a2f63e0aae8a",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.766666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-7",
+            "startSec": 27.299999999999997,
+            "effects": [],
+            "mediaId": "m_2f483979efff",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.2
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-8",
+            "startSec": 31.499999999999996,
+            "effects": [],
+            "mediaId": "m_c0346c177b04",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.5
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-9",
+            "startSec": 36,
+            "effects": [],
+            "mediaId": "m_89713c319846",
+            "sourceInSec": 0,
+            "sourceOutSec": 0.43333333333333335
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "theme",
+            "startSec": 1.94,
+            "effects": [],
+            "text": "One Move to Save the Shop!",
+            "durationSec": 4.3,
+            "style": {
+              "fontSize": 88,
+              "color": "#fff378",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 8,
+                "color": "#1f0b26"
+              },
+              "shadow": {
+                "x": 2,
+                "y": 8,
+                "color": "#270d26"
+              }
+            }
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "challenge",
+            "startSec": 17,
+            "effects": [],
+            "text": "Beat the clock!",
+            "durationSec": 3.2,
+            "style": {
+              "fontSize": 93,
+              "color": "#ffffff",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 8,
+                "color": "#1f0b26"
+              },
+              "shadow": {
+                "x": 2,
+                "y": 8,
+                "color": "#270d26"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dop_18855022",
+      "label": "removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+addClip+addClip+addClip+addClip+addClip+addClip",
+      "forward": [
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-1"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-2"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-3"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-4"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-5"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-6"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "hesitate-wrong-1",
+            "startSec": 3.066666666666667,
+            "effects": [],
+            "mediaId": "m_6f839c3bccdf",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.7666666666666666
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "hesitate-wrong-2",
+            "startSec": 6.833333333333333,
+            "effects": [],
+            "mediaId": "m_5456f447f1ec",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.3
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "hesitate-wrong-3",
+            "startSec": 11.133333333333333,
+            "effects": [],
+            "mediaId": "m_3a160a2ff6bc",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.1
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "hesitate-wrong-4",
+            "startSec": 15.233333333333333,
+            "effects": [],
+            "mediaId": "m_1d1fefde20d7",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.166666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "hesitate-wrong-5",
+            "startSec": 19.4,
+            "effects": [],
+            "mediaId": "m_4765c9fc6717",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.8
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "hesitate-wrong-6",
+            "startSec": 23.2,
+            "effects": [],
+            "mediaId": "m_2dc634040372",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.3333333333333335
+          }
+        }
+      ],
+      "inverse": [
+        {
+          "op": "removeClip",
+          "clipId": "hesitate-wrong-6"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "hesitate-wrong-5"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "hesitate-wrong-4"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "hesitate-wrong-3"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "hesitate-wrong-2"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "hesitate-wrong-1"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-6",
+            "startSec": 23.2,
+            "effects": [],
+            "mediaId": "m_4ce6416c1b71",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.3333333333333335
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-5",
+            "startSec": 19.4,
+            "effects": [],
+            "mediaId": "m_87d7255198a2",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.8
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-4",
+            "startSec": 15.233333333333333,
+            "effects": [],
+            "mediaId": "m_f08091f9ad64",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.166666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-3",
+            "startSec": 11.133333333333333,
+            "effects": [],
+            "mediaId": "m_85eeea3280b1",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.1
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-2",
+            "startSec": 6.833333333333333,
+            "effects": [],
+            "mediaId": "m_5dbb6a4c25db",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.3
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-1",
+            "startSec": 3.066666666666667,
+            "effects": [],
+            "mediaId": "m_e7e4f4d3463c",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.7666666666666666
+          }
+        }
+      ]
+    }
+  ]
+}

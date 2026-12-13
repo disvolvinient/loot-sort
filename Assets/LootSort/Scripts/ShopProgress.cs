@@ -45,11 +45,20 @@ namespace LootSort
     }
 
     [Serializable]
-    internal sealed class ShopProgress : RentShopProgress
+    internal class TierShopProgress : RentShopProgress
+    {
+        public int highestTier;
+    }
+
+    [Serializable]
+    internal sealed class ShopProgress : TierShopProgress
     {
         const string Key = "LootSort.Progress";
-        const int CurrentVersion = 4;
-        public int highestTier;
+        const int CurrentVersion = 5;
+        public int clearedStages, clearedSales;
+        public bool settled, levelPending;
+        public int renovation, paidRent;
+        public string[] unlocks;
         public bool HasRent => version >= 3;
         public bool IsLegacy => version < CurrentVersion;
 
@@ -89,10 +98,11 @@ namespace LootSort
                 1 => JsonUtility.FromJson<LegacyShopProgress>(json),
                 2 => JsonUtility.FromJson<SalesShopProgress>(json),
                 3 => JsonUtility.FromJson<RentShopProgress>(json),
+                4 => JsonUtility.FromJson<TierShopProgress>(json),
                 _ => data
             };
             if (!signed.ValidChecksum()) return null;
-            if (!data.IsLegacy && (data.highestTier < 1 || data.highestTier > 4)) return null;
+            if (data.version >= 4 && (data.highestTier < 1 || data.highestTier > 4)) return null;
             if (data.HasRent && (data.nextRent < 0 || data.stagesUntilRent < 1)) return null;
             if (data.version >= 2 && (data.cumulativeSales < 0 || data.shopLevel < 1 ||
                 data.stageGain < 0 || data.stageGain > data.cumulativeSales)) return null;
@@ -127,8 +137,17 @@ namespace LootSort
                 data.shopLevel = table.LevelAt(data.cumulativeSales);
             }
             // Older saves only recorded the level. Infer the best visual from the old schedule.
-            if (data.IsLegacy)
+            if (data.version < 4)
                 data.highestTier = data.shopLevel >= 7 ? 4 : data.shopLevel >= 5 ? 3 : data.shopLevel >= 3 ? 2 : 1;
+            if (data.IsLegacy)
+            {
+                // The displayed round also counts clears that repeated an internal stage.
+                data.clearedStages = data.round - (data.pendingClear ? 0 : 1);
+                data.clearedSales = data.cumulativeSales;
+                data.settled = data.pendingClear; // Old clears already charged rent.
+            }
+            if (data.clearedStages < 0 || data.clearedSales < 0 || data.clearedSales > data.cumulativeSales ||
+                data.paidRent < 0 || data.renovation < 0 || data.renovation > 4) return null;
             return data;
         }
 

@@ -1,0 +1,56 @@
+{
+  "clips": [
+    {
+      "path": "AdEdits/3/miss-rewind.mp4",
+      "start": 0,
+      "frames": 57
+    },
+    {
+      "path": "AdEdits/3/1-evolution.mp4",
+      "start": 57,
+      "frames": 86
+    },
+    {
+      "path": "AdEdits/3/2-evolution.mp4",
+      "start": 143,
+      "frames": 132
+    },
+    {
+      "path": "AdEdits/3/3-evolution.mp4",
+      "start": 275,
+      "frames": 151
+    },
+    {
+      "path": "AdEdits/3/4-evolution.mp4",
+      "start": 426,
+      "frames": 205
+    },
+    {
+      "path": "AdEdits/3/5-basic.mp4",
+      "start": 631,
+      "frames": 94
+    },
+    {
+      "path": "AdEdits/3/6-basic.mp4",
+      "start": 725,
+      "frames": 134
+    },
+    {
+      "path": "AdEdits/3/7-basic.mp4",
+      "start": 859,
+      "frames": 144
+    },
+    {
+      "path": "AdEdits/3/play-now.mp4",
+      "start": 1003,
+      "frames": 135
+    },
+    {
+      "path": "AdEdits/3/loop.mp4",
+      "start": 1138,
+      "frames": 13
+    }
+  ],
+  "title": "Your Shop Levels Up!",
+  "frames": 1151
+}

@@ -71,7 +71,7 @@ public static class EconomySetup
         {
             var s = edit.prefabContentsRoot.GetComponentInChildren<Shop>();
             s.rentFailure = s.gameOverPopup.transform.Find("Board/Rent failure").GetComponent<TMP_Text>();
-            return $"Demand={s.demandEnabled} x{s.demandMultiplier} Rent={s.rentEnabled} {s.baseRent}+{s.rentIncrease} {s.hud.demand.name} {s.rentFailure.name}";
+            return $"Demand={s.demandEnabled} x{s.demandMultiplier} Rent={s.rentEnabled} {s.minimumRent} x{s.rentMultiplier} {s.hud.demand.name} {s.rentFailure.name}";
         }
     }
 }

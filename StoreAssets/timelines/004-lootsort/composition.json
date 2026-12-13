@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "rev": 4,
+  "width": 1440,
+  "height": 1800,
+  "fps": 30,
+  "background": "black",
+  "fit": "blur",
+  "loudness": {
+    "targetLufs": -14
+  },
+  "tracks": [
+    {
+      "id": "v0",
+      "kind": "video",
+      "clips": [
+        {
+          "kind": "media",
+          "id": "v2-question",
+          "startSec": 0,
+          "effects": [],
+          "mediaId": "m_899cd7a1118e",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.066666666666667
+        },
+        {
+          "kind": "media",
+          "id": "hesitate-wrong-1",
+          "startSec": 3.066666666666667,
+          "effects": [],
+          "mediaId": "m_6f839c3bccdf",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.7666666666666666
+        },
+        {
+          "kind": "media",
+          "id": "hesitate-wrong-2",
+          "startSec": 6.833333333333333,
+          "effects": [],
+          "mediaId": "m_5456f447f1ec",
+          "sourceInSec": 0,
+          "sourceOutSec": 4.3
+        },
+        {
+          "kind": "media",
+          "id": "hesitate-wrong-3",
+          "startSec": 11.133333333333333,
+          "effects": [],
+          "mediaId": "m_3a160a2ff6bc",
+          "sourceInSec": 0,
+          "sourceOutSec": 4.1
+        },
+        {
+          "kind": "media",
+          "id": "hesitate-wrong-4",
+          "startSec": 15.233333333333333,
+          "effects": [],
+          "mediaId": "m_1d1fefde20d7",
+          "sourceInSec": 0,
+          "sourceOutSec": 4.166666666666667
+        },
+        {
+          "kind": "media",
+          "id": "hesitate-wrong-5",
+          "startSec": 19.4,
+          "effects": [],
+          "mediaId": "m_4765c9fc6717",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.8
+        },
+        {
+          "kind": "media",
+          "id": "hesitate-wrong-6",
+          "startSec": 23.2,
+          "effects": [],
+          "mediaId": "m_2dc634040372",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.3333333333333335
+        },
+        {
+          "kind": "media",
+          "id": "v2-FAIL",
+          "startSec": 26.533333333333335,
+          "effects": [],
+          "mediaId": "m_65ac2bd77844",
+          "sourceInSec": 0,
+          "sourceOutSec": 2.2
+        },
+        {
+          "kind": "media",
+          "id": "v2-gallery",
+          "startSec": 28.733333333333334,
+          "effects": [],
+          "mediaId": "m_2e360130cdbf",
+          "sourceInSec": 0,
+          "sourceOutSec": 5.466666666666667
+        }
+      ],
+      "transitions": [],
+      "muted": false
+    },
+    {
+      "id": "titles",
+      "kind": "video",
+      "clips": [
+        {
+          "kind": "text",
+          "id": "message",
+          "startSec": 0,
+          "effects": [],
+          "text": "Can you save the shop?",
+          "durationSec": 2.2,
+          "style": {
+            "fontSize": 105,
+            "color": "#fff059",
+            "background": null,
+            "anchor": "center",
+            "outline": {
+              "width": 9,
+              "color": "#1c0a21"
+            },
+            "shadow": {
+              "x": 1,
+              "y": 9,
+              "color": "#2b0a24"
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "muted": false
+    }
+  ]
+}

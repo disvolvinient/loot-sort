@@ -87,6 +87,13 @@ namespace LootSort
             new ShopProgress
             {
                 nextRent = nextRent,
+                clearedStages = clearedStages,
+                clearedSales = clearedSales,
+                settled = settled,
+                paidRent = paidRent,
+                levelPending = levelPending || showingLevel,
+                renovation = renovation,
+                unlocks = PendingItemNames(),
                 stagesUntilRent = stagesUntilRent,
                 money = pendingClear ? earnings : stageStartGold,
                 cumulativeSales = cumulativeSales,
@@ -137,7 +144,7 @@ namespace LootSort
             haptics = GetComponent<ShopHaptics>();
             offer.stock.onClick.AddListener(() => ResolveOffer(true));
             offer.skip.onClick.AddListener(() => ResolveOffer(false));
-            clearPopup.GetComponentInChildren<Button>(true).onClick.AddListener(Continue);
+            clearPopup.GetComponentInChildren<Button>(true).onClick.AddListener(AcknowledgeClear);
             gameOverPopup.GetComponentInChildren<Button>(true).onClick.AddListener(Continue);
             startButton.onClick.AddListener(StartGame);
             hud.InitializeEconomy();
@@ -192,7 +199,8 @@ namespace LootSort
                 else stageNumber++;
             }
             else earnings = stageStartGold;
-            pendingClear = false;
+            pendingClear = settled = false;
+            paidRent = 0;
             stageStartGold = earnings;
             SaveProgress();
             ClearBoard();
@@ -219,6 +227,7 @@ namespace LootSort
             int budget = CounterBudget(stage.counter, shopLevel);
             var board = pendingClear ? null : BoardGenerator.Deal(table, stageNumber, inventory.Owned, guaranteed,
                 deadlineEnabled ? budget : 0);
+            if (!pendingClear) stageGain = 0;
             BeginEconomy(board);
             BeginChallenges(stage, board != null, budget);
             BeginLevels();
@@ -406,12 +415,6 @@ namespace LootSort
             cleared = slots.TrueForAll(s => !s.content.item && !s.Behind);
             if (!cleared && !deadlineFailed && slots.Exists(IsEmptyShelfSlot)) return;
 
-            if (cleared && !pendingClear && rentEnabled)
-            {
-                if (stagesUntilRent > 1) stagesUntilRent--;
-                else cleared = PayRent();
-                RefreshEconomy(true);
-            }
             FinishBoard();
         }
 
@@ -429,18 +432,25 @@ namespace LootSort
                 guaranteed = paidStockOffers ? null : unlockedThisStage;
                 SaveProgress();
                 RefreshLevels();
-                ShowClearChoice();
+                clearPopup.SetActive(true);
             }
-            else gameOverPopup.SetActive(true);
+            else
+            {
+                DiscardCelebrations();
+                pendingClear = settled = false;
+                SaveProgress();
+                gameOverPopup.SetActive(true);
+            }
         }
 
         void ShowClearChoice()
         {
             offered = paidStockOffers ? inventory.Offer(round, earnings) : null;
-            clearPopup.SetActive(!offered);
+            clearPopup.SetActive(false);
             if (!offered)
             {
                 offer.gameObject.SetActive(false);
+                Continue();
                 return;
             }
             offer.Show(offered);

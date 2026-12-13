@@ -1,0 +1,51 @@
+{
+  "clips": [
+    {
+      "path": "AdEdits/1/miss-rewind.mp4",
+      "start": 0,
+      "frames": 57
+    },
+    {
+      "path": "AdEdits/1/1-basic.mp4",
+      "start": 57,
+      "frames": 102
+    },
+    {
+      "path": "AdEdits/1/2-basic.mp4",
+      "start": 159,
+      "frames": 143
+    },
+    {
+      "path": "AdEdits/1/3-basic.mp4",
+      "start": 302,
+      "frames": 154
+    },
+    {
+      "path": "AdEdits/1/4-evolution.mp4",
+      "start": 456,
+      "frames": 110
+    },
+    {
+      "path": "AdEdits/1/5-evolution.mp4",
+      "start": 566,
+      "frames": 139
+    },
+    {
+      "path": "AdEdits/1/6-evolution.mp4",
+      "start": 705,
+      "frames": 183
+    },
+    {
+      "path": "AdEdits/1/play-now.mp4",
+      "start": 888,
+      "frames": 135
+    },
+    {
+      "path": "AdEdits/1/loop.mp4",
+      "start": 1023,
+      "frames": 13
+    }
+  ],
+  "title": "Match 3 to Sell!",
+  "frames": 1036
+}

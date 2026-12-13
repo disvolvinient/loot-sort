@@ -1,0 +1,56 @@
+{
+  "clips": [
+    {
+      "path": "AdEdits/4/miss-rewind.mp4",
+      "start": 0,
+      "frames": 57
+    },
+    {
+      "path": "AdEdits/4/1-nearfail.mp4",
+      "start": 57,
+      "frames": 101
+    },
+    {
+      "path": "AdEdits/4/2-nearfail.mp4",
+      "start": 158,
+      "frames": 136
+    },
+    {
+      "path": "AdEdits/4/3-nearfail.mp4",
+      "start": 294,
+      "frames": 213
+    },
+    {
+      "path": "AdEdits/4/4-counter.mp4",
+      "start": 507,
+      "frames": 70
+    },
+    {
+      "path": "AdEdits/4/5-counter.mp4",
+      "start": 577,
+      "frames": 99
+    },
+    {
+      "path": "AdEdits/4/6-counter.mp4",
+      "start": 676,
+      "frames": 143
+    },
+    {
+      "path": "AdEdits/4/7-counter.mp4",
+      "start": 819,
+      "frames": 126
+    },
+    {
+      "path": "AdEdits/4/play-now.mp4",
+      "start": 945,
+      "frames": 135
+    },
+    {
+      "path": "AdEdits/4/loop.mp4",
+      "start": 1080,
+      "frames": 13
+    }
+  ],
+  "title": "One Move to Save the Shop!",
+  "frames": 1093
+}

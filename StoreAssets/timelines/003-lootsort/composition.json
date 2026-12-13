@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "rev": 4,
+  "width": 1440,
+  "height": 1800,
+  "fps": 30,
+  "background": "black",
+  "fit": "blur",
+  "loudness": {
+    "targetLufs": -14
+  },
+  "tracks": [
+    {
+      "id": "v0",
+      "kind": "video",
+      "clips": [
+        {
+          "kind": "media",
+          "id": "v2-humble",
+          "startSec": 0,
+          "effects": [],
+          "mediaId": "m_f3b3ecb826a4",
+          "sourceInSec": 0,
+          "sourceOutSec": 5.066666666666666
+        },
+        {
+          "kind": "media",
+          "id": "v2-early-sales",
+          "startSec": 5.066666666666666,
+          "effects": [],
+          "mediaId": "m_a2358c3acbee",
+          "sourceInSec": 0,
+          "sourceOutSec": 4.9
+        },
+        {
+          "kind": "media",
+          "id": "v2-milestone",
+          "startSec": 9.966666666666667,
+          "effects": [],
+          "mediaId": "m_722e24af1084",
+          "sourceInSec": 0,
+          "sourceOutSec": 5.066666666666666
+        },
+        {
+          "kind": "media",
+          "id": "v2-level-up",
+          "startSec": 15.033333333333333,
+          "effects": [],
+          "mediaId": "m_04575a4579d6",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.966666666666667
+        },
+        {
+          "kind": "media",
+          "id": "v2-renovation",
+          "startSec": 19,
+          "effects": [],
+          "mediaId": "m_3c94596671b0",
+          "sourceInSec": 0,
+          "sourceOutSec": 5.2
+        },
+        {
+          "kind": "media",
+          "id": "v2-royal",
+          "startSec": 24.2,
+          "effects": [],
+          "mediaId": "m_fca895a029bd",
+          "sourceInSec": 0,
+          "sourceOutSec": 8.233333333333333
+        },
+        {
+          "kind": "media",
+          "id": "play-now-cta",
+          "startSec": 32.43333333333333,
+          "effects": [],
+          "mediaId": "m_9938ea5d1f37",
+          "sourceInSec": 0,
+          "sourceOutSec": 3
+        }
+      ],
+      "transitions": [],
+      "muted": false
+    },
+    {
+      "id": "titles",
+      "kind": "video",
+      "clips": [
+        {
+          "kind": "text",
+          "id": "message",
+          "startSec": 0,
+          "effects": [],
+          "text": "Your Shop Levels Up!",
+          "durationSec": 4.5,
+          "style": {
+            "fontSize": 98,
+            "color": "#ffe297",
+            "background": null,
+            "anchor": "bottom-center",
+            "outline": {
+              "width": 9,
+              "color": "#1c0a21"
+            },
+            "shadow": {
+              "x": 1,
+              "y": 9,
+              "color": "#2b0a24"
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "muted": false
+    }
+  ]
+}

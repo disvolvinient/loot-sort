@@ -1,0 +1,715 @@
+{
+  "version": 1,
+  "rev": 4,
+  "cursor": 3,
+  "entries": [
+    {
+      "id": "dop_25a29204",
+      "label": "addTrack+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addTrack+addClip+addClip+setLoudness",
+      "forward": [
+        {
+          "op": "addTrack",
+          "track": {
+            "id": "v0",
+            "kind": "video",
+            "clips": [],
+            "transitions": [],
+            "muted": false
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-0",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_054d6a3d070d",
+            "sourceInSec": 0,
+            "sourceOutSec": 1.9
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-1",
+            "startSec": 1.9,
+            "effects": [],
+            "mediaId": "m_608c9e5187ea",
+            "sourceInSec": 0,
+            "sourceOutSec": 2.8
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-2",
+            "startSec": 4.699999999999999,
+            "effects": [],
+            "mediaId": "m_1bda1610f147",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.6333333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-3",
+            "startSec": 8.333333333333332,
+            "effects": [],
+            "mediaId": "m_a0084128eac8",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.7
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-4",
+            "startSec": 13.033333333333331,
+            "effects": [],
+            "mediaId": "m_1cf258af1155",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.366666666666666
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-5",
+            "startSec": 17.4,
+            "effects": [],
+            "mediaId": "m_7fe0ab97a326",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.1666666666666665
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-6",
+            "startSec": 20.566666666666666,
+            "effects": [],
+            "mediaId": "m_9fcb5d287b97",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.233333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-7",
+            "startSec": 24.8,
+            "effects": [],
+            "mediaId": "m_ef90978b8b50",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.766666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-8",
+            "startSec": 30.566666666666666,
+            "effects": [],
+            "mediaId": "m_e7d8d785b554",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.5
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-9",
+            "startSec": 35.06666666666666,
+            "effects": [],
+            "mediaId": "m_b4e999cce149",
+            "sourceInSec": 0,
+            "sourceOutSec": 0.43333333333333335
+          }
+        },
+        {
+          "op": "addTrack",
+          "track": {
+            "id": "titles",
+            "kind": "video",
+            "clips": [],
+            "transitions": [],
+            "muted": false
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "theme",
+            "startSec": 1.94,
+            "effects": [],
+            "text": "Clear the Counter!",
+            "durationSec": 4.3,
+            "style": {
+              "fontSize": 100,
+              "color": "#fff378",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 8,
+                "color": "#1f0b26"
+              },
+              "shadow": {
+                "x": 2,
+                "y": 8,
+                "color": "#270d26"
+              }
+            }
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "challenge",
+            "startSec": 17.5,
+            "effects": [],
+            "text": "Match 3 to Sell!",
+            "durationSec": 3.2,
+            "style": {
+              "fontSize": 93,
+              "color": "#ffffff",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 8,
+                "color": "#1f0b26"
+              },
+              "shadow": {
+                "x": 2,
+                "y": 8,
+                "color": "#270d26"
+              }
+            }
+          }
+        },
+        {
+          "op": "setLoudness",
+          "targetLufs": -14
+        }
+      ],
+      "inverse": [
+        {
+          "op": "setLoudness",
+          "targetLufs": null
+        },
+        {
+          "op": "removeClip",
+          "clipId": "challenge"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "theme"
+        },
+        {
+          "op": "removeTrack",
+          "trackId": "titles"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-9"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-8"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-7"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-6"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-5"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-4"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-3"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-2"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-1"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-0"
+        },
+        {
+          "op": "removeTrack",
+          "trackId": "v0"
+        }
+      ]
+    },
+    {
+      "id": "dop_e91c714b",
+      "label": "removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip",
+      "forward": [
+        {
+          "op": "removeClip",
+          "clipId": "challenge"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "theme"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-9"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-8"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-7"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-6"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-5"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-4"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-3"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-2"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-1"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-0"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-warm-up",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_973c3898cd96",
+            "sourceInSec": 0,
+            "sourceOutSec": 5
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-one-left",
+            "startSec": 5,
+            "effects": [],
+            "mediaId": "m_d6ae741ebbc2",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.766666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-six-more",
+            "startSec": 10.766666666666667,
+            "effects": [],
+            "mediaId": "m_2e92274146af",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.333333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-pressure",
+            "startSec": 16.1,
+            "effects": [],
+            "mediaId": "m_567eba7e4d3a",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.133333333333334
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-heartbeat",
+            "startSec": 21.233333333333334,
+            "effects": [],
+            "mediaId": "m_30b21640ad6a",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.366666666666666
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-rescue",
+            "startSec": 26.6,
+            "effects": [],
+            "mediaId": "m_d60d8c0ed440",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.766666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-title",
+            "startSec": 31.366666666666667,
+            "effects": [],
+            "mediaId": "m_8bdbef37fdc7",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.6333333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "message",
+            "startSec": 0,
+            "effects": [],
+            "text": "Clear the Counter!",
+            "durationSec": 4.1,
+            "style": {
+              "fontSize": 98,
+              "color": "#fffef2",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 9,
+                "color": "#1c0a21"
+              },
+              "shadow": {
+                "x": 1,
+                "y": 9,
+                "color": "#2b0a24"
+              }
+            }
+          }
+        }
+      ],
+      "inverse": [
+        {
+          "op": "removeClip",
+          "clipId": "message"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-title"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-rescue"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-heartbeat"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-pressure"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-six-more"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-one-left"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-warm-up"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-0",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_054d6a3d070d",
+            "sourceInSec": 0,
+            "sourceOutSec": 1.9
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-1",
+            "startSec": 1.9,
+            "effects": [],
+            "mediaId": "m_608c9e5187ea",
+            "sourceInSec": 0,
+            "sourceOutSec": 2.8
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-2",
+            "startSec": 4.699999999999999,
+            "effects": [],
+            "mediaId": "m_1bda1610f147",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.6333333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-3",
+            "startSec": 8.333333333333332,
+            "effects": [],
+            "mediaId": "m_a0084128eac8",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.7
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-4",
+            "startSec": 13.033333333333331,
+            "effects": [],
+            "mediaId": "m_1cf258af1155",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.366666666666666
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-5",
+            "startSec": 17.4,
+            "effects": [],
+            "mediaId": "m_7fe0ab97a326",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.1666666666666665
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-6",
+            "startSec": 20.566666666666666,
+            "effects": [],
+            "mediaId": "m_9fcb5d287b97",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.233333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-7",
+            "startSec": 24.8,
+            "effects": [],
+            "mediaId": "m_ef90978b8b50",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.766666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-8",
+            "startSec": 30.566666666666666,
+            "effects": [],
+            "mediaId": "m_e7d8d785b554",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.5
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-9",
+            "startSec": 35.06666666666666,
+            "effects": [],
+            "mediaId": "m_b4e999cce149",
+            "sourceInSec": 0,
+            "sourceOutSec": 0.43333333333333335
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "theme",
+            "startSec": 1.94,
+            "effects": [],
+            "text": "Clear the Counter!",
+            "durationSec": 4.3,
+            "style": {
+              "fontSize": 100,
+              "color": "#fff378",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 8,
+                "color": "#1f0b26"
+              },
+              "shadow": {
+                "x": 2,
+                "y": 8,
+                "color": "#270d26"
+              }
+            }
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "challenge",
+            "startSec": 17.5,
+            "effects": [],
+            "text": "Match 3 to Sell!",
+            "durationSec": 3.2,
+            "style": {
+              "fontSize": 93,
+              "color": "#ffffff",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 8,
+                "color": "#1f0b26"
+              },
+              "shadow": {
+                "x": 2,
+                "y": 8,
+                "color": "#270d26"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dop_e05dc0fa",
+      "label": "removeClip+addClip",
+      "forward": [
+        {
+          "op": "removeClip",
+          "clipId": "v2-title"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "play-now-cta",
+            "startSec": 31.366666666666667,
+            "effects": [],
+            "mediaId": "m_d7e20415cca2",
+            "sourceInSec": 0,
+            "sourceOutSec": 3
+          }
+        }
+      ],
+      "inverse": [
+        {
+          "op": "removeClip",
+          "clipId": "play-now-cta"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-title",
+            "startSec": 31.366666666666667,
+            "effects": [],
+            "mediaId": "m_8bdbef37fdc7",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.6333333333333333
+          }
+        }
+      ]
+    }
+  ]
+}

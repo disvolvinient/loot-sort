@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "rev": 2,
+  "width": 1440,
+  "height": 1800,
+  "fps": 30,
+  "background": "black",
+  "fit": "blur",
+  "loudness": {
+    "targetLufs": -14
+  },
+  "tracks": [
+    {
+      "id": "v0",
+      "kind": "video",
+      "clips": [
+        {
+          "kind": "media",
+          "id": "cut-help",
+          "startSec": 0,
+          "effects": [],
+          "mediaId": "m_ad4f02fa5f59",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.466666666666667
+        },
+        {
+          "kind": "media",
+          "id": "cut-choose",
+          "startSec": 3.466666666666667,
+          "effects": [],
+          "mediaId": "m_546579185aa5",
+          "sourceInSec": 0,
+          "sourceOutSec": 4.8
+        },
+        {
+          "kind": "media",
+          "id": "cut-broken",
+          "startSec": 8.266666666666667,
+          "effects": [],
+          "mediaId": "m_e3f1ece67755",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.8333333333333335
+        },
+        {
+          "kind": "media",
+          "id": "cut-rewind",
+          "startSec": 12.1,
+          "effects": [],
+          "mediaId": "m_0e61454587df",
+          "sourceInSec": 0,
+          "sourceOutSec": 2.2
+        },
+        {
+          "kind": "media",
+          "id": "cut-shield",
+          "startSec": 14.3,
+          "effects": [],
+          "mediaId": "m_523e04340881",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.966666666666667
+        },
+        {
+          "kind": "media",
+          "id": "cut-float",
+          "startSec": 18.266666666666666,
+          "effects": [],
+          "mediaId": "m_65ac2d4f16a3",
+          "sourceInSec": 0,
+          "sourceOutSec": 4.633333333333334
+        },
+        {
+          "kind": "media",
+          "id": "cut-loot",
+          "startSec": 22.9,
+          "effects": [],
+          "mediaId": "m_06bf3d969b6b",
+          "sourceInSec": 0,
+          "sourceOutSec": 6.7
+        },
+        {
+          "kind": "media",
+          "id": "cut-logo",
+          "startSec": 29.6,
+          "effects": [],
+          "mediaId": "m_d9597a448409",
+          "sourceInSec": 0,
+          "sourceOutSec": 5.2
+        }
+      ],
+      "transitions": [],
+      "muted": false
+    },
+    {
+      "id": "titles",
+      "kind": "video",
+      "clips": [
+        {
+          "kind": "text",
+          "id": "caption-0",
+          "startSec": 0.06,
+          "effects": [],
+          "text": "Save the shop!",
+          "durationSec": 3.16,
+          "style": {
+            "fontSize": 136,
+            "color": "#ffec56",
+            "background": null,
+            "anchor": "bottom-center",
+            "outline": {
+              "width": 10,
+              "color": "#1c0a21"
+            },
+            "shadow": {
+              "x": 1,
+              "y": 9,
+              "color": "#2b0a24"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "id": "caption-1",
+          "startSec": 9.46,
+          "effects": [],
+          "text": "Wrong choice!",
+          "durationSec": 2.5599999999999987,
+          "style": {
+            "fontSize": 136,
+            "color": "#ff6756",
+            "background": null,
+            "anchor": "bottom-center",
+            "outline": {
+              "width": 10,
+              "color": "#1c0a21"
+            },
+            "shadow": {
+              "x": 1,
+              "y": 9,
+              "color": "#2b0a24"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "id": "caption-2",
+          "startSec": 26.53,
+          "effects": [],
+          "text": "Play Loot Sort!",
+          "durationSec": 3.049999999999997,
+          "style": {
+            "fontSize": 133,
+            "color": "#ffed68",
+            "background": null,
+            "anchor": "bottom-center",
+            "outline": {
+              "width": 10,
+              "color": "#1c0a21"
+            },
+            "shadow": {
+              "x": 1,
+              "y": 9,
+              "color": "#2b0a24"
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "muted": false
+    }
+  ]
+}

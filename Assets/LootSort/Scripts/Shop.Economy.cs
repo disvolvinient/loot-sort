@@ -11,22 +11,37 @@ namespace LootSort
         [Header("Rent")]
         public bool rentEnabled = true;
         [Min(1)] public int rentInterval = 3;
-        [Min(0)] public int baseRent = 300;
-        [Min(0)] public int rentIncrease = 350;
+        [Min(0)] public int minimumRent = 300;
+        [Min(0)] public float rentMultiplier = 3f;
         public TMPro.TMP_Text rentFailure;
 
         readonly System.Random demandRandom = new();
         LootItem demandItem;
         bool rentFailed;
-        int nextRent, stagesUntilRent;
-        bool RentDue => rentEnabled && !pendingClear && stagesUntilRent == 1;
+        int stagesUntilRent, clearedStages, clearedSales;
+        int nextRent
+        {
+            get
+            {
+                // Project this board only after its first sale. Settled clears already include it.
+                bool project = !settled && !rentFailed && stageGain > 0;
+                decimal total = (decimal)clearedSales + (project ? stageGain : 0);
+                decimal count = Mathf.Max(1, clearedStages + (project ? 1 : 0));
+                decimal rounded = 10m * System.Math.Round(total * (decimal)rentMultiplier / count / 10m,
+                    System.MidpointRounding.AwayFromZero);
+                return Mathf.Max(minimumRent, (int)System.Math.Min(int.MaxValue, rounded));
+            }
+        }
         (bool demand, int multiplier, bool rent, int cost, int remaining, bool covered, bool japanese) displayed;
 
         void LoadRent(ShopProgress saved)
         {
+            clearedStages = saved?.clearedStages ?? 0;
+            clearedSales = saved?.clearedSales ?? 0;
+            settled = saved?.settled ?? false;
+            paidRent = saved?.paidRent ?? 0;
             if (saved != null && saved.HasRent)
             {
-                nextRent = saved.nextRent;
                 stagesUntilRent = saved.stagesUntilRent;
                 return;
             }
@@ -34,18 +49,16 @@ namespace LootSort
             int completed = saved == null ? 0 : saved.round - (saved.pendingClear ? 0 : 1);
             int interval = Mathf.Max(1, rentInterval);
             stagesUntilRent = interval - completed % interval;
-            // Saves predating the bill fields accrued rent under the original 200G schedule.
-            const int legacyGrowth = 200;
-            nextRent = (int)System.Math.Min(int.MaxValue, baseRent + (long)(completed / interval) * legacyGrowth);
         }
 
         bool PayRent()
         {
-            rentFailed = earnings < nextRent;
+            int amount = nextRent;
+            rentFailed = earnings < amount;
+            if (rentFailed) failedBill = amount;
             if (rentFailed) return false;
-            earnings -= nextRent;
+            earnings -= amount;
             hud.gold.text = earnings.ToString();
-            nextRent = (int)System.Math.Min(int.MaxValue, (long)nextRent + rentIncrease);
             stagesUntilRent = Mathf.Max(1, rentInterval);
             return true;
         }
@@ -67,6 +80,7 @@ namespace LootSort
 
         void RefreshEconomy(bool force = false)
         {
+            int nextRent = this.nextRent;
             var state = (demandEnabled, demandMultiplier, rentEnabled, nextRent, stagesUntilRent, earnings >= nextRent, language.Japanese);
             if (!force && displayed == state) return;
             if (displayed.rent && !rentEnabled && !finished && GrantMilestones())
@@ -83,7 +97,7 @@ namespace LootSort
             hud.rent.color = earnings >= nextRent ? new Color32(118, 255, 142, 255) : new Color32(255, 112, 105, 255);
             hud.rent.rectTransform.localScale = Vector3.one * (stagesUntilRent == 1 ? 1.1f : 1);
             rentFailure.gameObject.SetActive(rentFailed && rentEnabled);
-            if (rentFailed) rentFailure.text = Format(TextKey.RentFailed, nextRent);
+            if (rentFailed) rentFailure.text = Format(TextKey.RentFailed, failedBill);
         }
 
         decimal SalePrice(LootItem item)

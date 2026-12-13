@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "rev": 4,
+  "width": 1440,
+  "height": 1800,
+  "fps": 30,
+  "background": "black",
+  "fit": "blur",
+  "loudness": {
+    "targetLufs": -14
+  },
+  "tracks": [
+    {
+      "id": "v0",
+      "kind": "video",
+      "clips": [
+        {
+          "kind": "media",
+          "id": "v2-warm-up",
+          "startSec": 0,
+          "effects": [],
+          "mediaId": "m_973c3898cd96",
+          "sourceInSec": 0,
+          "sourceOutSec": 5
+        },
+        {
+          "kind": "media",
+          "id": "v2-one-left",
+          "startSec": 5,
+          "effects": [],
+          "mediaId": "m_d6ae741ebbc2",
+          "sourceInSec": 0,
+          "sourceOutSec": 5.766666666666667
+        },
+        {
+          "kind": "media",
+          "id": "v2-six-more",
+          "startSec": 10.766666666666667,
+          "effects": [],
+          "mediaId": "m_2e92274146af",
+          "sourceInSec": 0,
+          "sourceOutSec": 5.333333333333333
+        },
+        {
+          "kind": "media",
+          "id": "v2-pressure",
+          "startSec": 16.1,
+          "effects": [],
+          "mediaId": "m_567eba7e4d3a",
+          "sourceInSec": 0,
+          "sourceOutSec": 5.133333333333334
+        },
+        {
+          "kind": "media",
+          "id": "v2-heartbeat",
+          "startSec": 21.233333333333334,
+          "effects": [],
+          "mediaId": "m_30b21640ad6a",
+          "sourceInSec": 0,
+          "sourceOutSec": 5.366666666666666
+        },
+        {
+          "kind": "media",
+          "id": "v2-rescue",
+          "startSec": 26.6,
+          "effects": [],
+          "mediaId": "m_d60d8c0ed440",
+          "sourceInSec": 0,
+          "sourceOutSec": 4.766666666666667
+        },
+        {
+          "kind": "media",
+          "id": "play-now-cta",
+          "startSec": 31.366666666666667,
+          "effects": [],
+          "mediaId": "m_d7e20415cca2",
+          "sourceInSec": 0,
+          "sourceOutSec": 3
+        }
+      ],
+      "transitions": [],
+      "muted": false
+    },
+    {
+      "id": "titles",
+      "kind": "video",
+      "clips": [
+        {
+          "kind": "text",
+          "id": "message",
+          "startSec": 0,
+          "effects": [],
+          "text": "Clear the Counter!",
+          "durationSec": 4.1,
+          "style": {
+            "fontSize": 98,
+            "color": "#fffef2",
+            "background": null,
+            "anchor": "bottom-center",
+            "outline": {
+              "width": 9,
+              "color": "#1c0a21"
+            },
+            "shadow": {
+              "x": 1,
+              "y": 9,
+              "color": "#2b0a24"
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "muted": false
+    }
+  ]
+}

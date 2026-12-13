@@ -28,11 +28,13 @@ namespace LootSort
                 Select(null);
                 Highlight(null);
                 int gained = stageGain;
+                decimal lockedPrice = PriceMultiplier;
                 stageStartGold = earnings;
                 SaveProgress();
                 ClearBoard();
                 Begin();
                 stageGain = gained;
+                PriceMultiplier = lockedPrice;
                 RefreshLevels();
             });
         }

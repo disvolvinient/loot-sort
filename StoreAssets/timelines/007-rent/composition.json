@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "rev": 3,
+  "width": 1440,
+  "height": 1800,
+  "fps": 30,
+  "background": "black",
+  "fit": "blur",
+  "loudness": {
+    "targetLufs": -14
+  },
+  "tracks": [
+    {
+      "id": "v0",
+      "kind": "video",
+      "clips": [
+        {
+          "kind": "media",
+          "id": "cut-invoice",
+          "startSec": 0,
+          "effects": [],
+          "mediaId": "m_3c1af1fb82c4",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.3
+        },
+        {
+          "kind": "media",
+          "id": "days-first",
+          "startSec": 3.3,
+          "effects": [],
+          "mediaId": "m_fcd9eb99bf19",
+          "sourceInSec": 0,
+          "sourceOutSec": 4.766666666666667
+        },
+        {
+          "kind": "media",
+          "id": "days-second",
+          "startSec": 8.066666666666666,
+          "effects": [],
+          "mediaId": "m_cc091e45ec74",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.5
+        },
+        {
+          "kind": "media",
+          "id": "days-counter",
+          "startSec": 11.566666666666666,
+          "effects": [],
+          "mediaId": "m_1fa38c382c17",
+          "sourceInSec": 0,
+          "sourceOutSec": 4.466666666666667
+        },
+        {
+          "kind": "media",
+          "id": "days-sell",
+          "startSec": 16.033333333333335,
+          "effects": [],
+          "mediaId": "m_0e30f6240f0c",
+          "sourceInSec": 0,
+          "sourceOutSec": 5.2
+        },
+        {
+          "kind": "media",
+          "id": "days-race",
+          "startSec": 21.233333333333334,
+          "effects": [],
+          "mediaId": "m_f8ca46acd1af",
+          "sourceInSec": 0,
+          "sourceOutSec": 4.6
+        },
+        {
+          "kind": "media",
+          "id": "days-finish",
+          "startSec": 25.833333333333332,
+          "effects": [],
+          "mediaId": "m_5f236627caa5",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.7333333333333334
+        },
+        {
+          "kind": "media",
+          "id": "days-paid",
+          "startSec": 29.566666666666666,
+          "effects": [],
+          "mediaId": "m_3ec41880640f",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.566666666666667
+        },
+        {
+          "kind": "media",
+          "id": "cut-logo",
+          "startSec": 33.13333333333333,
+          "effects": [],
+          "mediaId": "m_02b31a0c8cec",
+          "sourceInSec": 0,
+          "sourceOutSec": 3
+        }
+      ],
+      "transitions": [],
+      "muted": false
+    },
+    {
+      "id": "titles",
+      "kind": "video",
+      "clips": [
+        {
+          "kind": "text",
+          "id": "caption-0",
+          "startSec": 0.05,
+          "effects": [],
+          "text": "The landlord is here!",
+          "durationSec": 3.0500000000000003,
+          "style": {
+            "fontSize": 116,
+            "color": "#ffed69",
+            "background": null,
+            "anchor": "bottom-center",
+            "outline": {
+              "width": 10,
+              "color": "#1c0a21"
+            },
+            "shadow": {
+              "x": 1,
+              "y": 9,
+              "color": "#2b0a24"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "id": "caption-1",
+          "startSec": 3.45,
+          "effects": [],
+          "text": "Sell fast!",
+          "durationSec": 1.8899999999999997,
+          "style": {
+            "fontSize": 124,
+            "color": "#ffde4e",
+            "background": null,
+            "anchor": "bottom-center",
+            "outline": {
+              "width": 10,
+              "color": "#1c0a21"
+            },
+            "shadow": {
+              "x": 1,
+              "y": 9,
+              "color": "#2b0a24"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "id": "caption-2",
+          "startSec": 18.56,
+          "effects": [],
+          "text": "Almost out of moves!",
+          "durationSec": 1.9000000000000021,
+          "style": {
+            "fontSize": 109,
+            "color": "#ff7656",
+            "background": null,
+            "anchor": "bottom-center",
+            "outline": {
+              "width": 10,
+              "color": "#1c0a21"
+            },
+            "shadow": {
+              "x": 1,
+              "y": 9,
+              "color": "#2b0a24"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "id": "caption-3",
+          "startSec": 21.45,
+          "effects": [],
+          "text": "Last stage!",
+          "durationSec": 1.8100000000000023,
+          "style": {
+            "fontSize": 125,
+            "color": "#ffed63",
+            "background": null,
+            "anchor": "bottom-center",
+            "outline": {
+              "width": 10,
+              "color": "#1c0a21"
+            },
+            "shadow": {
+              "x": 1,
+              "y": 9,
+              "color": "#2b0a24"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "id": "caption-4",
+          "startSec": 28.2,
+          "effects": [],
+          "text": "245 G short!",
+          "durationSec": 0.7800000000000011,
+          "style": {
+            "fontSize": 110,
+            "color": "#ff7573",
+            "background": null,
+            "anchor": "bottom-center",
+            "outline": {
+              "width": 10,
+              "color": "#1c0a21"
+            },
+            "shadow": {
+              "x": 1,
+              "y": 9,
+              "color": "#2b0a24"
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "muted": false
+    }
+  ]
+}

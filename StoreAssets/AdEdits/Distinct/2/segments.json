@@ -1,0 +1,41 @@
+{
+  "clips": [
+    {
+      "path": "AdEdits/Distinct/2/wrong-shelf.mp4",
+      "start": 0,
+      "frames": 66
+    },
+    {
+      "path": "AdEdits/Distinct/2/correct.mp4",
+      "start": 66,
+      "frames": 110
+    },
+    {
+      "path": "AdEdits/Distinct/2/swords.mp4",
+      "start": 176,
+      "frames": 131
+    },
+    {
+      "path": "AdEdits/Distinct/2/shields.mp4",
+      "start": 307,
+      "frames": 151
+    },
+    {
+      "path": "AdEdits/Distinct/2/next-level.mp4",
+      "start": 458,
+      "frames": 147
+    },
+    {
+      "path": "AdEdits/Distinct/2/reward.mp4",
+      "start": 605,
+      "frames": 302
+    },
+    {
+      "path": "AdEdits/Distinct/2/title.mp4",
+      "start": 907,
+      "frames": 121
+    }
+  ],
+  "title": "Match 3 to Sell!",
+  "frames": 1028
+}

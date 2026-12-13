@@ -1,0 +1,605 @@
+{
+  "version": 1,
+  "rev": 3,
+  "cursor": 2,
+  "entries": [
+    {
+      "id": "dop_68811f00",
+      "label": "addTrack+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addTrack+addClip+addClip+addClip+addClip+addClip+setLoudness",
+      "forward": [
+        {
+          "op": "addTrack",
+          "track": {
+            "id": "v0",
+            "kind": "video",
+            "clips": [],
+            "transitions": [],
+            "muted": false
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-invoice",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_3c1af1fb82c4",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.3
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-first",
+            "startSec": 3.3,
+            "effects": [],
+            "mediaId": "m_1c703d016fc7",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.766666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-second",
+            "startSec": 8.066666666666666,
+            "effects": [],
+            "mediaId": "m_1539d618bc22",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.5
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-counter",
+            "startSec": 11.566666666666666,
+            "effects": [],
+            "mediaId": "m_287e277973cb",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.466666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-sell",
+            "startSec": 16.033333333333335,
+            "effects": [],
+            "mediaId": "m_e7f64eed0287",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.2
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-race",
+            "startSec": 21.233333333333334,
+            "effects": [],
+            "mediaId": "m_3c5342ea8227",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.6
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-finish",
+            "startSec": 25.833333333333332,
+            "effects": [],
+            "mediaId": "m_d5f831ddc48e",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.7333333333333334
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-paid",
+            "startSec": 29.566666666666666,
+            "effects": [],
+            "mediaId": "m_aaafce4fc73c",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.566666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-logo",
+            "startSec": 33.13333333333333,
+            "effects": [],
+            "mediaId": "m_02b31a0c8cec",
+            "sourceInSec": 0,
+            "sourceOutSec": 3
+          }
+        },
+        {
+          "op": "addTrack",
+          "track": {
+            "id": "titles",
+            "kind": "video",
+            "clips": [],
+            "transitions": [],
+            "muted": false
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "caption-0",
+            "startSec": 0.05,
+            "effects": [],
+            "text": "The landlord is here!",
+            "durationSec": 3.0500000000000003,
+            "style": {
+              "fontSize": 116,
+              "color": "#ffed69",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 10,
+                "color": "#1c0a21"
+              },
+              "shadow": {
+                "x": 1,
+                "y": 9,
+                "color": "#2b0a24"
+              }
+            }
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "caption-1",
+            "startSec": 3.45,
+            "effects": [],
+            "text": "Sell fast!",
+            "durationSec": 1.8899999999999997,
+            "style": {
+              "fontSize": 124,
+              "color": "#ffde4e",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 10,
+                "color": "#1c0a21"
+              },
+              "shadow": {
+                "x": 1,
+                "y": 9,
+                "color": "#2b0a24"
+              }
+            }
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "caption-2",
+            "startSec": 18.56,
+            "effects": [],
+            "text": "Almost out of moves!",
+            "durationSec": 1.9000000000000021,
+            "style": {
+              "fontSize": 109,
+              "color": "#ff7656",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 10,
+                "color": "#1c0a21"
+              },
+              "shadow": {
+                "x": 1,
+                "y": 9,
+                "color": "#2b0a24"
+              }
+            }
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "caption-3",
+            "startSec": 21.45,
+            "effects": [],
+            "text": "Last stage!",
+            "durationSec": 1.8100000000000023,
+            "style": {
+              "fontSize": 125,
+              "color": "#ffed63",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 10,
+                "color": "#1c0a21"
+              },
+              "shadow": {
+                "x": 1,
+                "y": 9,
+                "color": "#2b0a24"
+              }
+            }
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "caption-4",
+            "startSec": 28.2,
+            "effects": [],
+            "text": "245 G short!",
+            "durationSec": 0.7800000000000011,
+            "style": {
+              "fontSize": 110,
+              "color": "#ff7573",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 10,
+                "color": "#1c0a21"
+              },
+              "shadow": {
+                "x": 1,
+                "y": 9,
+                "color": "#2b0a24"
+              }
+            }
+          }
+        },
+        {
+          "op": "setLoudness",
+          "targetLufs": -14
+        }
+      ],
+      "inverse": [
+        {
+          "op": "setLoudness",
+          "targetLufs": null
+        },
+        {
+          "op": "removeClip",
+          "clipId": "caption-4"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "caption-3"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "caption-2"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "caption-1"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "caption-0"
+        },
+        {
+          "op": "removeTrack",
+          "trackId": "titles"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-logo"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-paid"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-finish"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-race"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-sell"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-counter"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-second"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-first"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-invoice"
+        },
+        {
+          "op": "removeTrack",
+          "trackId": "v0"
+        }
+      ]
+    },
+    {
+      "id": "dop_e81bbcd5",
+      "label": "removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip",
+      "forward": [
+        {
+          "op": "removeClip",
+          "clipId": "cut-first"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-second"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-counter"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-sell"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-race"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-finish"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "cut-paid"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "days-first",
+            "startSec": 3.3,
+            "effects": [],
+            "mediaId": "m_fcd9eb99bf19",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.766666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "days-second",
+            "startSec": 8.066666666666666,
+            "effects": [],
+            "mediaId": "m_cc091e45ec74",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.5
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "days-counter",
+            "startSec": 11.566666666666666,
+            "effects": [],
+            "mediaId": "m_1fa38c382c17",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.466666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "days-sell",
+            "startSec": 16.033333333333335,
+            "effects": [],
+            "mediaId": "m_0e30f6240f0c",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.2
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "days-race",
+            "startSec": 21.233333333333334,
+            "effects": [],
+            "mediaId": "m_f8ca46acd1af",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.6
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "days-finish",
+            "startSec": 25.833333333333332,
+            "effects": [],
+            "mediaId": "m_5f236627caa5",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.7333333333333334
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "days-paid",
+            "startSec": 29.566666666666666,
+            "effects": [],
+            "mediaId": "m_3ec41880640f",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.566666666666667
+          }
+        }
+      ],
+      "inverse": [
+        {
+          "op": "removeClip",
+          "clipId": "days-paid"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "days-finish"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "days-race"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "days-sell"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "days-counter"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "days-second"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "days-first"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-paid",
+            "startSec": 29.566666666666666,
+            "effects": [],
+            "mediaId": "m_aaafce4fc73c",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.566666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-finish",
+            "startSec": 25.833333333333332,
+            "effects": [],
+            "mediaId": "m_d5f831ddc48e",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.7333333333333334
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-race",
+            "startSec": 21.233333333333334,
+            "effects": [],
+            "mediaId": "m_3c5342ea8227",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.6
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-sell",
+            "startSec": 16.033333333333335,
+            "effects": [],
+            "mediaId": "m_e7f64eed0287",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.2
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-counter",
+            "startSec": 11.566666666666666,
+            "effects": [],
+            "mediaId": "m_287e277973cb",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.466666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-second",
+            "startSec": 8.066666666666666,
+            "effects": [],
+            "mediaId": "m_1539d618bc22",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.5
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "cut-first",
+            "startSec": 3.3,
+            "effects": [],
+            "mediaId": "m_1c703d016fc7",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.766666666666667
+          }
+        }
+      ]
+    }
+  ]
+}

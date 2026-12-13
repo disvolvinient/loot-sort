@@ -78,6 +78,12 @@ namespace LootSort
             ResetSave();
         }
 
+        void PreviewSales(int amount)
+        {
+            EarnSales(amount);
+            previewRewards = true;
+        }
+
         void DebugPayRent()
         {
             if (!rentEnabled || finished || titleScreen.activeSelf) return;
@@ -117,9 +123,8 @@ namespace LootSort
 
         void TuneRent(int amount, int interval)
         {
-            nextRent = Mathf.Max(0, nextRent + amount - baseRent);
             stagesUntilRent = Mathf.Max(1, stagesUntilRent + interval - rentInterval);
-            baseRent = amount;
+            minimumRent = amount;
             rentInterval = interval;
             RefreshEconomy(true);
         }
@@ -203,6 +208,7 @@ namespace LootSort
             {
                 paidStockOffers = !paidStockOffers;
                 ApplyStockMode();
+                previewRewards = true;
             });
             ActionButton("Haptics screen shake", TextKey.DebugShake, () => ToggleText(haptics.ScreenShake),
                 () => haptics.ScreenShake = !haptics.ScreenShake);
@@ -215,11 +221,11 @@ namespace LootSort
                 hud.gold.text = earnings.ToString();
                 SaveProgress();
             });
-            ActionButton("+1000 cumulative sales", TextKey.DebugSales, null, () => EarnSales(1000));
+            ActionButton("+1000 cumulative sales", TextKey.DebugSales, null, () => PreviewSales(1000));
             ActionButton("Level up", TextKey.DebugLevel, null, () =>
             {
                 if (shopLevel <= table.levelThresholds.Length)
-                    EarnSales(table.levelThresholds[shopLevel - 1] - cumulativeSales);
+                    PreviewSales(table.levelThresholds[shopLevel - 1] - cumulativeSales);
             });
             ActionButton("Skip to next stage", TextKey.DebugSkip, null, DebugAdvance);
             ActionButton("Language", TextKey.DebugLanguage, () => DebugText(language.languageOverride switch
@@ -282,13 +288,13 @@ namespace LootSort
             Stepper(TextKey.BudgetStart, () => Value(budgetStart), d => budgetStart = Adjust(budgetStart, d, 10));
             Stepper(TextKey.BudgetStep, () => Value(budgetDecrease), d => budgetDecrease = Adjust(budgetDecrease, d, 5));
             Stepper(TextKey.BudgetMin, () => Value(budgetMinimum), d => budgetMinimum = Adjust(budgetMinimum, d, 10));
-            Stepper(TextKey.BaseRent, () => baseRent + "G", d => TuneRent(Mathf.Max(0, baseRent + d * 50), rentInterval));
-            Stepper(TextKey.Growth, () => rentIncrease + "G", d => rentIncrease = Mathf.Max(0, rentIncrease + d * 50));
-            Stepper(TextKey.Interval, () => rentInterval.ToString(), d => TuneRent(baseRent, Mathf.Max(1, rentInterval + d)));
+            Stepper(TextKey.MinimumRent, () => minimumRent + "G", d => TuneRent(Mathf.Max(0, minimumRent + d * 50), rentInterval));
+            Stepper(TextKey.RentFactor, () => "x" + Value(rentMultiplier), d => rentMultiplier = Adjust(rentMultiplier, d, 10));
+            Stepper(TextKey.Interval, () => rentInterval.ToString(), d => TuneRent(minimumRent, Mathf.Max(1, rentInterval + d)));
             row = 34;
             ActionButton("Reset tuning", TextKey.TuneReset, null, () =>
             {
-                (budgetStart, budgetDecrease, budgetMinimum, rentIncrease) = (3f, .15f, 1.8f, 350);
+                (budgetStart, budgetDecrease, budgetMinimum, rentMultiplier) = (3f, .15f, 1.8f, 3f);
                 TuneRent(300, 3);
             });
             ActionButton("Close", TextKey.DebugClose, null, CloseDebug);

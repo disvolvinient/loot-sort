@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "rev": 2,
+  "width": 1440,
+  "height": 1800,
+  "fps": 30,
+  "background": "black",
+  "fit": "blur",
+  "loudness": {
+    "targetLufs": -16
+  },
+  "tracks": [
+    {
+      "id": "v0",
+      "kind": "video",
+      "clips": [
+        {
+          "kind": "media",
+          "id": "cut-potion",
+          "startSec": 0,
+          "effects": [],
+          "mediaId": "m_d3c66cf0f275",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.933333333333333
+        },
+        {
+          "kind": "media",
+          "id": "cut-sword",
+          "startSec": 3.933333333333333,
+          "effects": [],
+          "mediaId": "m_424b76d8fb4c",
+          "sourceInSec": 0,
+          "sourceOutSec": 5.8
+        },
+        {
+          "kind": "media",
+          "id": "cut-shield",
+          "startSec": 9.733333333333333,
+          "effects": [],
+          "mediaId": "m_808a0c7509b1",
+          "sourceInSec": 0,
+          "sourceOutSec": 8.333333333333334
+        },
+        {
+          "kind": "media",
+          "id": "cut-chain",
+          "startSec": 18.066666666666666,
+          "effects": [],
+          "mediaId": "m_485e2cc40019",
+          "sourceInSec": 0,
+          "sourceOutSec": 4.233333333333333
+        },
+        {
+          "kind": "media",
+          "id": "cut-pairs",
+          "startSec": 22.3,
+          "effects": [],
+          "mediaId": "m_8c2ad739785d",
+          "sourceInSec": 0,
+          "sourceOutSec": 6.2
+        },
+        {
+          "kind": "media",
+          "id": "cut-treasures",
+          "startSec": 28.5,
+          "effects": [],
+          "mediaId": "m_bd65b5d54a57",
+          "sourceInSec": 0,
+          "sourceOutSec": 8.8
+        },
+        {
+          "kind": "media",
+          "id": "cut-logo",
+          "startSec": 37.3,
+          "effects": [],
+          "mediaId": "m_464b8b0edeaf",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.1666666666666665
+        }
+      ],
+      "transitions": [],
+      "muted": false
+    }
+  ]
+}

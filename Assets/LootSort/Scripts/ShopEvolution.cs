@@ -79,7 +79,7 @@ namespace LootSort
         public void Refresh()
         {
             if (!shop) return;
-            int tier = shop.EarnedTier;
+            int tier = shop.DisplayTier;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (!evolutionEnabled) PreviewTier = 0;
             if (PreviewTier > 0) tier = PreviewTier;

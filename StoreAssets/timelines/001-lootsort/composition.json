@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "rev": 7,
+  "width": 1440,
+  "height": 1800,
+  "fps": 30,
+  "background": "black",
+  "fit": "blur",
+  "loudness": {
+    "targetLufs": -14
+  },
+  "tracks": [
+    {
+      "id": "v0",
+      "kind": "video",
+      "clips": [
+        {
+          "kind": "media",
+          "id": "meter-wrong-shelf",
+          "startSec": 0,
+          "effects": [],
+          "mediaId": "m_0c6cd1fe3771",
+          "sourceInSec": 0,
+          "sourceOutSec": 2.2
+        },
+        {
+          "kind": "media",
+          "id": "meter-correct",
+          "startSec": 2.2,
+          "effects": [],
+          "mediaId": "m_cb74a0e6a0ba",
+          "sourceInSec": 0,
+          "sourceOutSec": 3.6666666666666665
+        },
+        {
+          "kind": "media",
+          "id": "meter-swords",
+          "startSec": 5.866666666666666,
+          "effects": [],
+          "mediaId": "m_18d091abba7b",
+          "sourceInSec": 0,
+          "sourceOutSec": 4.366666666666666
+        },
+        {
+          "kind": "media",
+          "id": "meter-shields",
+          "startSec": 10.233333333333333,
+          "effects": [],
+          "mediaId": "m_3266bc039af6",
+          "sourceInSec": 0,
+          "sourceOutSec": 5.033333333333333
+        },
+        {
+          "kind": "media",
+          "id": "meter-next-level",
+          "startSec": 15.266666666666667,
+          "effects": [],
+          "mediaId": "m_233aefba33cd",
+          "sourceInSec": 0,
+          "sourceOutSec": 4.9
+        },
+        {
+          "kind": "media",
+          "id": "meter-reward",
+          "startSec": 20.166666666666668,
+          "effects": [],
+          "mediaId": "m_5ffec45cdb88",
+          "sourceInSec": 0,
+          "sourceOutSec": 10.066666666666666
+        },
+        {
+          "kind": "media",
+          "id": "play-now-cta",
+          "startSec": 30.233333333333334,
+          "effects": [],
+          "mediaId": "m_93a3553c6333",
+          "sourceInSec": 0,
+          "sourceOutSec": 3
+        }
+      ],
+      "transitions": [],
+      "muted": false
+    },
+    {
+      "id": "titles",
+      "kind": "video",
+      "clips": [
+        {
+          "kind": "text",
+          "id": "message",
+          "startSec": 2.2,
+          "effects": [],
+          "text": "Match 3 to Sell!",
+          "durationSec": 4.25,
+          "style": {
+            "fontSize": 111,
+            "color": "#fff152",
+            "background": null,
+            "anchor": "bottom-center",
+            "outline": {
+              "width": 9,
+              "color": "#1c0a21"
+            },
+            "shadow": {
+              "x": 1,
+              "y": 9,
+              "color": "#2b0a24"
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "muted": false
+    }
+  ]
+}

@@ -1,0 +1,893 @@
+{
+  "version": 1,
+  "rev": 7,
+  "cursor": 4,
+  "entries": [
+    {
+      "id": "dop_e935d143",
+      "label": "addTrack+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addTrack+addClip+addClip+setLoudness",
+      "forward": [
+        {
+          "op": "addTrack",
+          "track": {
+            "id": "v0",
+            "kind": "video",
+            "clips": [],
+            "transitions": [],
+            "muted": false
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-0",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_51fc3cc7c4d9",
+            "sourceInSec": 0,
+            "sourceOutSec": 1.9
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-1",
+            "startSec": 1.9,
+            "effects": [],
+            "mediaId": "m_127a105f58b4",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.4
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-2",
+            "startSec": 5.3,
+            "effects": [],
+            "mediaId": "m_a2fc17095067",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.766666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-3",
+            "startSec": 10.066666666666666,
+            "effects": [],
+            "mediaId": "m_c2036e48ae1c",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.133333333333334
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-4",
+            "startSec": 15.2,
+            "effects": [],
+            "mediaId": "m_ad3a63349293",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.6666666666666665
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-5",
+            "startSec": 18.866666666666667,
+            "effects": [],
+            "mediaId": "m_eb5da2639392",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.633333333333334
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-6",
+            "startSec": 23.5,
+            "effects": [],
+            "mediaId": "m_3f635d901300",
+            "sourceInSec": 0,
+            "sourceOutSec": 6.1
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-7",
+            "startSec": 29.6,
+            "effects": [],
+            "mediaId": "m_a4aad543aac2",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.5
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-8",
+            "startSec": 34.1,
+            "effects": [],
+            "mediaId": "m_609cbc177af3",
+            "sourceInSec": 0,
+            "sourceOutSec": 0.43333333333333335
+          }
+        },
+        {
+          "op": "addTrack",
+          "track": {
+            "id": "titles",
+            "kind": "video",
+            "clips": [],
+            "transitions": [],
+            "muted": false
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "theme",
+            "startSec": 1.94,
+            "effects": [],
+            "text": "Match 3 to Sell!",
+            "durationSec": 4.3,
+            "style": {
+              "fontSize": 104,
+              "color": "#fff378",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 8,
+                "color": "#1f0b26"
+              },
+              "shadow": {
+                "x": 2,
+                "y": 8,
+                "color": "#270d26"
+              }
+            }
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "challenge",
+            "startSec": 15.299999999999999,
+            "effects": [],
+            "text": "Unlock new loot!",
+            "durationSec": 3.2,
+            "style": {
+              "fontSize": 93,
+              "color": "#ffffff",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 8,
+                "color": "#1f0b26"
+              },
+              "shadow": {
+                "x": 2,
+                "y": 8,
+                "color": "#270d26"
+              }
+            }
+          }
+        },
+        {
+          "op": "setLoudness",
+          "targetLufs": -14
+        }
+      ],
+      "inverse": [
+        {
+          "op": "setLoudness",
+          "targetLufs": null
+        },
+        {
+          "op": "removeClip",
+          "clipId": "challenge"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "theme"
+        },
+        {
+          "op": "removeTrack",
+          "trackId": "titles"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-8"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-7"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-6"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-5"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-4"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-3"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-2"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-1"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-0"
+        },
+        {
+          "op": "removeTrack",
+          "trackId": "v0"
+        }
+      ]
+    },
+    {
+      "id": "dop_9200f982",
+      "label": "removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip+addClip",
+      "forward": [
+        {
+          "op": "removeClip",
+          "clipId": "challenge"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "theme"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-8"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-7"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-6"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-5"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-4"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-3"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-2"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-1"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "shot-0"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-shelf",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_d25afd25639d",
+            "sourceInSec": 0,
+            "sourceOutSec": 2.2
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-correct",
+            "startSec": 2.2,
+            "effects": [],
+            "mediaId": "m_a1149b5d1cd2",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.6666666666666665
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-swords",
+            "startSec": 5.866666666666666,
+            "effects": [],
+            "mediaId": "m_768bed723492",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.366666666666666
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-shields",
+            "startSec": 10.233333333333333,
+            "effects": [],
+            "mediaId": "m_974fc22ccf5b",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.033333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-next-level",
+            "startSec": 15.266666666666667,
+            "effects": [],
+            "mediaId": "m_0ccd7f59aad6",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.9
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-reward",
+            "startSec": 20.166666666666668,
+            "effects": [],
+            "mediaId": "m_b2d6f0eab8ee",
+            "sourceInSec": 0,
+            "sourceOutSec": 10.066666666666666
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-title",
+            "startSec": 30.233333333333334,
+            "effects": [],
+            "mediaId": "m_b1d363915719",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.033333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "message",
+            "startSec": 2.2,
+            "effects": [],
+            "text": "Match 3 to Sell!",
+            "durationSec": 4.25,
+            "style": {
+              "fontSize": 111,
+              "color": "#fff152",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 9,
+                "color": "#1c0a21"
+              },
+              "shadow": {
+                "x": 1,
+                "y": 9,
+                "color": "#2b0a24"
+              }
+            }
+          }
+        }
+      ],
+      "inverse": [
+        {
+          "op": "removeClip",
+          "clipId": "message"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-title"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-reward"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-next-level"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-shields"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-swords"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-correct"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-shelf"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-0",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_51fc3cc7c4d9",
+            "sourceInSec": 0,
+            "sourceOutSec": 1.9
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-1",
+            "startSec": 1.9,
+            "effects": [],
+            "mediaId": "m_127a105f58b4",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.4
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-2",
+            "startSec": 5.3,
+            "effects": [],
+            "mediaId": "m_a2fc17095067",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.766666666666667
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-3",
+            "startSec": 10.066666666666666,
+            "effects": [],
+            "mediaId": "m_c2036e48ae1c",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.133333333333334
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-4",
+            "startSec": 15.2,
+            "effects": [],
+            "mediaId": "m_ad3a63349293",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.6666666666666665
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-5",
+            "startSec": 18.866666666666667,
+            "effects": [],
+            "mediaId": "m_eb5da2639392",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.633333333333334
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-6",
+            "startSec": 23.5,
+            "effects": [],
+            "mediaId": "m_3f635d901300",
+            "sourceInSec": 0,
+            "sourceOutSec": 6.1
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-7",
+            "startSec": 29.6,
+            "effects": [],
+            "mediaId": "m_a4aad543aac2",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.5
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "shot-8",
+            "startSec": 34.1,
+            "effects": [],
+            "mediaId": "m_609cbc177af3",
+            "sourceInSec": 0,
+            "sourceOutSec": 0.43333333333333335
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "theme",
+            "startSec": 1.94,
+            "effects": [],
+            "text": "Match 3 to Sell!",
+            "durationSec": 4.3,
+            "style": {
+              "fontSize": 104,
+              "color": "#fff378",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 8,
+                "color": "#1f0b26"
+              },
+              "shadow": {
+                "x": 2,
+                "y": 8,
+                "color": "#270d26"
+              }
+            }
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "titles",
+          "clip": {
+            "kind": "text",
+            "id": "challenge",
+            "startSec": 15.299999999999999,
+            "effects": [],
+            "text": "Unlock new loot!",
+            "durationSec": 3.2,
+            "style": {
+              "fontSize": 93,
+              "color": "#ffffff",
+              "background": null,
+              "anchor": "bottom-center",
+              "outline": {
+                "width": 8,
+                "color": "#1f0b26"
+              },
+              "shadow": {
+                "x": 2,
+                "y": 8,
+                "color": "#270d26"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dop_61fadc45",
+      "label": "removeClip+addClip",
+      "forward": [
+        {
+          "op": "removeClip",
+          "clipId": "v2-title"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "play-now-cta",
+            "startSec": 30.233333333333334,
+            "effects": [],
+            "mediaId": "m_93a3553c6333",
+            "sourceInSec": 0,
+            "sourceOutSec": 3
+          }
+        }
+      ],
+      "inverse": [
+        {
+          "op": "removeClip",
+          "clipId": "play-now-cta"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-title",
+            "startSec": 30.233333333333334,
+            "effects": [],
+            "mediaId": "m_b1d363915719",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.033333333333333
+          }
+        }
+      ]
+    },
+    {
+      "id": "dop_e53d2e17",
+      "label": "removeClip+removeClip+removeClip+removeClip+removeClip+removeClip+addClip+addClip+addClip+addClip+addClip+addClip",
+      "forward": [
+        {
+          "op": "removeClip",
+          "clipId": "v2-wrong-shelf"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-correct"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-swords"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-shields"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-next-level"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "v2-reward"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "meter-wrong-shelf",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_0c6cd1fe3771",
+            "sourceInSec": 0,
+            "sourceOutSec": 2.2
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "meter-correct",
+            "startSec": 2.2,
+            "effects": [],
+            "mediaId": "m_cb74a0e6a0ba",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.6666666666666665
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "meter-swords",
+            "startSec": 5.866666666666666,
+            "effects": [],
+            "mediaId": "m_18d091abba7b",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.366666666666666
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "meter-shields",
+            "startSec": 10.233333333333333,
+            "effects": [],
+            "mediaId": "m_3266bc039af6",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.033333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "meter-next-level",
+            "startSec": 15.266666666666667,
+            "effects": [],
+            "mediaId": "m_233aefba33cd",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.9
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "meter-reward",
+            "startSec": 20.166666666666668,
+            "effects": [],
+            "mediaId": "m_5ffec45cdb88",
+            "sourceInSec": 0,
+            "sourceOutSec": 10.066666666666666
+          }
+        }
+      ],
+      "inverse": [
+        {
+          "op": "removeClip",
+          "clipId": "meter-reward"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "meter-next-level"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "meter-shields"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "meter-swords"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "meter-correct"
+        },
+        {
+          "op": "removeClip",
+          "clipId": "meter-wrong-shelf"
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-reward",
+            "startSec": 20.166666666666668,
+            "effects": [],
+            "mediaId": "m_b2d6f0eab8ee",
+            "sourceInSec": 0,
+            "sourceOutSec": 10.066666666666666
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-next-level",
+            "startSec": 15.266666666666667,
+            "effects": [],
+            "mediaId": "m_0ccd7f59aad6",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.9
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-shields",
+            "startSec": 10.233333333333333,
+            "effects": [],
+            "mediaId": "m_974fc22ccf5b",
+            "sourceInSec": 0,
+            "sourceOutSec": 5.033333333333333
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-swords",
+            "startSec": 5.866666666666666,
+            "effects": [],
+            "mediaId": "m_768bed723492",
+            "sourceInSec": 0,
+            "sourceOutSec": 4.366666666666666
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-correct",
+            "startSec": 2.2,
+            "effects": [],
+            "mediaId": "m_a1149b5d1cd2",
+            "sourceInSec": 0,
+            "sourceOutSec": 3.6666666666666665
+          }
+        },
+        {
+          "op": "addClip",
+          "trackId": "v0",
+          "clip": {
+            "kind": "media",
+            "id": "v2-wrong-shelf",
+            "startSec": 0,
+            "effects": [],
+            "mediaId": "m_d25afd25639d",
+            "sourceInSec": 0,
+            "sourceOutSec": 2.2
+          }
+        }
+      ]
+    }
+  ]
+}

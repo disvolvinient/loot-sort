@@ -1,0 +1,41 @@
+{
+  "clips": [
+    {
+      "path": "AdEdits/Distinct/4/humble.mp4",
+      "start": 0,
+      "frames": 152
+    },
+    {
+      "path": "AdEdits/Distinct/4/early-sales.mp4",
+      "start": 152,
+      "frames": 147
+    },
+    {
+      "path": "AdEdits/Distinct/4/milestone.mp4",
+      "start": 299,
+      "frames": 152
+    },
+    {
+      "path": "AdEdits/Distinct/4/level-up.mp4",
+      "start": 451,
+      "frames": 119
+    },
+    {
+      "path": "AdEdits/Distinct/4/renovation.mp4",
+      "start": 570,
+      "frames": 156
+    },
+    {
+      "path": "AdEdits/Distinct/4/royal.mp4",
+      "start": 726,
+      "frames": 247
+    },
+    {
+      "path": "AdEdits/Distinct/4/title.mp4",
+      "start": 973,
+      "frames": 126
+    }
+  ],
+  "title": "Your Shop Levels Up!",
+  "frames": 1099
+}

@@ -1,0 +1,56 @@
+{
+  "clips": [
+    {
+      "path": "AdEdits/2/miss-rewind.mp4",
+      "start": 0,
+      "frames": 57
+    },
+    {
+      "path": "AdEdits/2/1-counter.mp4",
+      "start": 57,
+      "frames": 84
+    },
+    {
+      "path": "AdEdits/2/2-counter.mp4",
+      "start": 141,
+      "frames": 109
+    },
+    {
+      "path": "AdEdits/2/3-counter.mp4",
+      "start": 250,
+      "frames": 141
+    },
+    {
+      "path": "AdEdits/2/4-counter.mp4",
+      "start": 391,
+      "frames": 131
+    },
+    {
+      "path": "AdEdits/2/5-basic.mp4",
+      "start": 522,
+      "frames": 95
+    },
+    {
+      "path": "AdEdits/2/6-basic.mp4",
+      "start": 617,
+      "frames": 127
+    },
+    {
+      "path": "AdEdits/2/7-basic.mp4",
+      "start": 744,
+      "frames": 173
+    },
+    {
+      "path": "AdEdits/2/play-now.mp4",
+      "start": 917,
+      "frames": 135
+    },
+    {
+      "path": "AdEdits/2/loop.mp4",
+      "start": 1052,
+      "frames": 13
+    }
+  ],
+  "title": "Clear the Counter!",
+  "frames": 1065
+}
